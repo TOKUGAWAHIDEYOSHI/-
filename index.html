@@ -2,1870 +2,3013 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#6366f1" />
-<title>个人情况评估 · 目标与记录</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#FF9500" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="小向的自建房" />
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAJ2klEQVR4nO2dS3PURhDHWy5/Br5LwiPkQQ5JztgQKPgGeP1BdtffAKhgDOe8qpIAeZAc87jkUUmqkkMOpgpCSOVijHMwwrIsaWdGMz3dPf9f1VbBLpJ6Wz9arVlpVO3999ceAWCE5b09+AzssJQ7AABiAqGBKSA0MAWEBqaA0MAUy0QY5QB2QIUGpoDQwBQQGpgCQgNTQGhgimUMcgBLYNgOmAItBzAFhAamgNDAFBAamAJCA1Ms5w5AMtOzL/V+tn77m+Li0ED17N8/MW7XYHr2Ze9l1m9/bTYObUDo54QI1CaGUFLi0Ap6aIojUYz1SIlDM0VX6EU7frK22vvZbL41uKxPlZQShwWKFXpIoiGB2gwJ5SKTlDisUD17Up7Q05VuiXwEatMn1PqtfpmkxGEJ9NDPGSNRjOWlxaGV6tmTP4qq0NOV40feiylBV4Vcv3VfbBzWKKpCp5aob33t7UqJwyJFCd0m1eHZd71S4rBAMULnrk719qXEYZVihG6Tunq5rl9KHFYo4qSwXZU4d/LQ+HDOOKyeIBZboYFNzN8kO105MW4F262e81imyhY5junKcVq/9dWodUikuArtfJjfPn5UoqH3PbcnJQ5rFCe0Ey6ieMikPg5FQGhgiiXaI7L6avfPToddn4oXWB1zxdHe7nTlRPZ9FPuFCg1MAaGbhFTcFD2slDgUYn7YDizC1v5HhQamgNDAFCommpmunuz9bH3rS8ZIykBzvpeldlCzgaQ2aSZ/IjzZEqn3v5V8i6vQrokdWlZioqViLd9ihB6T2GjrOnbff/grxcVKUuJwRJLYIobtZqunBj8fM9EK8Cc037PVkzTZ+iJFSM5Uu//8ntXoIZljTbTivU7X6uhYFbtikxJHk1j5zil11pajT+aQSx3rZVCx/Ymd79nqqWxSZ7s4KabMMZcnIreKx9GzRoyj7z96qnzPVk/h4iSO2YecK/ix+92y9L3vuT3uOLqQMttTTLIIPTt3tDpzTLQSRC1OBIFyxRHcw3vQtb6u/ZwadqE5ZE69Xk1wyDy0Xm6pl/gbncPkmJeC68SxvZ3Jzc+zxHEohizzgPD5xVqhZ+de4dzcIKllcl1/yjikjPhw7vesJ4VcLYGE1qOuzu0qzRpDAfkWNcoxSH3bvuft+0OkqmC+65VSSQ+RIN8cVLuPf2P5pbB92PGal2KICENoqedl7qrKXYfhlHFIyDfH0Ul2hWaalyJWhXSVue/9lHE4YWAeENlCMzJWpuwyRo5DKyzDdkFnuQzzY7SZzbeC+t/eVubmPRrKy/7n6eNwgiHf+x6kda3affxr8h56du70ob9Hn2iFKNoVZ03G/ITeJ2vnulr5iRnHouVfwJRvn7yEsNzxW0d+QuelCPhperJ5j2bnT3d+FlLxJpv39v/gkdd6mZhxeMGY79S+oYemhoSZ1xMrjpIRcwtWbhZVSZdlpcQRsqwVIHSLppxDYqSuplLi0AaEHkCKLFLi0ICIm2TzUvr35yZtvmWeFIacPee8+F47hvItU2gAAslzC5bLuKpPBUjwo4olSso3y0nhZPMuzc6/yrEpLyabd6Oub8x3jBlLKfnuQvYoh8uUWBl6uRSy9K2TQ4IXCM23D7KFJjpIYOYHYOaqeM3tssgtJN+hVLt//8I2bjU7/9qhv+d81vVk887iZVrxSiIkfun5joHMi5M46Pnes3flStykKevkBo8so2DyLO/cdvMtlqrhcrYdQ+Qx32XMiEAd+yKxJeU7FaxCT27cEVEBmzs+NB6WmYd8L/JviS0x36mpdh/x9dBE3QKlrBqd9/kF7GgJUyH4Ct73PXPkmwt2oYn4pI4hswSR23jddcModW6ZiTIJTZRe6jF9nESJ+5DyPSXITERU7T76OZPQr3e+HyPJoTtZk8htcn7n3puEb3w2et2+ZBOaKI3UQfcBKha5Dff3lyQzUWahifqlJkrzjJUx29ACRy4Gn7GSSWYiAUITDUtNlOYpWBZFbpMiNwunb8goM5EQoYkWSx2TEmSu4fyRI7fMRIKErkkpdkkit0kptgSRa8QJXRNb7JJlrokttSSRa6qnD38SKXST+YU3ej9be+/Thf8GMh8wJLVLLut/IxUVQrvQtxMg81H6pJYuqwsmbpKFzH705WWoMmtBvdCQOQyrUqsWWnvypaI5r6qF7gPV2Q2LeaqePvxR5Unh/MKZzvct7qTU9J8kfsIcyXjk3/XtgRiZfSYQF3A39WRt1cwkPCqF7qvO2RjzjBfB0wXML5xRV6XN9NBZqnOKh1JmetClmKPbSNQJLaI6c0gn5AmuIvLtgTqhu2CrLjkkY9ymhSpd7kQzvuSulqFPnYqBIkdYHrwZ6zW/mOHwJ+TQT0TZYtnPe/797/JS33IkPUxKEblNwri0tx3qhU6GVJlrpMeXCQgNTKFG6PnFN4+8l+zwqKX6JYqzK69d+ZeIGqHZ0CJzjbZ4EwOhgSkUDdsxoLXascWd24EChu0AaAKhgSkgdI3WdqNGe/yRgNDAFLg4CbijwBVUaGCKZRX/7YAQ5LuipkKvXf/4yHtWbuyURldeu/IvETVCA+AChK4RdLd1ENrjj4R6odF2xEV7PlUJraWPs4amvKsSOjlaD9ta406Aoqvt+q+6036YlEJ/HnPvc8NX261d/yjtBrRVu8TxJs93ZNQJ3UfUKq1F6ohxWjnKqRRaW9XQisY8Lwloe2K10mVVaY7qnHsfB7xUVmgiorVr3dWjCKkZZO7Lr3TUCj1EdKmliB05Fit9cxOFw3YHr7VrH6bISTe5pWbc/n5e8+/fkFf19MEPeymSwsn80lud75uYiCaRyP2tBmORSIAJoYkySE2UVuyEFdmqzERGe+gmSfvEFP114p7dYt/cpNoxUqGJiDZ6qjQR8zSxQp+CNSTzFQPVmciY0ESCpBZGCTITGRSaaFhqorLEXtRiWJKZiKjaefC9OaGJiDYuvT34eQlSL5b5A6ZI+DArNNFiqYlsiu1y4mdRZiLjoxwuO83aWX/JMhMRVTvbdit0k43Ltqu1k8hX7YpcU4zQRG5SE+kS2/UIU4LMRIUJXeMqNpFMuX3apFJErilSaCI/qYlkiO3b75cmMxFRtbP9XZFC12xcfidoOQ7BQ09Yr1x9P3Ikeihe6JpQsZuMkTzGaEvJItdA6BYxxOYGIh8AoQeQLDck7gZCOyJBbki8GAgdAKfckNgPCB2RMaJD3DhUO9vfQmhgBtMXJ4HywGPdgClQoYEpIDQwBYQGpoDQwBR4kiwwBSo0MAWEBqaA0MAUEBqYAkIDU0BoYAoM2wFT4OIkYAq0HMAUEBqYAkIDU0BoYAoIDUyBYTtgClRoYAoIDUwBoYEpIDQwBYQGpvgfEFhL+AG6DeUAAAAASUVORK5CYII=" />
+<link rel="icon" type="image/png" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAJ2klEQVR4nO2dS3PURhDHWy5/Br5LwiPkQQ5JztgQKPgGeP1BdtffAKhgDOe8qpIAeZAc87jkUUmqkkMOpgpCSOVijHMwwrIsaWdGMz3dPf9f1VbBLpJ6Wz9arVlpVO3999ceAWCE5b09+AzssJQ7AABiAqGBKSA0MAWEBqaA0MAUy0QY5QB2QIUGpoDQwBQQGpgCQgNTQGhgimUMcgBLYNgOmAItBzAFhAamgNDAFBAamAJCA1Ms5w5AMtOzL/V+tn77m+Li0ED17N8/MW7XYHr2Ze9l1m9/bTYObUDo54QI1CaGUFLi0Ap6aIojUYz1SIlDM0VX6EU7frK22vvZbL41uKxPlZQShwWKFXpIoiGB2gwJ5SKTlDisUD17Up7Q05VuiXwEatMn1PqtfpmkxGEJ9NDPGSNRjOWlxaGV6tmTP4qq0NOV40feiylBV4Vcv3VfbBzWKKpCp5aob33t7UqJwyJFCd0m1eHZd71S4rBAMULnrk719qXEYZVihG6Tunq5rl9KHFYo4qSwXZU4d/LQ+HDOOKyeIBZboYFNzN8kO105MW4F262e81imyhY5junKcVq/9dWodUikuArtfJjfPn5UoqH3PbcnJQ5rFCe0Ey6ieMikPg5FQGhgiiXaI7L6avfPToddn4oXWB1zxdHe7nTlRPZ9FPuFCg1MAaGbhFTcFD2slDgUYn7YDizC1v5HhQamgNDAFCommpmunuz9bH3rS8ZIykBzvpeldlCzgaQ2aSZ/IjzZEqn3v5V8i6vQrokdWlZioqViLd9ihB6T2GjrOnbff/grxcVKUuJwRJLYIobtZqunBj8fM9EK8Cc037PVkzTZ+iJFSM5Uu//8ntXoIZljTbTivU7X6uhYFbtikxJHk1j5zil11pajT+aQSx3rZVCx/Ymd79nqqWxSZ7s4KabMMZcnIreKx9GzRoyj7z96qnzPVk/h4iSO2YecK/ix+92y9L3vuT3uOLqQMttTTLIIPTt3tDpzTLQSRC1OBIFyxRHcw3vQtb6u/ZwadqE5ZE69Xk1wyDy0Xm6pl/gbncPkmJeC68SxvZ3Jzc+zxHEohizzgPD5xVqhZ+de4dzcIKllcl1/yjikjPhw7vesJ4VcLYGE1qOuzu0qzRpDAfkWNcoxSH3bvuft+0OkqmC+65VSSQ+RIN8cVLuPf2P5pbB92PGal2KICENoqedl7qrKXYfhlHFIyDfH0Ul2hWaalyJWhXSVue/9lHE4YWAeENlCMzJWpuwyRo5DKyzDdkFnuQzzY7SZzbeC+t/eVubmPRrKy/7n6eNwgiHf+x6kda3affxr8h56du70ob9Hn2iFKNoVZ03G/ITeJ2vnulr5iRnHouVfwJRvn7yEsNzxW0d+QuelCPhperJ5j2bnT3d+FlLxJpv39v/gkdd6mZhxeMGY79S+oYemhoSZ1xMrjpIRcwtWbhZVSZdlpcQRsqwVIHSLppxDYqSuplLi0AaEHkCKLFLi0ICIm2TzUvr35yZtvmWeFIacPee8+F47hvItU2gAAslzC5bLuKpPBUjwo4olSso3y0nhZPMuzc6/yrEpLyabd6Oub8x3jBlLKfnuQvYoh8uUWBl6uRSy9K2TQ4IXCM23D7KFJjpIYOYHYOaqeM3tssgtJN+hVLt//8I2bjU7/9qhv+d81vVk887iZVrxSiIkfun5joHMi5M46Pnes3flStykKevkBo8so2DyLO/cdvMtlqrhcrYdQ+Qx32XMiEAd+yKxJeU7FaxCT27cEVEBmzs+NB6WmYd8L/JviS0x36mpdh/x9dBE3QKlrBqd9/kF7GgJUyH4Ct73PXPkmwt2oYn4pI4hswSR23jddcModW6ZiTIJTZRe6jF9nESJ+5DyPSXITERU7T76OZPQr3e+HyPJoTtZk8htcn7n3puEb3w2et2+ZBOaKI3UQfcBKha5Dff3lyQzUWahifqlJkrzjJUx29ACRy4Gn7GSSWYiAUITDUtNlOYpWBZFbpMiNwunb8goM5EQoYkWSx2TEmSu4fyRI7fMRIKErkkpdkkit0kptgSRa8QJXRNb7JJlrokttSSRa6qnD38SKXST+YU3ej9be+/Thf8GMh8wJLVLLut/IxUVQrvQtxMg81H6pJYuqwsmbpKFzH705WWoMmtBvdCQOQyrUqsWWnvypaI5r6qF7gPV2Q2LeaqePvxR5Unh/MKZzvct7qTU9J8kfsIcyXjk3/XtgRiZfSYQF3A39WRt1cwkPCqF7qvO2RjzjBfB0wXML5xRV6XN9NBZqnOKh1JmetClmKPbSNQJLaI6c0gn5AmuIvLtgTqhu2CrLjkkY9ymhSpd7kQzvuSulqFPnYqBIkdYHrwZ6zW/mOHwJ+TQT0TZYtnPe/797/JS33IkPUxKEblNwri0tx3qhU6GVJlrpMeXCQgNTKFG6PnFN4+8l+zwqKX6JYqzK69d+ZeIGqHZ0CJzjbZ4EwOhgSkUDdsxoLXascWd24EChu0AaAKhgSkgdI3WdqNGe/yRgNDAFLg4CbijwBVUaGCKZRX/7YAQ5LuipkKvXf/4yHtWbuyURldeu/IvETVCA+AChK4RdLd1ENrjj4R6odF2xEV7PlUJraWPs4amvKsSOjlaD9ta406Aoqvt+q+6036YlEJ/HnPvc8NX261d/yjtBrRVu8TxJs93ZNQJ3UfUKq1F6ohxWjnKqRRaW9XQisY8Lwloe2K10mVVaY7qnHsfB7xUVmgiorVr3dWjCKkZZO7Lr3TUCj1EdKmliB05Fit9cxOFw3YHr7VrH6bISTe5pWbc/n5e8+/fkFf19MEPeymSwsn80lud75uYiCaRyP2tBmORSIAJoYkySE2UVuyEFdmqzERGe+gmSfvEFP114p7dYt/cpNoxUqGJiDZ6qjQR8zSxQp+CNSTzFQPVmciY0ESCpBZGCTITGRSaaFhqorLEXtRiWJKZiKjaefC9OaGJiDYuvT34eQlSL5b5A6ZI+DArNNFiqYlsiu1y4mdRZiLjoxwuO83aWX/JMhMRVTvbdit0k43Ltqu1k8hX7YpcU4zQRG5SE+kS2/UIU4LMRIUJXeMqNpFMuX3apFJErilSaCI/qYlkiO3b75cmMxFRtbP9XZFC12xcfidoOQ7BQ09Yr1x9P3Ikeihe6JpQsZuMkTzGaEvJItdA6BYxxOYGIh8AoQeQLDck7gZCOyJBbki8GAgdAKfckNgPCB2RMaJD3DhUO9vfQmhgBtMXJ4HywGPdgClQoYEpIDQwBYQGpoDQwBR4kiwwBSo0MAWEBqaA0MAUEBqYAkIDU0BoYAoM2wFT4OIkYAq0HMAUEBqYAkIDU0BoYAoIDUyBYTtgClRoYAoIDUwBoYEpIDQwBYQGpvgfEFhL+AG6DeUAAAAASUVORK5CYII=" />
+<title>小向的自建房 · 脆脆与布丁</title>
 <style>
-  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
-  :root{
-    --bg:#f2f6fc;
-    --card:#ffffff;
-    --line:#e3eaf4;
-    --text:#152238;
-    --muted:#6b7c93;
-    --theme:#6366f1;
-    --shadow:0 1px 3px rgba(20,40,80,.05), 0 10px 28px -16px rgba(20,40,80,.16);
-    --radius:16px;
-  }
-  html,body{height:100%;}
-  body{
-    margin:0;
-    background:
-      radial-gradient(900px 420px at 100% -8%, rgba(99,102,241,.10), transparent 60%),
-      radial-gradient(760px 420px at 0% 0%, rgba(14,165,233,.09), transparent 55%),
-      var(--bg);
-    color:var(--text);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-    font-size:14px; line-height:1.55;
-    -webkit-font-smoothing:antialiased;
-    overscroll-behavior-y:none;
-  }
+  *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body, button, input, select, textarea, label { touch-action: manipulation; }
 
-  /* ---------- 顶栏 ---------- */
-  .topbar{
-    position:sticky; top:0; z-index:50;
-    display:flex; align-items:center; gap:20px; flex-wrap:wrap;
-    padding:12px 24px;
-    background:rgba(255,255,255,.86); backdrop-filter:blur(12px);
-    border-bottom:1px solid var(--line);
-  }
-  .brand{font-weight:800; font-size:16px; letter-spacing:.3px; white-space:nowrap;}
-  .brand span{color:var(--theme); transition:color .25s;}
-  .tabs{display:flex; gap:6px; flex-wrap:wrap;}
-  .tabs button{
-    border:0; background:transparent; color:var(--muted);
-    padding:7px 15px; border-radius:10px; cursor:pointer; font-size:14px; font-weight:600;
-    font-family:inherit; transition:.18s; display:flex; align-items:center; gap:6px;
-    white-space:nowrap;
-  }
-  .tabs button:hover{background:#eef2f9; color:var(--text);}
-  .tabs button.active{background:var(--tc); color:#fff; box-shadow:0 4px 14px -6px var(--tc);}
-
-  main{max-width:1160px; margin:0 auto; padding:24px 20px 100px;}
-  .view{display:none;}
-  .view.active{display:block; animation:fade .22s ease;}
-  @keyframes fade{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;}}
-
-  .view-head{display:flex; align-items:flex-start; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:18px;}
-  .view-head h2{margin:0 0 4px; font-size:21px; letter-spacing:.3px; display:flex; align-items:center; gap:8px;}
-  .sub{margin:0; color:var(--muted); font-size:13px;}
-
-  /* 轻量更新提醒徽章 */
-  .update-badge{
-    display:inline-flex; align-items:center; gap:6px;
-    font-size:12px; font-weight:600; color:var(--muted);
-    background:#fff; border:1px solid var(--line);
-    padding:5px 12px; border-radius:99px; white-space:nowrap;
-    align-self:center;
-  }
-  .update-badge .dot{width:6px; height:6px; border-radius:50%; background:currentColor; flex:none;}
-  .update-badge.stale{color:#e0455c; border-color:#f5cdd4; background:#fef6f7;}
-
-  /* ---------- 通用 ---------- */
-  .panel{
-    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
-    padding:18px 20px; margin-bottom:18px; box-shadow:var(--shadow);
-  }
-  .panel-head{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:12px;}
-  .panel-head h3{margin:0; font-size:15px; font-weight:700;}
-
-  .btn{
-    background:var(--theme); color:#fff; border:1px solid transparent;
-    border-radius:10px; padding:8px 15px; cursor:pointer; font-size:13px; font-weight:600;
-    font-family:inherit; transition:.16s; white-space:nowrap;
-    display:inline-flex; align-items:center; gap:6px; justify-content:center;
-  }
-  .btn:hover{filter:brightness(1.08); transform:translateY(-1px);}
-  .btn:active{transform:none;}
-  .btn.ghost{background:#fff; border-color:var(--line); color:var(--text);}
-  .btn.ghost:hover{background:#f5f8fd; border-color:#cfdae9;}
-  .btn.danger{background:#fff; border-color:#f3c8ce; color:#e0455c;}
-  .btn.danger:hover{background:#fdf2f4;}
-  .btn.sm{padding:6px 12px; font-size:12px;}
-  .btn.xs{padding:3px 9px; font-size:11px; border-radius:7px;}
-
-  select, input[type="number"], input[type="text"], input[type="datetime-local"]{
-    background:#fff; border:1px solid #d8e2ef; color:var(--text);
-    border-radius:9px; padding:7px 10px; font-size:13px; outline:none;
-    font-family:inherit; transition:.15s; max-width:100%;
-  }
-  select:focus, input:focus, textarea:focus{border-color:var(--theme); box-shadow:0 0 0 3px rgba(99,102,241,.10);}
-  textarea{
-    width:100%; min-height:110px; background:#fff; border:1px solid #d8e2ef;
-    border-radius:10px; padding:10px; font-family:ui-monospace,Menlo,Consolas,monospace;
-    font-size:12px; resize:vertical; outline:none; color:var(--text); line-height:1.5;
+  :root {
+    --bg: #f6f5f2;
+    --card: #ffffff;
+    --surface: #f5f4f0;
+    --surface-2: #eceae4;
+    --line: rgba(0, 0, 0, 0.06);
+    --line-strong: rgba(0, 0, 0, 0.12);
+    --text: #1d1d1f;
+    --text-secondary: #424245;
+    --muted: #86868b;
+    --muted-light: #aeaeb2;
+    --theme: #ff9500;
+    --theme-soft: rgba(255, 149, 0, 0.12);
+    --blue: #007aff;
+    --green: #34c759;
+    --red: #ff3b30;
+    --purple: #af52de;
+    --pink: #ff2d55;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.03), 0 12px 32px -12px rgba(0, 0, 0, 0.07);
+    --shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.05), 0 20px 44px -14px rgba(0, 0, 0, 0.11);
+    --radius: 22px;
+    --radius-sm: 14px;
+    --radius-xs: 10px;
   }
 
-  .seg{display:inline-flex; background:#eef2f9; border-radius:11px; padding:3px; gap:2px; flex-wrap:wrap;}
-  .seg button{
-    background:transparent; border:0; color:var(--muted); padding:5px 12px;
-    border-radius:9px; cursor:pointer; font-size:13px; font-weight:600; font-family:inherit;
+  html, body { height: 100%; }
+
+  body {
+    margin: 0;
+    background-color: #fbf7f0;
+    background-image:
+      radial-gradient(960px 480px at 88% -8%, rgba(255, 149, 0, 0.11), transparent 62%),
+      radial-gradient(780px 420px at 8% 0%, rgba(255, 110, 140, 0.07), transparent 58%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23e8a87c' fill-opacity='0.09'%3E%3Cellipse cx='30' cy='34' rx='5.5' ry='4.5'/%3E%3Ccircle cx='23' cy='27' r='2.2'/%3E%3Ccircle cx='30' cy='25' r='2.2'/%3E%3Ccircle cx='37' cy='27' r='2.2'/%3E%3Cellipse cx='90' cy='92' rx='5' ry='4' transform='rotate(-18 90 92)'/%3E%3Ccircle cx='83' cy='85' r='2'/%3E%3Ccircle cx='90' cy='83' r='2'/%3E%3Ccircle cx='97' cy='86' r='2'/%3E%3C/g%3E%3C/svg%3E");
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: "SF Pro Rounded", ui-rounded, "Yuanti SC", "Hiragino Maru Gothic ProN", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overscroll-behavior-y: none;
   }
-  .seg button.active{background:#fff; color:var(--theme); box-shadow:0 1px 4px rgba(20,40,80,.10);}
 
-  /* ---------- KPI ---------- */
-  .kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin-bottom:20px;}
-  .kpi{
-    border:1px solid var(--line); border-radius:var(--radius); padding:15px 17px;
-    background:var(--card); box-shadow:var(--shadow); position:relative; overflow:hidden;
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.16); border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(0, 0, 0, 0.28); }
+
+  /* ---------- 顶栏（Apple 毛玻璃分段导航） ---------- */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(246, 245, 242, 0.82);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--line);
   }
-  .kpi::after{content:''; position:absolute; inset:0 0 auto auto; width:88px; height:88px;
-    background:radial-gradient(circle at 100% 0, var(--kc, #6366f1) 0%, transparent 70%); opacity:.13; pointer-events:none;}
-  .kpi-label{color:var(--muted); font-size:12px; font-weight:600; display:flex; align-items:center; gap:6px;}
-  .kpi-value{font-size:25px; font-weight:800; margin:5px 0 1px; font-variant-numeric:tabular-nums; letter-spacing:-.5px;}
-  .kpi-sub{color:var(--muted); font-size:12px;}
-
-  /* ---------- 模块进度卡 ---------- */
-  .mp-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; margin-bottom:20px;}
-  .mp-card{
-    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
-    padding:16px 18px; box-shadow:var(--shadow); position:relative; overflow:hidden;
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 11px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
   }
-  .mp-card::before{content:''; position:absolute; left:0; top:0; bottom:0; width:5px; background:var(--mc);}
-  .mp-head{display:flex; align-items:center; gap:9px; margin-bottom:14px;}
-  .mp-icon{font-size:19px; line-height:1;}
-  .mp-name{font-weight:800; font-size:15px;}
-  .mp-avg{margin-left:auto; font-size:13px; font-weight:800; padding:3px 10px; border-radius:99px;}
-  .mp-rows{display:flex; flex-direction:column; gap:9px;}
-  .mp-row{display:flex; align-items:center; gap:9px;}
-  .mp-label{width:92px; flex:none; font-size:12px; color:var(--muted); font-weight:600;
-    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
-    display:flex; align-items:center; gap:4px;}
-  .mp-pct{width:52px; flex:none; text-align:right; font-size:12px; font-weight:800;
-    font-variant-numeric:tabular-nums;}
-
-  .bar-wrap{height:7px; background:#eef2f8; border-radius:99px; overflow:hidden; flex:1; min-width:44px;}
-  .bar{height:100%; border-radius:99px; transition:width .5s cubic-bezier(.2,.8,.2,1);}
-
-  /* 方向标签（模块页 / 弹窗使用） */
-  .dir-tag{
-    font-size:10px; font-weight:700; padding:1px 5px; border-radius:4px;
-    background:#f0f4fa; color:#8b9bb0; flex:none;
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 17px;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    color: var(--text);
   }
-  .dir-tag.lower{background:#eef6ff; color:#3b82f6;}
-  .dir-tag.higher{background:#eefbf4; color:#10b981;}
-
-  /* ---------- 指标卡片 ---------- */
-  .cards{display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px; margin-bottom:18px;}
-  .card{
-    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
-    padding:16px 18px 14px; display:flex; flex-direction:column; box-shadow:var(--shadow);
-    transition:.18s;
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    background: linear-gradient(180deg, #fff6e8 0%, #ffe8cc 100%);
+    border: 1.5px solid rgba(140, 74, 28, 0.16);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 2px 8px rgba(251, 146, 60, 0.22);
+    flex: none;
   }
-  .card:hover{transform:translateY(-2px); box-shadow:0 4px 10px rgba(20,40,80,.06), 0 18px 36px -20px rgba(20,40,80,.28);}
-  .mc-head{display:flex; justify-content:space-between; align-items:flex-start; gap:10px;}
-  .mc-name{font-size:12.5px; color:var(--muted); font-weight:700; display:flex; align-items:center; gap:5px; flex-wrap:wrap;}
-  .mc-cur{font-size:23px; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:-.4px; margin-top:2px;}
-  .mc-pct{font-size:19px; font-weight:800; font-variant-numeric:tabular-nums;}
-  .mc-hint{font-size:11px; color:#94a3b8; margin-top:4px;}
-  .mc-foot{display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-top:10px;}
-  .tgt-inp{font-size:12px; color:var(--muted); display:flex; align-items:center; gap:6px; font-weight:600;}
-  .tgt-inp input{width:88px; padding:4px 8px; font-size:12px; border-radius:8px;}
-  .mc-btns{display:flex; gap:7px;}
-  .metric .bar-wrap{margin:11px 0 3px;}
-
-  /* ---------- 资产总额 ---------- */
-  .total-panel{display:flex; align-items:baseline; gap:18px; flex-wrap:wrap;
-    background:linear-gradient(120deg, #fffaf0 0%, #ffffff 60%); border-color:#f6e3c2;}
-  .tp-label{color:var(--muted); font-size:12px; font-weight:700;}
-  .tp-value{font-size:27px; font-weight:800; color:#e08a00; font-variant-numeric:tabular-nums; letter-spacing:-.5px;}
-  .tp-sub{color:var(--muted); font-size:12px;}
-
-  .subgroup{margin-bottom:16px;}
-  .subgroup-title{font-size:12px; color:var(--muted); letter-spacing:1px; font-weight:800; margin:0 0 9px 3px;}
-
-  /* ---------- 图表 ---------- */
-  canvas#mainChart{width:100%; height:290px; display:block;}
-  .chart-note{color:#94a3b8; font-size:12px; margin-top:8px; line-height:1.7;}
-  .chart-note .legend{display:inline-flex; align-items:center; gap:5px; margin-top:4px;}
-
-  /* ---------- 记录行通用 ---------- */
-  .rec-row{display:flex; align-items:center; gap:8px; padding:7px 2px; font-size:12px;
-    border-bottom:1px solid #f1f5fa;}
-  .rec-row:last-child{border-bottom:0;}
-  .rec-time{color:var(--muted); width:116px; flex:none; font-variant-numeric:tabular-nums; font-size:11.5px;}
-  .rec-val{font-weight:800; width:80px; flex:none; font-variant-numeric:tabular-nums;}
-  .rec-note{color:#8b9bb0; flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
-  .rec-acts{display:flex; gap:5px; flex:none;}
-  .empty{color:#9aabbd; font-size:12px; padding:16px 2px; text-align:center;}
-
-  /* ---------- 记录面板 ---------- */
-  .records-box{
-    max-width:680px; padding:0; overflow:hidden;
-    display:flex; flex-direction:column; max-height:86vh;
+  .brand-mark svg { width: 26px; height: 26px; }
+  .brand-title-svg {
+    height: 30px;
+    width: auto;
+    display: block;
   }
-  .records-head{
-    display:flex; justify-content:space-between; align-items:flex-start; gap:10px;
-    padding:18px 20px 14px; border-bottom:1px solid var(--line);
+  .brand-sub {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-left: 2px;
   }
-  .records-head h3{margin:0 0 2px; font-size:16px; font-weight:800;}
-  .records-sub{font-size:12px; color:var(--muted);}
-  .records-toolbar{
-    display:flex; gap:9px; padding:12px 20px; border-bottom:1px solid var(--line);
-    background:#fbfdff;
+
+  .tabs {
+    display: flex;
+    gap: 2px;
+    background: rgba(118, 118, 128, 0.12);
+    padding: 3px;
+    border-radius: 99px;
+    align-items: center;
   }
-  .records-toolbar input{flex:1; min-width:0;}
-  .records-list{
-    flex:1; overflow-y:auto; padding:6px 20px 20px;
-    -webkit-overflow-scrolling:touch;
+  .tabs button {
+    border: 0;
+    background: transparent;
+    color: var(--text-secondary);
+    padding: 6px 16px;
+    border-radius: 99px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    user-select: none;
   }
-  .rec-group{margin-top:14px;}
-  .rec-group:first-child{margin-top:6px;}
-  .rec-group-title{
-    font-size:11px; font-weight:800; color:var(--muted);
-    letter-spacing:1px; margin-bottom:2px; padding-left:2px;
+  .tabs button:hover { color: var(--text); }
+  .tabs button.active {
+    background: #ffffff;
+    color: var(--text);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
   }
-  .rec-group-title span{font-weight:400; opacity:.7;}
 
-  /* ---------- 弹窗 ---------- */
-  .modal{position:fixed; inset:0; background:rgba(23,34,56,.42); backdrop-filter:blur(2px);
-    display:flex; align-items:center; justify-content:center; z-index:100; padding:20px;}
-  .modal[hidden]{display:none;}
-  #modal{z-index:120;}
-  .modal-box{
-    width:100%; max-width:400px; background:var(--card); border-radius:18px; padding:22px;
-    box-shadow:0 24px 70px rgba(20,40,80,.30); animation:pop .18s ease;
-    max-height:90vh; overflow:auto;
+  main {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 24px 24px 96px;
   }
-  .modal-box.wide{max-width:1020px;}
-  @keyframes pop{from{transform:scale(.96); opacity:0;} to{transform:none; opacity:1;}}
-  .modal-box h3{margin:0 0 16px; font-size:16px; font-weight:800;}
-  .field{display:block; margin-bottom:13px;}
-  .field span{display:block; font-size:12px; color:var(--muted); margin-bottom:5px; font-weight:700;}
-  .field input{width:100%;}
-  .modal-hint{font-size:11.5px; color:#94a3b8; margin:-4px 0 14px; line-height:1.6;}
-  .modal-actions{display:flex; justify-content:flex-end; gap:9px; margin-top:8px;}
-
-  /* ---------- 指标管理 ---------- */
-  .manage-list{max-height:50vh; overflow:auto; margin-bottom:12px; padding-right:2px;}
-  .mrow, .manage-head{
-    display:grid;
-    grid-template-columns:38px 1fr 48px 96px 62px 68px 56px 68px 108px 26px;
-    gap:6px; align-items:center;
+  .view { display: none; }
+  .view.active {
+    display: block;
+    animation: fadeUp 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
-  .manage-head{font-size:11px; color:var(--muted); font-weight:800; padding-bottom:6px;}
-  .mrow{padding:7px 0; border-bottom:1px solid #f1f5fa;}
-  .mrow input, .mrow select{width:100%; padding:6px 8px; font-size:12.5px; border-radius:8px;}
-  .mrow .m-icon{text-align:center; padding:6px 2px; font-size:15px;}
-  .mrow .m-del{padding:4px 0; font-size:12px; width:100%;}
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
 
-  .row-btns{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;}
-  .muted{color:var(--muted);}
-  .small{font-size:12px;}
-  .dump{background:#f6f9fd; border-radius:12px; padding:14px; font-size:12px; overflow:auto;
-    max-height:300px; color:var(--muted); margin:0; font-family:ui-monospace,Menlo,Consolas,monospace;}
+  /* ---------- 通用面板与按钮 ---------- */
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+  }
+  .panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .panel-head h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 4px 2px 12px;
+  }
+  .section-title-row h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
 
-  /* ---------- 手机适配 ---------- */
-  @media (max-width: 760px){
-    main{padding:16px 12px calc(90px + env(safe-area-inset-bottom));}
-    .topbar{padding:10px 12px; gap:10px;}
-    .brand{font-size:15px;}
-    .tabs{width:100%; overflow-x:auto; flex-wrap:nowrap; padding-bottom:2px; scrollbar-width:none;}
-    .tabs::-webkit-scrollbar{display:none;}
-    .tabs button{flex:none; padding:8px 13px; font-size:13px;}
+  .btn {
+    background: var(--theme);
+    color: #fff;
+    border: 0;
+    border-radius: 99px;
+    padding: 8px 18px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    justify-content: center;
+  }
+  .btn:hover {
+    filter: brightness(1.05);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px -6px var(--theme);
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn.ghost { background: var(--surface); color: var(--text); }
+  .btn.ghost:hover { background: var(--surface-2); box-shadow: none; }
+  .btn.soft { background: var(--theme-soft); color: #c96a00; }
+  .btn.soft:hover { background: rgba(255, 149, 0, 0.2); box-shadow: none; }
+  .btn.danger { background: rgba(255, 59, 48, 0.1); color: #ff3b30; }
+  .btn.danger:hover { background: rgba(255, 59, 48, 0.16); box-shadow: none; }
+  .btn.sm { padding: 6px 14px; font-size: 12.5px; }
+  .btn.xs { padding: 4px 10px; font-size: 11.5px; }
 
-    .kpis{grid-template-columns:repeat(2,1fr); gap:10px;}
-    .kpi{padding:13px 14px;}
-    .kpi-value{font-size:21px;}
+  select, input[type="text"], input[type="datetime-local"], input[type="date"], input[type="time"] {
+    background: var(--surface);
+    border: 1px solid transparent;
+    color: var(--text);
+    border-radius: var(--radius-xs);
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    outline: none;
+    font-family: inherit;
+    transition: all 0.18s;
+    max-width: 100%;
+  }
+  select:hover, input:hover { background: var(--surface-2); }
+  select:focus, input:focus, textarea:focus {
+    background: #ffffff;
+    border-color: var(--theme);
+    box-shadow: 0 0 0 3px rgba(255, 149, 0, 0.16);
+  }
+  textarea {
+    width: 100%;
+    min-height: 120px;
+    background: var(--surface);
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px;
+    resize: vertical;
+    outline: none;
+    color: var(--text);
+    line-height: 1.55;
+    transition: all 0.18s;
+  }
 
-    .mp-grid{grid-template-columns:1fr; gap:12px;}
-    .cards{grid-template-columns:1fr; gap:12px;}
-    .panel{padding:14px 15px;}
+  .seg {
+    display: inline-flex;
+    background: rgba(118, 118, 128, 0.12);
+    border-radius: 99px;
+    padding: 3px;
+    gap: 2px;
+  }
+  .seg button {
+    background: transparent;
+    border: 0;
+    color: var(--text-secondary);
+    padding: 5px 13px;
+    border-radius: 99px;
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 600;
+    font-family: inherit;
+    transition: all 0.18s;
+    white-space: nowrap;
+  }
+  .seg button:hover { color: var(--text); }
+  .seg button.active {
+    background: #ffffff;
+    color: var(--text);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  }
 
-    canvas#mainChart{height:240px;}
+  /* ---------- Hero Bento：大互动区 + 小心情卡；第二排全宽周期备忘长条 ---------- */
+  .hero-bento {
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+  .companion-card {
+    background: linear-gradient(145deg, #ffffff 0%, #fffaf2 100%);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .mascot-stage {
+    position: relative;
+    width: 230px;
+    height: 154px;
+    border-radius: 18px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    background: linear-gradient(180deg, #fff5d6 0%, #fef9ec 74%, #e5f3d8 74%, #d6ebc4 100%);
+    flex: none;
+    overflow: hidden;
+    user-select: none;
+    transition: background 0.45s ease;
+  }
+  .mascot-stage.weather-cloudy {
+    background: linear-gradient(180deg, #e5e9f0 0%, #f1f4f8 74%, #dce6d8 74%, #cddbc8 100%);
+  }
+  .mascot-stage.weather-rainy {
+    background: linear-gradient(180deg, #cbd5e1 0%, #e2e8f0 74%, #c6d4c8 74%, #b5c6b8 100%);
+  }
+  canvas#mascotCanvas {
+    width: 230px;
+    height: 154px;
+    display: block;
+    cursor: pointer;
+  }
+  .mascot-stage-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+  }
+  .stage-hint {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: nowrap;
+    user-select: none;
+  }
+  .mascot-stage.weather-rainbow {
+    background: linear-gradient(180deg, #e0f2fe 0%, #fef9c3 74%, #dcfce7 74%, #bbf7d0 100%);
+  }
 
-    .modal{align-items:flex-end; padding:0;}
-    .modal-box{max-width:100%; border-radius:20px 20px 0 0;
-      padding:20px 18px calc(20px + env(safe-area-inset-bottom)); max-height:88vh;}
-    .modal-box.wide{max-width:100%;}
-
-    .modal-box.records-box{
-      padding:0; max-width:100%; max-height:90vh;
-      border-radius:20px 20px 0 0;
+  .companion-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .companion-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: nowrap;
+  }
+  @media (max-width: 520px) {
+    .companion-top {
+      flex-wrap: wrap;
     }
-    .records-head{padding:16px 16px 12px;}
-    .records-toolbar{padding:10px 16px;}
-    .records-list{padding:4px 16px calc(16px + env(safe-area-inset-bottom));}
+  }
+  .speech-bubble {
+    background: var(--surface);
+    border-radius: 14px;
+    padding: 11px 14px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--text-secondary);
+    position: relative;
+  }
+  .speech-bubble b.cuicui { color: #1d1d1f; }
+  .speech-bubble b.pudding { color: #d97706; }
 
-    /* 指标管理：卡片式 */
-    .manage-head{display:none;}
-    .mrow{
-      grid-template-columns:44px 1fr 38px;
-      grid-template-areas:
-        "icon name del"
-        "unit scale target"
-        "dir  agg  group"
-        "hint hint hint";
-      gap:6px 8px; padding:12px; border:1px solid #eef2f8; border-radius:12px;
-      margin-bottom:10px; background:#fbfdff;
-    }
-    .mrow .m-icon{grid-area:icon;}
-    .mrow .m-name{grid-area:name; font-weight:700;}
-    .mrow .m-unit{grid-area:unit;}
-    .mrow .m-scale{grid-area:scale;}
-    .mrow .m-target{grid-area:target;}
-    .mrow .m-dir{grid-area:dir;}
-    .mrow .m-agg{grid-area:agg;}
-    .mrow .m-group{grid-area:group;}
-    .mrow .m-note-hint{grid-area:hint;}
-    .mrow .m-del{grid-area:del; align-self:start;}
-
-    .btn{min-height:38px;}
-    .btn.sm{min-height:34px;}
+  .companion-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .shaped-btn {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.18s;
+    user-select: none;
+  }
+  .shaped-btn:hover { transform: translateY(-2px) scale(1.05); filter: drop-shadow(0 4px 10px rgba(217, 119, 6, 0.25)); }
+  .shaped-btn:active { transform: scale(0.94); }
+  .shaped-btn svg { width: 52px; height: 46px; display: block; }
+  .shaped-btn span {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    line-height: 1;
   }
 
-  @media (max-width: 480px){
-    .mp-label{width:88px;}
-    .view-head h2{font-size:19px;}
+  /* 天气 4x2 对称网格排布 */
+  .weather-pills {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+  }
+  .weather-pills button {
+    text-align: center;
+  }
+  .weather-pills button {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--text-secondary);
+    padding: 4px 10px;
+    border-radius: 99px;
+    cursor: pointer;
+    font-size: 11.5px;
+    font-weight: 600;
+    font-family: inherit;
+    white-space: nowrap;
+    transition: all 0.16s;
+  }
+  .weather-pills button:hover {
+    background: var(--surface-2);
+    color: var(--text);
+  }
+  .weather-pills button.active {
+    background: #ffffff;
+    color: #c96a00;
+    border-color: rgba(255, 149, 0, 0.45);
+    box-shadow: 0 2px 8px rgba(255, 149, 0, 0.16);
+  }
 
-    .rec-row{display:grid; grid-template-columns:1fr auto auto; gap:2px 8px; align-items:center;
-      padding:8px 0;}
-    .rec-time{grid-column:1; grid-row:1; width:auto; font-size:11px;}
-    .rec-val{grid-column:2; grid-row:1; width:auto;}
-    .rec-acts{grid-column:3; grid-row:1 / span 2; align-self:center;}
-    .rec-note{grid-column:1 / span 2; grid-row:2; white-space:normal; overflow:visible;
-      font-size:11px; line-height:1.4;}
+  /* 温馨小猫装饰动画 */
+  @keyframes catTailSway {
+    0%, 100% { transform: rotate(-6deg); }
+    50% { transform: rotate(10deg); }
+  }
+  @keyframes catPeekBob {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-3px); }
+  }
+  .cat-decor-wrap {
+    position: relative;
+  }
+  .cat-peek-charm {
+    position: absolute;
+    right: 22px;
+    top: -18px;
+    width: 44px;
+    height: 28px;
+    pointer-events: none;
+    animation: catPeekBob 3.2s ease-in-out infinite;
+  }
+  .cat-peek-tail {
+    transform-origin: 36px 24px;
+    animation: catTailSway 2.4s ease-in-out infinite;
+  }
+  .panel-warm {
+    background: linear-gradient(180deg, #ffffff 0%, #fffcf7 100%);
+  }
+
+  /* 天气背景 */
+  .mascot-stage.weather-overcast {
+    background: linear-gradient(180deg, #d8dee9 0%, #e5e9f0 74%, #d3dfd2 74%, #c4d3c3 100%);
+  }
+  .mascot-stage.weather-stormy {
+    background: linear-gradient(180deg, #94a3b8 0%, #cbd5e1 74%, #b6c5b8 74%, #a3b5a6 100%);
+  }
+  .mascot-stage.weather-snowy {
+    background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 74%, #eef2f6 74%, #e2e8f0 100%);
+  }
+  .mascot-stage.weather-windy {
+    background: linear-gradient(180deg, #dcfce7 0%, #f0fdf4 74%, #d9ead3 74%, #c6dec0 100%);
+  }
+
+  /* 每日详情弹窗内直接补记 */
+  .day-quick-add {
+    margin-top: 12px;
+    padding: 12px 14px;
+    background: #fffaf2;
+    border: 1px dashed rgba(255, 149, 0, 0.35);
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .day-quick-add input,
+  .day-quick-add select {
+    min-width: 0;
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid var(--line);
+  }
+  .day-quick-add-sub {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 8px;
+    align-items: center;
+  }
+  @media (max-width: 480px) {
+    .day-quick-add-sub {
+      grid-template-columns: 1fr 1fr;
+    }
+    .day-quick-add-sub button[type="submit"] {
+      grid-column: 1 / -1;
+      width: 100%;
+    }
+  }
+
+  .mood-kpi-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    padding: 18px 16px;
+  }
+  .mood-kpi-card .kpi-top {
+    width: 100%;
+    justify-content: center;
+    gap: 6px;
+  }
+  .mood-center-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .mood-emoji-circle {
+    width: 52px;
+    height: 52px;
+    border-radius: 99px;
+    background: rgba(255, 149, 0, 0.14);
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+    line-height: 1;
+  }
+  .mood-kpi-card .kpi-val {
+    margin: 0;
+    font-size: 18px;
+  }
+  .memo-strip-panel {
+    grid-column: 1 / -1;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px 20px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  .memo-strip-panel::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0; width: 4px;
+    background: var(--purple);
+  }
+  .memo-strip-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .memo-strip-list {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .memo-chip-card {
+    flex: 0 0 245px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 13px;
+    background: var(--surface);
+    border-radius: 14px;
+    border-left: 3px solid var(--purple);
+    min-width: 0;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.15s;
+  }
+  .memo-chip-card:hover {
+    background: var(--surface-2);
+    transform: translateY(-1px);
+  }
+  .memo-chip-name {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .memo-chip-date {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+  .memo-chip-days {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #7e22ce;
+    background: rgba(175, 82, 222, 0.12);
+    padding: 3px 9px;
+    border-radius: 99px;
+    white-space: nowrap;
+    flex: none;
+  }
+
+
+  /* 颜色选择器与日历日常/备忘视觉区分 */
+  .color-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+  .color-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 99px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: transform 0.15s;
+    padding: 0;
+  }
+  .color-dot:hover { transform: scale(1.12); }
+  .color-dot.active {
+    border-color: var(--text);
+    box-shadow: 0 0 0 2px #fff inset;
+  }
+  .kpi {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    background: var(--card);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .kpi:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+  .kpi::before {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; top: 0; height: 3px;
+    background: var(--kc, var(--theme));
+  }
+  .kpi-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .kpi-val {
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin: 8px 0 4px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .kpi-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  /* ---------- 快速记录卡片 ---------- */
+  .record-form-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1.1fr auto auto;
+    gap: 10px;
+    align-items: center;
+  }
+  .preset-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+  .preset-pill {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--text-secondary);
+    padding: 4px 11px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .preset-pill:hover {
+    background: var(--theme-soft);
+    color: #c96a00;
+    border-color: rgba(255, 149, 0, 0.3);
+  }
+
+  /* ---------- Apple 风格日历 ---------- */
+  .cal-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .cal-month-title {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .cal-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    margin-bottom: 6px;
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .cal-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+  }
+  .cal-cell {
+    min-height: 104px;
+    padding: 7px 8px;
+    border-radius: 13px;
+    background: var(--surface);
+    border: 1px solid transparent;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: all 0.15s;
+    overflow: hidden;
+    user-select: none;
+  }
+  .cal-cell:hover { background: var(--surface-2); }
+  .cal-cell.other { opacity: 0.4; }
+  .cal-cell.selected {
+    background: #ffffff;
+    border-color: var(--theme);
+    box-shadow: 0 4px 14px -4px rgba(255, 149, 0, 0.28);
+  }
+  .cal-cell-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3px;
+  }
+  .cal-num {
+    font-size: 12.5px;
+    font-weight: 700;
+    width: 22px;
+    height: 22px;
+    border-radius: 99px;
+    display: grid;
+    place-items: center;
+    font-variant-numeric: tabular-nums;
+    flex: none;
+  }
+  .cal-cell.today .cal-num {
+    background: #ff3b30;
+    color: #ffffff;
+  }
+  .cal-cell-right {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    min-width: 0;
+  }
+  .cal-hol {
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #ff3b30;
+    background: rgba(255, 59, 48, 0.1);
+    padding: 1px 5px;
+    border-radius: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cal-mood-tag {
+    font-size: 11px;
+    line-height: 1;
+    padding: 2px 5px;
+    border-radius: 6px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .cal-ev-pill {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 7px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .cal-ev-pill.daily {
+    border: 1px solid transparent;
+  }
+  .cal-ev-pill.memo {
+    border-style: dashed;
+    border-width: 1.5px;
+    border-left-width: 4px;
+    border-left-style: solid;
+    font-weight: 700;
+  }
+  .cal-more-pill {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--theme);
+    background: var(--theme-soft);
+    padding: 1px 6px;
+    border-radius: 5px;
+    text-align: center;
+  }
+
+  /* ---------- 记录汇总与筛选 ---------- */
+  .filter-bar {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr 0.9fr 0.9fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .custom-range-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .record-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .record-list.scrollable {
+    max-height: 520px;
+    overflow-y: auto;
+    padding-right: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .record-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    transition: background 0.15s;
+  }
+  .record-item:hover { background: var(--surface-2); }
+  .rec-left { min-width: 0; flex: 1; }
+  .rec-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .rec-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 99px;
+    flex: none;
+  }
+  .rec-badge.daily { background: rgba(0, 122, 255, 0.12); color: #005ec4; }
+  .rec-badge.memo { background: rgba(175, 82, 222, 0.14); color: #7e22ce; }
+  .rec-name { font-size: 14.5px; font-weight: 700; color: var(--text); }
+  .rec-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+  .rec-elapsed { color: #c96a00; font-weight: 600; }
+  .rec-interval { color: #248a3d; font-weight: 600; }
+  .rec-actions { display: flex; gap: 6px; flex: none; }
+
+  /* ---------- 数据管理页 ---------- */
+  .data-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+  .data-grid .panel { margin-bottom: 0; }
+  .row-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  .dump {
+    background: var(--surface);
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 12.5px;
+    line-height: 1.65;
+    overflow: auto;
+    max-height: 240px;
+    color: var(--text-secondary);
+    margin: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  /* ---------- 弹窗（桌面居中 / 手机底部抽屉） ---------- */
+  .modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.36);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 20px;
+  }
+  .modal[hidden] { display: none; }
+  #confirmModal { z-index: 160; }
+  .modal-box {
+    width: 100%;
+    max-width: 500px;
+    background: var(--card);
+    border-radius: 24px;
+    padding: 22px 24px;
+    box-shadow: 0 24px 64px -12px rgba(0, 0, 0, 0.25);
+    animation: pop 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+    max-height: 88vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+  }
+  @keyframes pop {
+    from { transform: scale(0.95) translateY(8px); opacity: 0; }
+    to { transform: none; opacity: 1; }
+  }
+  @keyframes sheetUp {
+    from { transform: translateY(16px); opacity: 0; }
+    to { transform: none; opacity: 1; }
+  }
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .modal-head h3 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+  .field { display: block; margin-bottom: 12px; }
+  .field span { display: block; font-size: 12px; color: var(--text-secondary); margin-bottom: 5px; font-weight: 600; }
+  .field input, .field select { width: 100%; }
+
+  /* 当日事件列表：超过6个自动滚动 */
+  .day-events-scroll {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .day-events-scroll.scrollable {
+    max-height: 348px;
+    overflow-y: auto;
+    padding-right: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .mood-pills-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .mood-pill-btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--text-secondary);
+    padding: 6px 12px;
+    border-radius: 99px;
+    font-size: 12.5px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.16s;
+  }
+  .mood-pill-btn:hover { background: var(--surface-2); }
+  .mood-pill-btn.active {
+    border-color: currentColor;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  }
+
+  .mood-cfg-list {
+    max-height: 300px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .mood-cfg-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 12px;
+    background: var(--surface);
+    border-radius: 12px;
+  }
+
+  .toast-wrap {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+    max-width: min(92vw, 420px);
+  }
+  .toast {
+    background: rgba(29, 29, 31, 0.92);
+    backdrop-filter: blur(12px);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 99px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 12px 30px -6px rgba(0, 0, 0, 0.28);
+    animation: toastIn 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+    text-align: center;
+  }
+  @keyframes toastIn {
+    from { opacity: 0; transform: translateY(-10px) scale(0.96); }
+    to { opacity: 1; transform: none; }
+  }
+  .empty { color: var(--muted-light); font-size: 13px; padding: 24px 8px; text-align: center; }
+
+  @media (max-width: 900px) {
+    .hero-bento { grid-template-columns: 1fr; }
+    .record-form-grid { grid-template-columns: 1fr 1fr; }
+    .filter-bar { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 720px) {
+    main { padding: 16px 14px calc(80px + env(safe-area-inset-bottom)); }
+    .topbar-inner { padding: 10px 14px; }
+    .brand-sub { display: none; }
+    .companion-card { flex-direction: column; align-items: stretch; }
+    .mascot-stage { width: 100%; display: flex; justify-content: center; }
+    .record-form-grid { grid-template-columns: 1fr; }
+    .filter-bar { grid-template-columns: 1fr; }
+    .panel { padding: 16px; }
+    .cal-days, .cal-weekdays { gap: 3px; }
+    .cal-cell { min-height: 70px; padding: 4px 3px; border-radius: 9px; }
+    .cal-num { width: 19px; height: 19px; font-size: 11px; }
+    .cal-hol { display: none; }
+    .cal-mood-tag { font-size: 10px; padding: 1px 3px; }
+    .cal-ev-pill { font-size: 9.5px; padding: 1.5px 4px; }
+    .modal { align-items: flex-end; padding: 0; }
+    .modal-box {
+      max-width: 100%;
+      border-radius: 24px 24px 0 0;
+      padding: 20px 18px calc(20px + env(safe-area-inset-bottom));
+      max-height: 88dvh;
+      animation: sheetUp 0.2s ease-out;
+    }
+    input, select, textarea { font-size: 16px !important; }
   }
 </style>
-
-<style>
-  :root{--bg:#f5f5f7;--card:#fff;--line:#e7e7eb;--text:#1d1d1f;--muted:#77777c;--theme:#167a55;--shadow:0 2px 8px rgba(0,0,0,.035),0 16px 42px -28px rgba(0,0,0,.17);--radius:22px}
-  body{background:#f5f5f7;color:#1d1d1f;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","PingFang SC","Helvetica Neue",sans-serif;letter-spacing:-.15px}
-  .topbar{position:sticky;padding:0 max(24px,calc((100vw - 1260px)/2));min-height:62px;gap:34px;background:rgba(250,250,252,.82);backdrop-filter:saturate(180%) blur(22px);border-bottom:1px solid rgba(0,0,0,.07);box-shadow:none}
-  .brand{font-size:15px;font-weight:700;letter-spacing:-.3px}.brand:before{content:none}.brand span{color:#18845c}
-  .tabs{gap:2px}.tabs button{padding:8px 13px;border-radius:999px;font-size:13px;font-weight:500;color:#626267}.tabs button:hover{background:rgba(0,0,0,.045)}.tabs button.active{background:#1d1d1f;color:#fff;box-shadow:none}
-  main{max-width:1260px;padding:26px 28px 110px}.view-head{margin:0 0 22px;align-items:flex-end}.view-head h2{font-size:23px;letter-spacing:-.65px;font-weight:700}.sub{font-size:13px;color:#86868b}
-  .momentum-hero{min-height:268px;margin:0 0 31px;padding:34px 42px;display:flex;align-items:center;justify-content:space-between;overflow:hidden;position:relative;border-radius:28px;color:#fff;background:linear-gradient(112deg,#102b24 0%,#174d3a 53%,#287454 100%);box-shadow:0 18px 48px -28px rgba(15,65,45,.52)}
-  .momentum-hero:after{content:"";position:absolute;width:560px;height:560px;right:8%;top:-370px;border:1px solid rgba(255,255,255,.12);border-radius:50%;box-shadow:0 0 0 44px rgba(255,255,255,.025),0 0 0 90px rgba(255,255,255,.025)}
-  .hero-copy{position:relative;z-index:1}.hero-kicker{font-size:10px;font-weight:700;letter-spacing:2.4px;color:#a8d8bc;display:flex;align-items:center;gap:9px}.hero-spark{font-size:15px;color:#d8f7a6}.hero-title{font-size:clamp(31px,4vw,48px);line-height:1.2;font-weight:650;letter-spacing:-1.8px;margin:20px 0 12px}.hero-title em{font-style:normal;color:#c8ef9d}.hero-caption{font-size:14px;color:rgba(255,255,255,.69);letter-spacing:.1px}
-  .hero-orbit{position:relative;z-index:1;width:142px;height:142px;margin-right:5%;border:1px solid rgba(255,255,255,.22);border-radius:50%;display:grid;place-items:center;transform:rotate(-18deg);box-shadow:0 0 0 14px rgba(255,255,255,.035),0 0 0 30px rgba(255,255,255,.025)}.orbit-inner{width:94px;height:94px;border-radius:50%;background:linear-gradient(145deg,#d2f2a3,#77c89b);color:#143a2c;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 12px 32px rgba(0,0,0,.18)}.orbit-inner span{font-size:12px;font-weight:700}.orbit-inner b{font-size:32px;line-height:1;font-weight:500}
-  .kpis{gap:16px;margin-bottom:30px}.kpi{padding:22px 23px;border:0;border-radius:20px;box-shadow:0 2px 8px rgba(0,0,0,.025)}.kpi:after{width:116px;height:116px;opacity:.10}.kpi-label{font-size:12px;color:#77777c}.kpi-value{font-size:31px;letter-spacing:-1px;margin:12px 0 3px;color:#1d1d1f}.kpi-sub{font-size:12px;color:#86868b}
-  .panel-head[style]{padding:0 2px 13px!important}.panel-head h3{font-size:17px;letter-spacing:-.3px}.mp-grid,.cards{gap:16px}.mp-card,.card,.panel{border:0;border-radius:20px;box-shadow:0 2px 8px rgba(0,0,0,.027),0 14px 35px -28px rgba(0,0,0,.15)}.mp-card{padding:20px 22px}.mp-card:before{width:3px}.card{padding:21px 22px 19px}.card:hover{transform:translateY(-3px);box-shadow:0 9px 24px rgba(0,0,0,.07)}.panel{padding:23px 25px}
-  .bar-wrap{height:7px;background:#f0f0f2}.bar{border-radius:99px}.btn{border-radius:999px;background:#167a55}.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}.btn.ghost{background:#f5f5f7;border:0;color:#1d1d1f}.btn.ghost:hover{background:#e9e9eb}.btn.danger{background:#fff1f0;color:#d6443e}
-  select,input[type=number],input[type=text],input[type=datetime-local],textarea{border-color:#dedee3;background:#fff;border-radius:11px}textarea{font-family:inherit}.seg{background:#f1f1f3;border-radius:999px;padding:3px}.seg button{border-radius:999px}.seg button.active{color:#1d1d1f}
-  .total-panel{background:linear-gradient(110deg,#fff9e8,#fff);border:1px solid #f2e9d3}.tp-value{color:#a86713}.update-badge{border:0;background:#f0f0f2;border-radius:999px}.update-badge.stale{background:#fff0f0}
-  .modal{background:rgba(0,0,0,.34);backdrop-filter:blur(12px)}.modal-box{border:0;border-radius:24px;box-shadow:0 25px 80px rgba(0,0,0,.22)}.records-box{border-radius:24px}.records-toolbar{background:#fafafc}.records-head{background:#fff}
-  .rec-row{padding:10px 2px;border-bottom-color:#f1f1f3}.dir-tag{border-radius:999px;padding:2px 7px}
-  @media(max-width:760px){.topbar{padding:8px 14px;min-height:unset;gap:8px}.tabs button{padding:7px 11px}.momentum-hero{min-height:220px;padding:26px 23px;border-radius:23px;margin-bottom:23px}.hero-title{font-size:33px;letter-spacing:-1.2px;margin:17px 0 10px}.hero-orbit{width:86px;height:86px;margin-right:0;box-shadow:0 0 0 9px rgba(255,255,255,.035)}.orbit-inner{width:58px;height:58px}.orbit-inner span{font-size:10px}.orbit-inner b{font-size:23px}main{padding:20px 15px calc(90px + env(safe-area-inset-bottom))}.kpis{margin-bottom:24px;gap:10px}.kpi{padding:15px;border-radius:17px}.kpi-value{font-size:23px}.panel{padding:17px}.view-head h2{font-size:21px}}
-  @media(max-width:420px){.momentum-hero{padding:24px 19px}.hero-orbit{width:66px;height:66px}.orbit-inner{width:46px;height:46px}.hero-title{font-size:29px}.hero-kicker{font-size:9px;letter-spacing:1.7px}}
-</style>
-
 </head>
 <body>
 
 <header class="topbar">
-  <div class="brand">个人情况<span>评估</span></div>
-  <nav class="tabs" id="tabs">
-    <button data-view="overview">📊 总览</button>
-    <button data-view="body">💪 身体</button>
-    <button data-view="asset">💰 资产</button>
-    <button data-view="career">🚀 志业</button>
-    <button data-view="data">🗂️ 数据</button>
-  </nav>
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <!-- 橘猫爪子图标（与 iPhone/Chrome 主屏幕图标一致） -->
+        <svg viewBox="0 0 64 56" fill="none">
+          <ellipse cx="14" cy="22" rx="6" ry="7.5" transform="rotate(-18 14 22)" fill="#fdba74" stroke="#8c4a1c" stroke-width="2.6"/>
+          <ellipse cx="26" cy="13" rx="6" ry="8" transform="rotate(-6 26 13)" fill="#fdba74" stroke="#8c4a1c" stroke-width="2.6"/>
+          <ellipse cx="39" cy="13" rx="6" ry="8" transform="rotate(6 39 13)" fill="#fdba74" stroke="#8c4a1c" stroke-width="2.6"/>
+          <ellipse cx="50" cy="22" rx="6" ry="7.5" transform="rotate(18 50 22)" fill="#fdba74" stroke="#8c4a1c" stroke-width="2.6"/>
+          <path d="M16 34C16 25 23 22 32 22C41 22 48 25 48 34C48 44 41 50 32 50C23 50 16 44 16 34Z" fill="#fdba74" stroke="#8c4a1c" stroke-width="2.8"/>
+          <ellipse cx="32" cy="38" rx="9" ry="7" fill="#fda4af"/>
+          <circle cx="14" cy="22" r="2.5" fill="#fda4af"/>
+          <circle cx="26" cy="13" r="2.5" fill="#fda4af"/>
+          <circle cx="39" cy="13" r="2.5" fill="#fda4af"/>
+          <circle cx="50" cy="22" r="2.5" fill="#fda4af"/>
+        </svg>
+      </div>
+      <!-- 手绘感可爱标题：小向的自建房 -->
+      <svg class="brand-title-svg" viewBox="0 0 186 38" fill="none" role="img" aria-label="小向的自建房">
+        <!-- 柔和暖色底晕与小房子屋顶线 -->
+        <path d="M8 15L22 5L36 15" stroke="#fb923c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+        <circle cx="172" cy="9" r="3" fill="#fbbf24"/>
+        <path d="M178 13L180 17L184 18L180 19L178 23L176 19L172 18L176 17Z" fill="#fda4af"/>
+        <text x="10" y="28" font-family="'Yuanti SC','Hiragino Maru Gothic ProN','SF Pro Rounded',ui-rounded,sans-serif" font-size="21" font-weight="800" letter-spacing="1.5" stroke="#fff7ed" stroke-width="5" stroke-linejoin="round" paint-order="stroke" fill="#6b3e1b">小向的自建房</text>
+        <text x="10" y="28" font-family="'Yuanti SC','Hiragino Maru Gothic ProN','SF Pro Rounded',ui-rounded,sans-serif" font-size="21" font-weight="800" letter-spacing="1.5" fill="#8c4a1c">小向的自建房</text>
+        <path d="M12 33Q86 36 164 32" stroke="#fdba74" stroke-width="2.6" stroke-linecap="round" opacity="0.7"/>
+      </svg>
+      <span class="brand-sub">· 脆脆 &amp; 布丁</span>
+    </div>
+
+    <nav class="tabs" id="mainTabs">
+      <button type="button" data-page="journal" class="active">📓 手帐</button>
+      <button type="button" data-page="data">🗂️ 数据管理</button>
+    </nav>
+  </div>
 </header>
 
 <main>
-  <section id="view-overview" class="view active"></section>
-  <section id="view-body" class="view"></section>
-  <section id="view-asset" class="view"></section>
-  <section id="view-career" class="view"></section>
-  <section id="view-data" class="view"></section>
-</main>
+  <!-- ==================== 页面 1：手帐 ==================== -->
+  <section id="page-journal" class="view active">
 
-<!-- 记录弹窗（新增 / 编辑） -->
-<div class="modal" id="modal" hidden>
-  <div class="modal-box">
-    <h3 id="modalTitle">新增记录</h3>
-    <label class="field"><span>时间（可手动修改）</span><input type="datetime-local" id="recTime" /></label>
-    <label class="field"><span>数值</span><input type="number" step="any" id="recValue" placeholder="0" /></label>
-    <label class="field"><span>备注（可选）</span><input type="text" id="recNote" /></label>
-    <div class="modal-hint" id="recHint"></div>
-    <div class="modal-actions">
-      <button class="btn ghost" id="recCancel">取消</button>
-      <button class="btn" id="recSave">保存</button>
-    </div>
-  </div>
-</div>
-
-<!-- 记录管理面板 -->
-<div class="modal" id="recordsModal" hidden>
-  <div class="modal-box records-box">
-    <div class="records-head">
-      <div>
-        <h3 id="recordsTitle">记录</h3>
-        <div class="records-sub" id="recordsSub"></div>
-      </div>
-      <button class="btn ghost sm" id="recordsClose">关闭</button>
-    </div>
-    <div class="records-toolbar">
-      <input type="text" id="recordsSearch" placeholder="搜索备注 / 数值..." />
-      <select id="recordsSort">
-        <option value="desc">最新在前</option>
-        <option value="asc">最早在前</option>
-      </select>
-    </div>
-    <div class="records-list" id="recordsList"></div>
-  </div>
-</div>
-
-<!-- 指标管理弹窗 -->
-<div class="modal" id="manageModal" hidden>
-  <div class="modal-box wide">
-    <h3>⚙️ 管理指标 · <span id="manageModName"></span></h3>
-    <div class="manage-head">
-      <span>图标</span><span>指标名称</span><span>单位</span><span>等级体系</span>
-      <span>年度目标</span><span>方向</span><span>统计</span><span>分组</span><span>备注提示</span><span></span>
-    </div>
-    <div class="manage-list" id="manageList"></div>
-    <button class="btn ghost sm" id="addMetricBtn">＋ 添加指标</button>
-    <div class="modal-hint" style="margin-top:12px">
-      <b>达成方向</b>：<b>越高越好</b>（胸围、臂围、文章数、资产金额、语言等级）；<b>越低越好</b>（体重、腰围、臀围等需要控制的指标）。<br>
-      <b>统计方式</b>：快照 = 记录当前实际值（体重、资产市值）；累加 = 记录每次新增数量（文章篇数）。<br>
-      <b>等级体系</b>：CEFR 适用于英语 / 法语 / 西班牙语 / 德语 / 阿拉伯语 / 印地语等；JLPT 日语；TOPIK 韩语；HSK 中文。数值 1 = 该体系第一级。<br>
-      <b>备注提示</b>：会作为记录弹窗里备注框的占位提示（例如“晨起空腹”），留空则显示“可选备注”。
-    </div>
-    <div class="modal-actions">
-      <button class="btn ghost" id="manageCancel">取消</button>
-      <button class="btn" id="manageSave">保存</button>
-    </div>
-  </div>
-</div>
-
-<script>
-/* =========================================================
-   1. 等级体系
-   ========================================================= */
-const SCALES = {
-  ''     : { label:'普通数值', levels:null },
-  cefr   : { label:'CEFR · A1–C2', levels:['A1','A2','B1','B2','C1','C2'] },
-  jlpt   : { label:'JLPT · N5–N1', levels:['N5','N4','N3','N2','N1'] },
-  topik  : { label:'TOPIK · 1–6级', levels:['TOPIK 1','TOPIK 2','TOPIK 3','TOPIK 4','TOPIK 5','TOPIK 6'] },
-  hsk    : { label:'HSK · 1–6级', levels:['HSK 1','HSK 2','HSK 3','HSK 4','HSK 5','HSK 6'] }
-};
-function scaleOptionsHTML(sel){
-  return Object.keys(SCALES).map(k =>
-    `<option value="${k}" ${k === sel ? 'selected' : ''}>${SCALES[k].label}</option>`
-  ).join('');
-}
-
-/* =========================================================
-   2. 默认配置
-   ========================================================= */
-function uid(){
-  return 'm' + Math.random().toString(36).slice(2,9) + Date.now().toString(36).slice(-4);
-}
-
-// 默认越低越好的指标 id（用于旧数据迁移）
-const LOWER_IDS = ['weight', 'waist', 'hip'];
-
-function DEFAULT_MODULES(){
-  return [
-    {
-      id:'body', name:'身体', icon:'💪', color:'#0ea5e9',
-      metrics:[
-        {id:'weight', name:'体重', icon:'⚖️', unit:'kg', target:62,  agg:'last', direction:'lower',  scale:'', noteHint:'晨起空腹'},
-        {id:'chest',  name:'胸围', icon:'📏', unit:'cm', target:100, agg:'last', direction:'higher', scale:'', noteHint:''},
-        {id:'waist',  name:'腰围', icon:'📏', unit:'cm', target:76,  agg:'last', direction:'lower',  scale:'', noteHint:''},
-        {id:'hip',    name:'臀围', icon:'📏', unit:'cm', target:90,  agg:'last', direction:'lower',  scale:'', noteHint:''},
-        {id:'arm',    name:'臂围', icon:'💪', unit:'cm', target:38,  agg:'last', direction:'higher', scale:'', noteHint:''}
-      ]
-    },
-    {
-      id:'asset', name:'资产', icon:'💰', color:'#f59e0b',
-      metrics:[
-        {id:'cash',        name:'现金资产', icon:'💵', unit:'元', target:100000, agg:'last', direction:'higher', scale:'', noteHint:'', hint:'银行存款 / 现金 / 活期资金'},
-        {id:'finance',     name:'金融资产', icon:'📈', unit:'元', target:0,      agg:'last', direction:'higher', scale:'', noteHint:'', hint:'股票 / 基金 / 债券 / 理财产品'},
-        {id:'physical',    name:'实物资产', icon:'🏆', unit:'元', target:0,      agg:'last', direction:'higher', scale:'', noteHint:'', hint:'黄金 / 汽车 / 贵重物品'},
-        {id:'estate',      name:'不动产',   icon:'🏠', unit:'元', target:0,      agg:'last', direction:'higher', scale:'', noteHint:'', hint:'房产 / 土地'},
-        {id:'other_asset', name:'其他资产', icon:'🧾', unit:'元', target:0,      agg:'last', direction:'higher', scale:'', noteHint:''}
-      ]
-    },
-    {
-      id:'career', name:'志业', icon:'🚀', color:'#10b981',
-      metrics:[
-        {id:'article',       name:'文章',     icon:'✍️', unit:'篇', target:0,   agg:'sum',  direction:'higher', scale:'', noteHint:'', group:'内容输出'},
-        {id:'podcast',       name:'播客',     icon:'🎙️', unit:'个', target:0,   agg:'sum',  direction:'higher', scale:'', noteHint:'', group:'内容输出'},
-        {id:'other_content', name:'其他内容', icon:'🎬', unit:'个', target:0,   agg:'sum',  direction:'higher', scale:'', noteHint:'', group:'内容输出'},
-        {id:'french',        name:'法语',     icon:'🇫🇷', unit:'级', target:4,   agg:'last', direction:'higher', scale:'cefr', noteHint:'', group:'语言学习',
-          hint:'按 CEFR 填数字：1=A1 2=A2 3=B1 4=B2 5=C1 6=C2'},
-        {id:'book',          name:'书籍',     icon:'📚', unit:'本', target:30,  agg:'sum',  direction:'higher', scale:'', noteHint:'书名', group:'内容摄入'},
-        {id:'report',        name:'报告',     icon:'📄', unit:'个', target:100, agg:'sum',  direction:'higher', scale:'', noteHint:'', group:'内容摄入'}
-      ]
-    }
-  ];
-}
-
-const STORE_KEY  = 'personal_assessment_db_v2';
-const STORE_KEY1 = 'personal_assessment_db_v1';
-const STALE_DAYS = 7;
-
-/* =========================================================
-   3. 存取与迁移
-   ========================================================= */
-function normalizeDB(d){
-  if(!d.modules) d.modules = DEFAULT_MODULES();
-  d.modules.forEach(mod => {
-    if(!mod.metrics) mod.metrics = [];
-    mod.metrics.forEach(m => {
-      if(!m.id) m.id = uid();
-      if(!Array.isArray(m.records)) m.records = [];
-      m.records.forEach(r => { if(!r.id) r.id = uid(); });
-      if(m.target == null) m.target = 0;
-      if(!m.unit) m.unit = '';
-      if(!m.icon) m.icon = '📌';
-      if(!m.agg) m.agg = 'last';
-      if(m.scale == null) m.scale = '';
-      if(m.noteHint == null) m.noteHint = '';
-      if(!m.direction){
-        m.direction = LOWER_IDS.includes(m.id) ? 'lower' : 'higher';
-      }
-      if(!m.scale && m.unit === '级') m.scale = 'cefr';
-    });
-  });
-  return d;
-}
-
-function loadDB(){
-  try{
-    const raw = localStorage.getItem(STORE_KEY);
-    if(raw){
-      const d = JSON.parse(raw);
-      if(d && Array.isArray(d.modules)) return normalizeDB(d);
-    }
-  }catch(e){}
-  try{
-    const old = localStorage.getItem(STORE_KEY1);
-    if(old){
-      const o = JSON.parse(old);
-      if(o && o.metrics){
-        const mods = DEFAULT_MODULES();
-        mods.forEach(mod => mod.metrics.forEach(met => {
-          const src = o.metrics[met.id];
-          if(src){
-            if(src.target != null) met.target = Number(src.target) || 0;
-            if(Array.isArray(src.records)){
-              met.records = src.records.map(r => ({
-                id: r.id || uid(), t: r.t, v: Number(r.v) || 0, note: r.note || ''
-              }));
-            }
-          }
-        }));
-        return { v:2, modules: mods };
-      }
-    }
-  }catch(e){}
-  return { v:2, modules: DEFAULT_MODULES() };
-}
-
-let db = loadDB();
-function saveDB(){
-  try{ localStorage.setItem(STORE_KEY, JSON.stringify(db)); }
-  catch(e){ console.warn('保存失败', e); }
-}
-
-/* =========================================================
-   4. 索引与计算
-   ========================================================= */
-function findModule(id){ return db.modules.find(m => m.id === id); }
-
-function findMetric(id){
-  for(const mod of db.modules){
-    const m = mod.metrics.find(x => x.id === id);
-    if(m) return { mod, m };
-  }
-  return null;
-}
-function allMetrics(){
-  const out = [];
-  db.modules.forEach(mod => mod.metrics.forEach(m => out.push({ mod, m })));
-  return out;
-}
-function getRecords(id){
-  const f = findMetric(id);
-  if(!f) return [];
-  return (f.m.records || []).slice().sort((a,b) => new Date(a.t) - new Date(b.t));
-}
-function getTarget(id){
-  const f = findMetric(id);
-  return f ? (Number(f.m.target) || 0) : 0;
-}
-function getCurrent(id){
-  const f = findMetric(id);
-  if(!f) return null;
-  const recs = getRecords(id);
-  if(!recs.length) return null;
-  if(f.m.agg === 'sum') return recs.reduce((s,r) => s + Number(r.v || 0), 0);
-  return Number(recs[recs.length - 1].v);
-}
-
-/**
- * 进度计算（返回比例，1 = 100%）
- * - higher（越高越好）：当前值 / 目标值
- * - lower（越低越好）：
- *     当前值 > 目标值：目标值 / 当前值（< 100%）
- *     当前值 <= 目标值：100% + (目标值 - 当前值) / 目标值（超额）
- * - 目标 <= 0 返回 null
- */
-function getProgress(id){
-  const f = findMetric(id);
-  if(!f) return null;
-  const recs = getRecords(id);
-  if(!recs.length) return null;
-  const tgt = getTarget(id);
-  if(tgt <= 0) return null;
-
-  let cur;
-  if(f.m.agg === 'sum'){
-    cur = recs.reduce((s,r) => s + Number(r.v || 0), 0);
-  } else {
-    cur = Number(recs[recs.length - 1].v);
-  }
-
-  const dir = f.m.direction || 'higher';
-  if(dir === 'higher'){
-    return cur / tgt;
-  }
-  // lower
-  if(cur <= 0) return 1;
-  if(cur <= tgt){
-    return 1 + (tgt - cur) / tgt;
-  }
-  return tgt / cur;
-}
-
-function lastUpdateTs(){
-  let max = null;
-  allMetrics().forEach(({ m }) => {
-    (m.records || []).forEach(r => {
-      const t = new Date(r.t).getTime();
-      if(!isNaN(t) && (max === null || t > max)) max = t;
-    });
-  });
-  return max;
-}
-
-/* =========================================================
-   5. 格式化
-   ========================================================= */
-function fmtVal(n, unit, scale){
-  if(n === null || n === undefined || isNaN(n)) return '—';
-  n = Number(n);
-
-  const sc = scale && SCALES[scale];
-  if(sc && sc.levels){
-    const lv = sc.levels;
-    const i  = Math.round(n);
-    if(i >= 1 && i <= lv.length) return lv[i - 1];
-    return n + ' 级';
-  }
-
-  if(unit === '元'){
-    if(Math.abs(n) >= 10000) return (n/10000).toFixed(2).replace(/\.?0+$/,'') + ' 万元';
-    return n.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + ' 元';
-  }
-  const r = Math.round(n * 100) / 100;
-  return r + (unit ? ' ' + unit : '');
-}
-function fmtAxis(v){
-  if(!v) return '0';
-  const a = Math.abs(v);
-  if(a >= 10000) return (v/10000).toFixed(1).replace(/\.0$/,'') + '万';
-  if(a >= 1000) return (v/1000).toFixed(1).replace(/\.0$/,'') + 'k';
-  return Number.isInteger(v) ? String(v) : v.toFixed(1);
-}
-function fmtTime(t){
-  if(!t) return '';
-  const d = new Date(t);
-  if(isNaN(d)) return '';
-  const p = n => String(n).padStart(2,'0');
-  return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
-}
-function fmtTimeShort(t){
-  const d = new Date(t);
-  if(isNaN(d)) return '';
-  const p = n => String(n).padStart(2,'0');
-  return `${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
-}
-function isMobile(){ return window.innerWidth <= 480; }
-
-function relTime(ts){
-  const diff = Date.now() - ts;
-  if(diff < 0) return '刚刚';
-  const min = 60000, hour = 3600000, day = 86400000;
-  if(diff < min) return '刚刚';
-  if(diff < hour) return Math.floor(diff / min) + ' 分钟前';
-  if(diff < day)  return Math.floor(diff / hour) + ' 小时前';
-  const d = Math.floor(diff / day);
-  if(d < 30)  return d + ' 天前';
-  if(d < 365) return Math.floor(d / 30) + ' 个月前';
-  return Math.floor(d / 365) + ' 年前';
-}
-function toLocalInput(d){
-  const p = n => String(n).padStart(2,'0');
-  return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
-}
-function esc(s){
-  return String(s == null ? '' : s).replace(/[&<>"']/g, c =>
-    ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-
-/* =========================================================
-   6. Canvas 绘图
-   ========================================================= */
-function prepCanvas(cv){
-  const dpr = window.devicePixelRatio || 1;
-  const rect = cv.getBoundingClientRect();
-  const w = Math.max(1, Math.round(rect.width));
-  const h = Math.max(1, Math.round(rect.height));
-  cv.width  = Math.round(w * dpr);
-  cv.height = Math.round(h * dpr);
-  const ctx = cv.getContext('2d');
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.clearRect(0, 0, w, h);
-  return { ctx, w, h };
-}
-function hexA(hex, a){
-  const h = hex.replace('#','');
-  const r = parseInt(h.slice(0,2),16), g = parseInt(h.slice(2,4),16), b = parseInt(h.slice(4,6),16);
-  return `rgba(${r},${g},${b},${a})`;
-}
-/* 将颜色加深，用于趋势线（与模块同色系，和底色更协调） */
-function darken(hex, amount){
-  const h = hex.replace('#','');
-  let r = parseInt(h.slice(0,2),16), g = parseInt(h.slice(2,4),16), b = parseInt(h.slice(4,6),16);
-  r = Math.max(0, Math.round(r * (1 - amount)));
-  g = Math.max(0, Math.round(g * (1 - amount)));
-  b = Math.max(0, Math.round(b * (1 - amount)));
-  return `rgb(${r},${g},${b})`;
-}
-function roundRect(ctx, x, y, w, h, r){
-  r = Math.min(r, w/2, Math.abs(h)/2);
-  if(h <= 0) return;
-  ctx.beginPath();
-  ctx.moveTo(x + r, y);
-  ctx.lineTo(x + w - r, y);
-  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-  ctx.lineTo(x + w, y + h - r);
-  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-  ctx.lineTo(x + r, y + h);
-  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-  ctx.lineTo(x, y + r);
-  ctx.quadraticCurveTo(x, y, x + r, y);
-  ctx.closePath();
-}
-function niceMax(v){
-  if(!isFinite(v) || v <= 0) return 1;
-  const exp = Math.floor(Math.log10(v));
-  const base = Math.pow(10, exp);
-  const f = v / base;
-  let m;
-  if(f <= 1) m = 1;
-  else if(f <= 2) m = 2;
-  else if(f <= 2.5) m = 2.5;
-  else if(f <= 5) m = 5;
-  else m = 10;
-  return m * base;
-}
-
-function drawBars(cv, labels, values, color){
-  const { ctx, w, h } = prepCanvas(cv);
-  const padL = 48, padR = 14, padT = 24, padB = 32;
-  const pw = Math.max(10, w - padL - padR);
-  const ph = Math.max(10, h - padT - padB);
-  const maxV = Math.max(0, ...values);
-  const yMax = niceMax(maxV);
-  const n = values.length;
-  const fontStack = '-apple-system, "PingFang SC", "Microsoft YaHei", sans-serif';
-
-  // 趋势线颜色：模块色加深，和白底、柱色同色系，更协调
-  const trendColor = darken(color, 0.38);
-
-  // 网格与 Y 轴刻度
-  ctx.font = `11px ${fontStack}`;
-  for(let i = 0; i <= 4; i++){
-    const y = padT + ph * i / 4;
-    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + pw, y);
-    ctx.strokeStyle = 'rgba(20,40,80,.07)'; ctx.lineWidth = 1; ctx.stroke();
-    ctx.fillStyle = 'rgba(20,40,80,.42)';
-    ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
-    ctx.fillText(fmtAxis(yMax * (1 - i/4)), padL - 9, y);
-  }
-
-  const slot = pw / n;
-  const bw = Math.max(6, Math.min(46, slot * 0.6));
-
-  // 数值标签密度策略：按可用的宽度动态决定
-  const sampleLabel = fmtAxis(maxV || 1);
-  const estLabelW = Math.max(14, sampleLabel.length * 5.4 + 6);
-  const canShowAll = slot >= estLabelW;
-  const labelStep = canShowAll ? 1 : Math.max(1, Math.ceil(estLabelW / slot));
-
-  // 数值字体大小：数据点多时自动缩小
-  const valueFontSize = n <= 12 ? 10 : (n <= 22 ? 9 : 8.5);
-  // X 轴标签密度
-  const xStep = n <= 14 ? 1 : Math.ceil(n / 12);
-
-  // 柱 + 数值 + X 轴标签
-  values.forEach((v, i) => {
-    const x = padL + slot * i + (slot - bw) / 2;
-    const bh = Math.max(0, (v / yMax) * ph);
-    const y = padT + ph - bh;
-
-    if(bh > 0.5){
-      const grad = ctx.createLinearGradient(0, y, 0, padT + ph);
-      grad.addColorStop(0, color);
-      grad.addColorStop(1, hexA(color, 0.22));
-      ctx.fillStyle = grad;
-      roundRect(ctx, x, y, bw, bh, 4);
-      ctx.fill();
-    }
-
-    // 数值标签：满足密度条件才显示（首、尾点强制显示）
-    const showLabel = (i % labelStep === 0) || i === 0 || i === n - 1;
-    if(showLabel){
-      const txt = fmtAxis(v);
-      if(bh >= 30 && bw >= 20){
-        // 柱内顶部：白色粗体
-        ctx.fillStyle = 'rgba(255,255,255,.96)';
-        ctx.font = `bold ${valueFontSize}px ${fontStack}`;
-        ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-        ctx.fillText(txt, x + bw/2, y + 7);
-      } else if(bh > 0){
-        // 柱上方：深灰小字
-        ctx.fillStyle = 'rgba(51,65,85,.78)';
-        ctx.font = `${valueFontSize}px ${fontStack}`;
-        ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
-        ctx.fillText(txt, x + bw/2, y - 3);
-      }
-    }
-
-    // X 轴标签
-    if(i % xStep === 0){
-      ctx.fillStyle = 'rgba(20,40,80,.42)';
-      ctx.font = `10px ${fontStack}`;
-      ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-      ctx.fillText(labels[i], padL + slot * i + slot/2, padT + ph + 8);
-    }
-  });
-
-  // 趋势线：同色系深色实线 + 白色光晕点（在柱子与白底上都清晰）
-  if(n > 1){
-    const pts = values.map((v, i) => ({
-      x: padL + slot * i + slot/2,
-      y: padT + ph - (v / yMax) * ph
-    }));
-
-    ctx.beginPath();
-    pts.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
-    ctx.strokeStyle = trendColor;
-    ctx.lineWidth = 2;
-    ctx.lineJoin = 'round';
-    ctx.lineCap = 'round';
-    ctx.stroke();
-
-    const dotR = n <= 10 ? 3 : (n <= 20 ? 2.5 : 2);
-    pts.forEach(p => {
-      // 白色光晕（保证在实色柱顶上仍可见）
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, dotR + 1.2, 0, Math.PI*2);
-      ctx.fillStyle = '#ffffff';
-      ctx.fill();
-      // 趋势色内点
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, dotR, 0, Math.PI*2);
-      ctx.fillStyle = trendColor;
-      ctx.fill();
-    });
-  }
-
-  // 基线
-  ctx.beginPath(); ctx.moveTo(padL, padT + ph); ctx.lineTo(padL + pw, padT + ph);
-  ctx.strokeStyle = 'rgba(20,40,80,.16)'; ctx.lineWidth = 1; ctx.stroke();
-
-  return trendColor;
-}
-
-/* =========================================================
-   7. 时间序列
-   ========================================================= */
-function startOfWeek(d){
-  const t = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-  const day = (t.getDay() + 6) % 7;
-  t.setDate(t.getDate() - day);
-  return t;
-}
-function addDays(d, n){ const x = new Date(d); x.setDate(x.getDate() + n); return x; }
-
-function buildSeries(id, gran){
-  const f = findMetric(id);
-  if(!f) return { labels:['—'], values:[0], empty:true };
-  const def = f.m;
-  const recs = getRecords(id);
-  if(!recs.length) return { labels:['暂无数据'], values:[0], empty:true };
-
-  const now = new Date();
-  const buckets = [];
-
-  if(gran === 'day'){
-    // 最近 15 天（半个月）
-    for(let i = 14; i >= 0; i--){
-      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
-      buckets.push({ start:d, end: addDays(d, 1), label: `${d.getMonth()+1}/${d.getDate()}` });
-    }
-  } else if(gran === 'week'){
-    for(let i = 11; i >= 0; i--){
-      const d = startOfWeek(now); d.setDate(d.getDate() - 7 * i);
-      buckets.push({ start:d, end: addDays(d, 7), label: `${d.getMonth()+1}/${d.getDate()}` });
-    }
-  } else if(gran === 'month'){
-    for(let i = 11; i >= 0; i--){
-      const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
-      buckets.push({ start:d, end: new Date(d.getFullYear(), d.getMonth()+1, 1), label: `${d.getMonth()+1}月` });
-    }
-  } else if(gran === 'year'){
-    for(let i = 5; i >= 0; i--){
-      const d = new Date(now.getFullYear() - i, 0, 1);
-      buckets.push({ start:d, end: new Date(d.getFullYear()+1, 0, 1), label: `${d.getFullYear()}` });
-    }
-  } else {
-    const y0 = new Date(recs[0].t).getFullYear();
-    const y1 = now.getFullYear();
-    for(let y = y0; y <= y1; y++){
-      buckets.push({ start:new Date(y,0,1), end:new Date(y+1,0,1), label: `${y}` });
-    }
-  }
-
-  const t0 = buckets[0].start.getTime();
-  const before = recs.filter(r => new Date(r.t).getTime() < t0);
-  let carry = before.length ? Number(before[before.length-1].v) : null;
-
-  const labels = [], values = [];
-  buckets.forEach(b => {
-    const s = b.start.getTime(), e = b.end.getTime();
-    const inB = recs.filter(r => {
-      const t = new Date(r.t).getTime();
-      return t >= s && t < e;
-    });
-    let v;
-    if(def.agg === 'sum'){
-      v = inB.reduce((acc, r) => acc + Number(r.v || 0), 0);
-    } else {
-      if(inB.length){ v = Number(inB[inB.length - 1].v); carry = v; }
-      else { v = carry != null ? carry : 0; }
-    }
-    labels.push(b.label);
-    values.push(v);
-  });
-
-  return { labels, values, empty:false };
-}
-
-/* =========================================================
-   8. UI 状态
-   ========================================================= */
-let currentView      = 'overview';
-let chartMetricId    = 'weight';
-let chartGran        = 'month';
-let recCtx           = null;
-let manageCtx        = null;
-let resizeTimer      = null;
-let currentRecordsId = null;
-
-const VIEW_THEME = {
-  overview:'#6366f1',
-  body:'#0ea5e9',
-  asset:'#f59e0b',
-  career:'#10b981',
-  data:'#64748b'
-};
-
-function setTheme(color){
-  document.documentElement.style.setProperty('--theme', color);
-}
-function rerender(){ renderView(currentView); }
-
-/* =========================================================
-   9. 渲染：总览
-   ========================================================= */
-function updateBadgeHTML(){
-  const lu = lastUpdateTs();
-  if(!lu){
-    return `<div class="update-badge"><span class="dot"></span>暂无记录</div>`;
-  }
-  const stale = (Date.now() - lu) > STALE_DAYS * 86400000;
-  return `<div class="update-badge ${stale ? 'stale' : ''}" title="${esc(fmtTime(lu))}">
-    <span class="dot"></span>最近更新 ${relTime(lu)}
-  </div>`;
-}
-
-function pctInfo(id){
-  const p = getProgress(id);
-  if(p === null) return { pct:null, over:false, barW:0 };
-  const pct  = p * 100;
-  const over = pct >= 100;
-  const barW = Math.max(0, Math.min(100, pct));
-  return { pct, over, barW };
-}
-
-function moduleProgressCard(mod){
-  const items = mod.metrics;
-  const ps = items.map(m => getProgress(m.id)).filter(p => p !== null);
-  const avg = ps.length ? ps.reduce((a,b) => a+b, 0) / ps.length : null;
-  const avgPct = avg === null ? null : avg * 100;
-  const avgOver = avgPct !== null && avgPct >= 100;
-
-  const rowsHTML = items.length ? items.map(m => {
-    const info = pctInfo(m.id);
-    const pctText = info.pct === null ? '—' : Math.round(info.pct) + '%';
-    const color = info.pct === null ? 'var(--muted)' : (info.over ? '#f59e0b' : mod.color);
-    return `<div class="mp-row">
-      <span class="mp-label" title="${esc(m.name)}">
-        ${esc(m.icon||'📌')} ${esc(m.name)}
-      </span>
-      <div class="bar-wrap"><div class="bar" style="width:${info.barW}%;background:${color}"></div></div>
-      <span class="mp-pct" style="color:${color}">${pctText}</span>
-    </div>`;
-  }).join('') : `<div class="empty">暂无指标，点击「管理指标」添加</div>`;
-
-  return `<div class="mp-card" style="--mc:${mod.color}">
-    <div class="mp-head">
-      <span class="mp-icon">${mod.icon}</span>
-      <span class="mp-name">${esc(mod.name)}</span>
-      <span class="mp-avg" style="color:${avgOver ? '#f59e0b' : mod.color};background:${hexA(avgOver ? '#f59e0b' : mod.color,.12)}">
-        ${avgPct === null ? '—' : Math.round(avgPct) + '%'}
-      </span>
-    </div>
-    <div class="mp-rows">${rowsHTML}</div>
-  </div>`;
-}
-
-function assetSummary(){
-  const mod = findModule('asset');
-  if(!mod) return { cur:0, tgt:0, any:false };
-  let cur = 0, tgt = 0, any = false;
-  mod.metrics.forEach(m => {
-    const c = getCurrent(m.id);
-    if(c !== null){ cur += c; any = true; }
-    tgt += getTarget(m.id);
-  });
-  return { cur, tgt, any };
-}
-
-function metricOptionsHTML(){
-  return db.modules.map(mod => {
-    if(!mod.metrics.length) return '';
-    return `<optgroup label="${esc(mod.name)}">` +
-      mod.metrics.map(m => `<option value="${m.id}">${esc(m.icon||'')} ${esc(m.name)}</option>`).join('') +
-      `</optgroup>`;
-  }).join('');
-}
-
-function ensureChartMetric(){
-  if(!findMetric(chartMetricId)){
-    const first = allMetrics()[0];
-    chartMetricId = first ? first.m.id : null;
-  }
-}
-
-function renderOverview(){
-  ensureChartMetric();
-  const el = document.getElementById('view-overview');
-
-  const wCur = getCurrent('weight');
-  const a = assetSummary();
-
-  const careerMod = findModule('career');
-  const cps = careerMod ? careerMod.metrics.map(m => getProgress(m.id)).filter(p => p !== null) : [];
-  const careerAvg = cps.length ? cps.reduce((x,y) => x+y, 0) / cps.length : null;
-  const careerAvgPct = careerAvg === null ? null : careerAvg * 100;
-
-  el.innerHTML = `
-    <div class="momentum-hero">
-      <div class="hero-copy">
-        <div class="hero-kicker"><span class="hero-spark">✦</span> YOUR LIFE, IN PROGRESS</div>
-        <div class="hero-title">把每一点进步，<br><em>变成更好的自己。</em></div>
-        <div class="hero-caption">记录当下，积累向前的力量。</div>
-      </div>
-      <div class="hero-orbit" aria-hidden="true"><div class="orbit-inner"><span>向前</span><b>↗</b></div></div>
-    </div>
-    <div class="view-head">
-      <div>
-        <h2>📊 总览</h2>
-        <p class="sub">目标可随时调整；每条记录的时间都能手动修改或删除。</p>
-      </div>
-      ${updateBadgeHTML()}
-    </div>
-
-    <div class="kpis">
-      <div class="kpi" style="--kc:#0ea5e9">
-        <div class="kpi-label">⚖️ 身体 · 体重</div>
-        <div class="kpi-value" style="color:#0ea5e9">${fmtVal(wCur,'kg')}</div>
-        <div class="kpi-sub">目标 ${fmtVal(getTarget('weight'),'kg')}</div>
-      </div>
-      <div class="kpi" style="--kc:#f59e0b">
-        <div class="kpi-label">💰 资产 · 总额</div>
-        <div class="kpi-value" style="color:#e08a00">${a.any ? fmtVal(a.cur,'元') : '—'}</div>
-        <div class="kpi-sub">目标合计 ${fmtVal(a.tgt,'元')}</div>
-      </div>
-      <div class="kpi" style="--kc:#10b981">
-        <div class="kpi-label">🚀 志业 · 平均完成度</div>
-        <div class="kpi-value" style="color:${careerAvgPct !== null && careerAvgPct >= 100 ? '#f59e0b' : '#10b981'}">
-          ${careerAvgPct === null ? '—' : Math.round(careerAvgPct) + '%'}
+    <!-- Hero Bento: 脆脆与布丁 + 今日状态 -->
+    <div class="hero-bento">
+      <div class="companion-card">
+        <div class="mascot-stage-col">
+          <div class="mascot-stage" id="mascotStage">
+            <canvas id="mascotCanvas" width="460" height="308" title="点击脆脆或布丁和它们互动"></canvas>
+          </div>
+          <span class="stage-hint">点一点脆脆或布丁 ✨</span>
         </div>
-        <div class="kpi-sub">${careerMod ? careerMod.metrics.length : 0} 个指标</div>
+
+        <div class="companion-body">
+          <div class="companion-top">
+            <div class="weather-pills" id="weatherSeg">
+              <button type="button" data-weather="sunny" class="active">☀️ 晴朗</button>
+              <button type="button" data-weather="cloudy">⛅ 多云</button>
+              <button type="button" data-weather="overcast">☁️ 阴天</button>
+              <button type="button" data-weather="rainy">🌧️ 下雨</button>
+              <button type="button" data-weather="stormy">⛈️ 雷雨</button>
+              <button type="button" data-weather="snowy">❄️ 下雪</button>
+              <button type="button" data-weather="windy">💨 大风</button>
+              <button type="button" data-weather="rainbow">🌈 彩虹</button>
+            </div>
+            <div class="companion-actions">
+              <!-- 牛蹄子形状：互动 -->
+              <button type="button" class="shaped-btn" id="btnInteract" title="让脆脆和布丁互动一下">
+                <svg viewBox="0 0 64 56" fill="none">
+                  <path d="M16 14C12 22 10 34 14 43C17 49 24 50 29 48L30 33L34 33L35 48C40 50 47 49 50 43C54 34 52 22 48 14C44 8 20 8 16 14Z" fill="#d99b52" stroke="#6b3e1b" stroke-width="3" stroke-linejoin="round"/>
+                  <path d="M15 36C18 44 25 46 29 45L30 33H34L35 45C39 46 46 44 49 36" fill="#7c4a21"/>
+                  <circle cx="24" cy="22" r="2.5" fill="#fff7ed" opacity="0.8"/>
+                </svg>
+                <span>🐮 互动</span>
+              </button>
+              <!-- 猫爪子形状：求安慰 -->
+              <button type="button" class="shaped-btn" id="btnComfort" title="心情不佳时点点猫爪求安慰">
+                <svg viewBox="0 0 64 56" fill="none">
+                  <ellipse cx="14" cy="22" rx="6" ry="7.5" transform="rotate(-18 14 22)" fill="#fdba74" stroke="#8c4a1c" stroke-width="2.6"/>
+                  <ellipse cx="26" cy="13" rx="6" ry="8" transform="rotate(-6 26 13)" fill="#fdba74" stroke="#8c4a1c" stroke-width="2.6"/>
+                  <ellipse cx="39" cy="13" rx="6" ry="8" transform="rotate(6 39 13)" fill="#fdba74" stroke="#8c4a1c" stroke-width="2.6"/>
+                  <ellipse cx="50" cy="22" rx="6" ry="7.5" transform="rotate(18 50 22)" fill="#fdba74" stroke="#8c4a1c" stroke-width="2.6"/>
+                  <path d="M16 34C16 25 23 22 32 22C41 22 48 25 48 34C48 44 41 50 32 50C23 50 16 44 16 34Z" fill="#fdba74" stroke="#8c4a1c" stroke-width="2.8"/>
+                  <ellipse cx="32" cy="38" rx="9" ry="7" fill="#fda4af"/>
+                  <circle cx="14" cy="22" r="2.5" fill="#fda4af"/>
+                  <circle cx="26" cy="13" r="2.5" fill="#fda4af"/>
+                  <circle cx="39" cy="13" r="2.5" fill="#fda4af"/>
+                  <circle cx="50" cy="22" r="2.5" fill="#fda4af"/>
+                </svg>
+                <span>🐱 求安慰</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="speech-bubble" id="speechBubble">
+            <div><b class="cuicui">🐮 脆脆：</b>今天阳光暖暖的！不用做什么计划，把做过的小事记下来就好~</div>
+            <div><b class="pudding">🐱 布丁：</b>喵呜~ 窗台太阳好舒服，我陪着你一起晒毛毛！</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi mood-kpi-card" style="--kc:#ff9500">
+        <div class="kpi-top"><span>🌤️ 今日心情</span></div>
+        <div class="mood-center-badge">
+          <div class="mood-emoji-circle" id="kpiTodayEmoji">☀️</div>
+          <div class="kpi-val" id="kpiTodayMood" style="color:#c96a00">未打卡</div>
+        </div>
+        <div class="kpi-sub" style="margin-top:2px"><button type="button" class="btn sm soft" id="btnRateToday">评价今天 ›</button></div>
+      </div>
+
+      <!-- 第二排：最近周期备忘长条（超过3条自动滑动） -->
+      <div class="memo-strip-panel">
+        <div class="memo-strip-head">
+          <div style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px">
+            <span>🔄 最近周期备忘</span>
+            <span id="memoStripCount" style="font-size:11.5px;font-weight:600;color:var(--muted)"></span>
+          </div>
+          <span style="font-size:11.5px;color:var(--muted)">自动汇总每项周期事件的距今状态</span>
+        </div>
+        <div id="memoStripList" class="memo-strip-list"></div>
       </div>
     </div>
 
-    <div class="panel-head" style="padding:0 4px 10px">
-      <h3>🎯 各模块目标进度</h3>
+    <!-- 记录事件面板（带小猫扒窗装饰） -->
+    <div class="panel panel-warm cat-decor-wrap">
+      <svg class="cat-peek-charm" viewBox="0 0 64 40" fill="none" aria-hidden="true">
+        <path class="cat-peek-tail" d="M50 34C58 30 62 18 56 12C52 8 48 14 50 20" stroke="#fb923c" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M16 36C16 22 22 14 32 14C42 14 48 22 48 36Z" fill="#fdba74" stroke="#8c4a1c" stroke-width="2.2"/>
+        <path d="M18 20L15 8L26 15Z" fill="#fb923c" stroke="#8c4a1c" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M46 20L49 8L38 15Z" fill="#fb923c" stroke="#8c4a1c" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="26" cy="25" r="2.2" fill="#2d241e"/>
+        <circle cx="38" cy="25" r="2.2" fill="#2d241e"/>
+        <ellipse cx="20" cy="36" rx="4.5" ry="3" fill="#fff7ed" stroke="#8c4a1c" stroke-width="1.8"/>
+        <ellipse cx="44" cy="36" rx="4.5" ry="3" fill="#fff7ed" stroke="#8c4a1c" stroke-width="1.8"/>
+      </svg>
+      <div class="panel-head">
+        <h3>✍️ 记录做过的小事</h3>
+        <span style="font-size:12px;color:var(--muted)">不赶时间，做完随手记一笔就好</span>
+      </div>
+      <form id="recordForm">
+        <div class="record-form-grid">
+          <input type="text" id="recName" required placeholder="事件名称（如：打扫客厅、看综艺、例假...）" />
+          <input type="datetime-local" id="recTime" required />
+          <div class="seg" id="recTypeSeg">
+            <button type="button" data-type="daily" class="active">日常事件</button>
+            <button type="button" data-type="memo">备忘</button>
+          </div>
+          <button type="submit" class="btn">记下来</button>
+        </div>
+        <div class="color-row">
+          <span style="font-size:11.5px;color:var(--muted)">日历颜色：</span>
+          <div id="formColorDots" style="display:inline-flex;gap:6px;align-items:center"></div>
+        </div>
+        <div class="preset-row" id="presetRow"></div>
+      </form>
     </div>
-    <div class="mp-grid">
-      ${db.modules.map(moduleProgressCard).join('')}
+
+    <!-- Apple 风格日历 -->
+    <div class="section-title-row">
+      <h3>📅 日历总览</h3>
+    </div>
+    <div class="panel">
+      <div class="cal-nav">
+        <div style="display:flex;align-items:center;gap:8px">
+          <button type="button" class="btn ghost sm" id="calPrevBtn">‹ 上月</button>
+          <span class="cal-month-title" id="calMonthTitle">2026年 11月</span>
+          <button type="button" class="btn ghost sm" id="calNextBtn">下月 ›</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <span style="font-size:12px;color:var(--muted)">双击日期查看列表与评价</span>
+          <button type="button" class="btn ghost sm" id="calTodayBtn">回到今天</button>
+        </div>
+      </div>
+
+      <div class="cal-weekdays">
+        <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+      </div>
+      <div class="cal-days" id="calDays"></div>
+    </div>
+
+    <!-- 记录汇总与查找 -->
+    <div class="section-title-row">
+      <h3>📋 记录汇总与查找</h3>
+      <span id="summaryStatsText" style="font-size:12.5px;color:var(--muted);font-weight:600"></span>
+    </div>
+    <div class="panel">
+      <div class="filter-bar">
+        <input type="text" id="filterKeyword" placeholder="🔍 搜索关键字..." />
+        <select id="filterType">
+          <option value="all">全部类型</option>
+          <option value="daily">日常事件</option>
+          <option value="memo">备忘</option>
+        </select>
+        <select id="filterRange">
+          <option value="all">全部时间</option>
+          <option value="today">今天</option>
+          <option value="7d">最近 7 天</option>
+          <option value="30d">最近 30 天</option>
+          <option value="90d">最近 90 天</option>
+          <option value="custom">自定义范围</option>
+        </select>
+        <select id="sortOrder">
+          <option value="time_desc">时间：从新到旧</option>
+          <option value="time_asc">时间：从旧到新</option>
+          <option value="elapsed_asc">距今：最近发生</option>
+          <option value="elapsed_desc">距今：最久未发生</option>
+        </select>
+      </div>
+      <div id="customRangeRow" class="custom-range-row" hidden>
+        <span>开始</span><input type="date" id="filterStart" />
+        <span>结束</span><input type="date" id="filterEnd" />
+      </div>
+      <div id="recordList" class="record-list"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 页面 2：数据管理 ==================== -->
+  <section id="page-data" class="view">
+    <div class="section-title-row">
+      <h3>🗂️ 数据导出、导入与清理</h3>
+    </div>
+
+    <div class="data-grid">
+      <div class="panel">
+        <div class="panel-head"><h3>📤 导出 JSON 备份</h3></div>
+        <div class="row-btns">
+          <button type="button" class="btn" id="btnExportFile">⬇️ 导出 JSON 文件</button>
+          <button type="button" class="btn ghost" id="btnExportCopy">📋 复制到剪贴板</button>
+        </div>
+        <p style="font-size:12.5px;color:var(--muted);margin:0;line-height:1.65">
+          包含全部日常事件、备忘记录、日历每日心情评价以及自定义评价选项。换设备或清理浏览器前记得先备份哦。
+        </p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3>📥 导入 JSON 数据</h3></div>
+        <div class="row-btns" style="align-items:center">
+          <label class="btn ghost" for="inputImportFile" style="cursor:pointer">📁 选择 JSON 文件</label>
+          <input type="file" id="inputImportFile" accept=".json,application/json,text/plain" hidden />
+          <div class="seg" id="importModeSeg">
+            <button type="button" data-mode="merge" class="active">合并去重</button>
+            <button type="button" data-mode="replace">覆盖现有</button>
+          </div>
+        </div>
+        <textarea id="importTextarea" placeholder="也可以把剪贴板里的 JSON 备份文本粘贴到这里..."></textarea>
+        <div class="row-btns" style="margin-top:12px;margin-bottom:0">
+          <button type="button" class="btn" id="btnImportText">从文本导入</button>
+        </div>
+      </div>
     </div>
 
     <div class="panel">
       <div class="panel-head">
-        <h3>📈 时间维度统计</h3>
-        <div class="controls" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-          <select id="chartMetric">${metricOptionsHTML()}</select>
-          <div class="seg" id="granSeg">
-            <button data-gran="day">天</button>
-            <button data-gran="week">周</button>
-            <button data-gran="month">月</button>
-            <button data-gran="year">年</button>
-            <button data-gran="all">全部</button>
-          </div>
+        <h3>⚡ 定制快捷填入选项</h3>
+        <span style="font-size:12px;color:var(--muted)">修改后实时同步到手帐记录区</span>
+      </div>
+      <div class="mood-cfg-list" id="presetCfgList"></div>
+      <form id="addPresetForm" style="padding:12px 14px;background:var(--surface);border-radius:14px">
+        <div style="font-size:12px;font-weight:700;margin-bottom:8px">新增快捷填入</div>
+        <div style="display:grid;grid-template-columns:64px 1fr;gap:8px;margin-bottom:8px">
+          <input type="text" id="newPresetEmoji" maxlength="4" value="✨" style="text-align:center;background:#fff" required />
+          <input type="text" id="newPresetName" maxlength="16" placeholder="事件名称（如：喝水、散步）" style="background:#fff" required />
         </div>
-      </div>
-      <canvas id="mainChart"></canvas>
-      <div class="chart-note" id="chartNote"></div>
-    </div>
-  `;
-
-  const sel = el.querySelector('#chartMetric');
-  if(chartMetricId) sel.value = chartMetricId;
-  sel.addEventListener('change', e => { chartMetricId = e.target.value; drawMainChart(); });
-
-  const segBtns = el.querySelectorAll('#granSeg button');
-  segBtns.forEach(b => {
-    b.classList.toggle('active', b.dataset.gran === chartGran);
-    b.addEventListener('click', () => {
-      chartGran = b.dataset.gran;
-      segBtns.forEach(x => x.classList.toggle('active', x === b));
-      drawMainChart();
-    });
-  });
-
-  drawMainChart();
-}
-
-function drawMainChart(){
-  const cv = document.getElementById('mainChart');
-  if(!cv || !chartMetricId) return;
-  const f = findMetric(chartMetricId);
-  if(!f) return;
-  const { labels, values, empty } = buildSeries(chartMetricId, chartGran);
-  const trendColor = drawBars(cv, labels, values, f.mod.color);
-
-  const note = document.getElementById('chartNote');
-  if(note){
-    const aggText = f.m.agg === 'sum'
-      ? '柱 = 该时间段内新增数量之和'
-      : '柱 = 该时间段内最后一次记录的数值';
-    const total = f.m.agg === 'sum'
-      ? values.reduce((a,b) => a+b, 0)
-      : (values.length ? values[values.length-1] : 0);
-    note.innerHTML = empty
-      ? '该指标还没有记录，去对应模块添加第一条吧。'
-      : `${f.mod.name} · ${f.m.name} ｜ ${aggText} ｜ 区间合计/末值：${fmtVal(total, f.m.unit, f.m.scale)}<br>
-         <span class="legend">
-           <span style="display:inline-block;width:16px;height:2px;background:${trendColor};border-radius:2px"></span>
-           <span>折线 = 趋势</span>
-         </span>`;
-  }
-}
-
-/* =========================================================
-   10. 渲染：模块视图
-   ========================================================= */
-function dirTagHTML(m){
-  const dir = m.direction || 'higher';
-  if(dir === 'lower') return `<span class="dir-tag lower" title="越低越好">↓ 低</span>`;
-  return `<span class="dir-tag higher" title="越高越好">↑ 高</span>`;
-}
-
-function metricCardHTML(mod, m){
-  const cur    = getCurrent(m.id);
-  const tgt    = getTarget(m.id);
-  const info   = pctInfo(m.id);
-  const color  = info.pct === null ? mod.color : (info.over ? '#f59e0b' : mod.color);
-  const count  = (m.records || []).length;
-
-  return `
-  <div class="card metric" data-id="${m.id}">
-    <div class="mc-head">
-      <div>
-        <div class="mc-name">${esc(m.icon||'📌')} ${esc(m.name)} ${dirTagHTML(m)}</div>
-        <div class="mc-cur" style="color:${mod.color}">${fmtVal(cur, m.unit, m.scale)}</div>
-      </div>
-      <div class="mc-pct" style="color:${color}">
-        ${info.pct === null ? '—' : Math.round(info.pct) + '%'}
-      </div>
-    </div>
-    ${m.hint ? `<div class="mc-hint">${esc(m.hint)}</div>` : ''}
-    <div class="bar-wrap"><div class="bar" style="width:${info.barW}%;background:${color}"></div></div>
-    <div class="mc-foot">
-      <label class="tgt-inp">🎯 目标
-        <input type="number" step="any" data-target="${m.id}" value="${tgt}" />
-        <span>${m.scale ? '级' : esc(m.unit)}</span>
-      </label>
-      <div class="mc-btns">
-        <button class="btn sm" data-act="add" data-id="${m.id}">＋ 记录</button>
-        <button class="btn sm ghost" data-act="records" data-id="${m.id}">📋 记录${count ? ' · ' + count : ''}</button>
-      </div>
-    </div>
-  </div>`;
-}
-
-function renderModuleView(mod){
-  const el = document.getElementById('view-' + mod.id);
-
-  let bodyHTML = '';
-  if(mod.metrics.some(m => m.group)){
-    const groups = [];
-    mod.metrics.forEach(m => {
-      const g = m.group || '其他';
-      let grp = groups.find(x => x.name === g);
-      if(!grp){ grp = { name:g, items:[] }; groups.push(grp); }
-      grp.items.push(m);
-    });
-    bodyHTML = groups.map(g => `
-      <div class="subgroup">
-        <div class="subgroup-title">${esc(g.name)}</div>
-        <div class="cards">${g.items.map(m => metricCardHTML(mod, m)).join('')}</div>
-      </div>`).join('');
-  } else {
-    bodyHTML = `<div class="cards">${mod.metrics.map(m => metricCardHTML(mod, m)).join('')}</div>`;
-  }
-
-  const desc = mod.id === 'career'
-    ? '内容输出 / 语言学习 / 内容摄入 —— 按「本次新增数量」记录，自动累计。'
-    : mod.id === 'asset'
-      ? '记录各资产当前市值，总资产自动汇总。'
-      : '记录围度与体重的变化趋势。体重 / 腰围 / 臀围越低越好，胸围 / 臂围越高越好。';
-
-  let extra = '';
-  if(mod.id === 'asset'){
-    const a = assetSummary();
-    extra = `
-      <div class="panel total-panel">
-        <div>
-          <div class="tp-label">💰 总资产（现金 + 金融 + 实物 + 不动产 + 其他）</div>
-          <div class="tp-value">${a.any ? fmtVal(a.cur, '元') : '—'}</div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <select id="newPresetType" style="flex:1;min-width:120px;background:#fff">
+            <option value="daily">日常事件</option>
+            <option value="memo">备忘</option>
+          </select>
+          <button type="submit" class="btn sm">添加快捷项</button>
         </div>
-        <div class="tp-sub">目标合计：${fmtVal(a.tgt, '元')}</div>
-      </div>`;
+      </form>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h3>⚙️ 定制每日评价选项</h3>
+        <span style="font-size:12px;color:var(--muted)">修改后实时同步到日历评价</span>
+      </div>
+      <div class="mood-cfg-list" id="moodCfgList"></div>
+      <form id="addMoodForm" style="padding:12px 14px;background:var(--surface);border-radius:14px">
+        <div style="font-size:12px;font-weight:700;margin-bottom:8px">新增评价选项</div>
+        <div style="display:grid;grid-template-columns:64px 1fr;gap:8px;margin-bottom:8px">
+          <input type="text" id="newMoodEmoji" maxlength="4" value="✨" style="text-align:center;background:#fff" required />
+          <input type="text" id="newMoodLabel" maxlength="10" placeholder="选项名称（如：充实、犯困）" style="background:#fff" required />
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <select id="newMoodTone" style="flex:1;min-width:180px;background:#fff">
+            <option value="positive">积极能量（脆脆和布丁会夸奖）</option>
+            <option value="neutral">平静日常（温柔陪伴）</option>
+            <option value="low">低落/疲惫（脆脆和布丁会安慰）</option>
+          </select>
+          <button type="submit" class="btn sm">添加选项</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h3>📊 当前数据概览与清理</h3></div>
+      <pre class="dump" id="dataDump"></pre>
+      <div class="row-btns" style="margin-top:16px;margin-bottom:0">
+        <button type="button" class="btn danger" id="btnClearEvents">🧹 仅清空事件与评价</button>
+        <button type="button" class="btn danger" id="btnClearAll">🗑️ 彻底重置全部数据</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ==================== 弹窗 1：双击日期详情（>6 条滚动 + 评价） ==================== -->
+<div class="modal" id="dayModal" hidden>
+  <div class="modal-box">
+    <div class="modal-head">
+      <div>
+        <h3 id="dayModalTitle">2026-11-30</h3>
+        <div id="dayModalSub" style="font-size:12px;color:var(--muted);margin-top:2px"></div>
+      </div>
+      <button type="button" class="btn ghost sm" id="btnCloseDayModal">关闭</button>
+    </div>
+
+    <div style="margin-bottom:14px;padding:12px 14px;background:var(--surface);border-radius:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <span style="font-size:12px;font-weight:700;color:var(--text-secondary)">今日状态评价：</span>
+        <button type="button" class="btn xs ghost" id="btnClearDayMood">清除评价</button>
+      </div>
+      <div class="mood-pills-wrap" id="dayMoodPills"></div>
+    </div>
+
+    <div id="dayEventsWrap" class="day-events-scroll"></div>
+
+    <form id="dayQuickAddForm" class="day-quick-add">
+      <div style="font-size:12px;font-weight:700;color:#c96a00">＋ 在这一天直接补记一笔</div>
+      <input type="text" id="dqName" required placeholder="输入事件名称..." />
+      <div class="day-quick-add-sub">
+        <input type="time" id="dqTime" required />
+        <select id="dqType">
+          <option value="daily">日常事件</option>
+          <option value="memo">备忘</option>
+        </select>
+        <button type="submit" class="btn sm">记下来</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+        <span style="font-size:11px;color:var(--muted)">颜色：</span>
+        <div id="dqColorDots" style="display:inline-flex;gap:5px;align-items:center"></div>
+      </div>
+    </form>
+
+    <div class="modal-actions">
+      <button type="button" class="btn sm" id="btnDoneDayModal">完成</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 弹窗 2：编辑单条事件 ==================== -->
+<div class="modal" id="editEventModal" hidden>
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>✏️ 编辑记录</h3>
+      <button type="button" class="btn ghost sm" id="btnCloseEditModal">取消</button>
+    </div>
+    <label class="field"><span>事件名称</span><input type="text" id="editName" /></label>
+    <label class="field"><span>事件时间</span><input type="datetime-local" id="editTime" /></label>
+    <label class="field">
+      <span>事件类型</span>
+      <select id="editType">
+        <option value="daily">日常事件</option>
+        <option value="memo">备忘</option>
+      </select>
+    </label>
+    <div class="field">
+      <span>日历颜色</span>
+      <div id="editColorDots" style="display:flex;gap:7px;align-items:center;flex-wrap:wrap"></div>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn danger sm" id="btnDeleteEdit" style="margin-right:auto">删除</button>
+      <button type="button" class="btn sm" id="btnSaveEdit">保存修改</button>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- ==================== 弹窗 4：通用确认框 ==================== -->
+<div class="modal" id="confirmModal" hidden>
+  <div class="modal-box" style="max-width:360px">
+    <div class="modal-head"><h3 id="confirmTitle">请确认</h3></div>
+    <p id="confirmMsg" style="font-size:13.5px;color:var(--text-secondary);margin:0 0 18px;line-height:1.6"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn ghost sm" id="confirmNo">取消</button>
+      <button type="button" class="btn danger sm" id="confirmYes">确定</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  const STORAGE_KEY = 'nuanyang_journal_v2';
+  const CN_HOLIDAYS = {
+    '01-01':'元旦', '02-14':'情人节', '03-08':'妇女节', '04-04':'清明', '04-05':'清明',
+    '05-01':'劳动节', '06-01':'儿童节', '10-01':'国庆', '10-02':'国庆', '10-03':'国庆', '12-25':'圣诞',
+    '2025-01-29':'春节', '2026-02-17':'春节', '2026-06-19':'端午', '2026-09-25':'中秋'
+  };
+
+  const EVENT_COLORS = ['#007aff', '#ff9500', '#af52de', '#ff2d55', '#34c759', '#5856d6', '#00a896', '#eab308', '#ec4899', '#8d6e63'];
+  let selectedFormColor = '#007aff';
+  let selectedDqColor = '#007aff';
+  let selectedEditColor = '#007aff';
+
+  function hexAlpha(hex, a) {
+    const h = (hex || '#007aff').replace('#', '');
+    const r = parseInt(h.slice(0, 2), 16) || 0;
+    const g = parseInt(h.slice(2, 4), 16) || 122;
+    const b = parseInt(h.slice(4, 6), 16) || 255;
+    return `rgba(${r},${g},${b},${a})`;
   }
 
-  el.innerHTML = `
-    <div class="view-head">
-      <div>
-        <h2 style="color:${mod.color}">${mod.icon} ${esc(mod.name)}</h2>
-        <p class="sub">${desc}</p>
-      </div>
-      <button class="btn ghost" data-act="manage" data-id="${mod.id}">⚙️ 管理指标</button>
-    </div>
-    ${extra}
-    ${bodyHTML}
-  `;
-}
+  function renderColorDots(containerId, currentColor, onSelect) {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    el.innerHTML = EVENT_COLORS.map(c =>
+      `<button type="button" class="color-dot ${c === currentColor ? 'active' : ''}" data-c="${c}" style="background:${c}"></button>`
+    ).join('');
+    el.querySelectorAll('.color-dot').forEach(btn => {
+      btn.addEventListener('click', () => {
+        onSelect(btn.dataset.c);
+        el.querySelectorAll('.color-dot').forEach(b => b.classList.toggle('active', b === btn));
+      });
+    });
+  }
 
-/* =========================================================
-   11. 记录面板
-   ========================================================= */
-function groupByDate(recs){
-  const now = new Date();
-  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-  const yesterdayStart = todayStart - 86400000;
-  const weekStart = todayStart - ((now.getDay() + 6) % 7) * 86400000;
-  const monthStart = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
-
-  const buckets = [
-    { label:'今天', recs:[] },
-    { label:'昨天', recs:[] },
-    { label:'本周', recs:[] },
-    { label:'本月', recs:[] },
-    { label:'更早', recs:[] }
+  const DEFAULT_PRESETS = [
+    { id:'p1', emoji:'🧹', name:'打扫房间', type:'memo', color:'#af52de' },
+    { id:'p2', emoji:'🌸', name:'例假', type:'memo', color:'#ff2d55' },
+    { id:'p3', emoji:'🐱', name:'给布丁梳毛', type:'memo', color:'#ff9500' },
+    { id:'p4', emoji:'🌿', name:'涂湿疹药膏', type:'memo', color:'#34c759' },
+    { id:'p5', emoji:'📺', name:'看综艺/追剧', type:'daily', color:'#007aff' },
+    { id:'p6', emoji:'🎧', name:'听孙燕姿/五月天', type:'daily', color:'#5856d6' },
+    { id:'p7', emoji:'🌙', name:'早睡休息', type:'daily', color:'#00a896' }
   ];
 
-  recs.forEach(r => {
-    const t = new Date(r.t).getTime();
-    if(isNaN(t)){ buckets[4].recs.push(r); return; }
-    if(t >= todayStart) buckets[0].recs.push(r);
-    else if(t >= yesterdayStart) buckets[1].recs.push(r);
-    else if(t >= weekStart) buckets[2].recs.push(r);
-    else if(t >= monthStart) buckets[3].recs.push(r);
-    else buckets[4].recs.push(r);
-  });
+  const DEFAULT_MOODS = [
+    { id:'happy',    label:'开心',   emoji:'☀️', tone:'positive', bg:'rgba(255, 149, 0, 0.14)',  color:'#c96a00' },
+    { id:'calm',     label:'平静',   emoji:'🍃', tone:'neutral',  bg:'rgba(52, 199, 89, 0.14)',  color:'#248a3d' },
+    { id:'hesitant', label:'犹豫',   emoji:'☁️', tone:'low',      bg:'rgba(88, 86, 214, 0.13)',  color:'#4338ca' },
+    { id:'tired',    label:'没力气', emoji:'🌧️', tone:'low',      bg:'rgba(100, 116, 139, 0.15)',color:'#475569' },
+    { id:'energetic',label:'干劲满满',emoji:'✨', tone:'positive', bg:'rgba(255, 45, 85, 0.13)',  color:'#be185d' }
+  ];
 
-  return buckets.filter(b => b.recs.length);
-}
-
-function openRecords(id){
-  const f = findMetric(id);
-  if(!f) return;
-  currentRecordsId = id;
-  document.getElementById('recordsTitle').textContent = `${f.m.icon||'📌'} ${f.m.name}`;
-  const count = (f.m.records || []).length;
-  document.getElementById('recordsSub').textContent = `${f.mod.name} · 共 ${count} 条记录`;
-  document.getElementById('recordsSearch').value = '';
-  document.getElementById('recordsModal').hidden = false;
-  renderRecordsPanel();
-}
-
-function renderRecordsPanel(){
-  const id = currentRecordsId;
-  if(!id) return;
-  const f = findMetric(id);
-  if(!f) return;
-  const m = f.m;
-
-  const q    = (document.getElementById('recordsSearch').value || '').trim().toLowerCase();
-  const sort = document.getElementById('recordsSort').value;
-
-  let recs = getRecords(id);
-  if(sort === 'desc') recs.reverse();
-  if(q){
-    recs = recs.filter(r =>
-      (r.note || '').toLowerCase().includes(q) ||
-      String(r.v).includes(q)
+  function uid() {
+    return 'ev_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+  }
+  function toDateKey(d) {
+    const p = n => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+  }
+  function toLocalInput(d) {
+    const p = n => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, c =>
+      ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c])
     );
   }
 
-  const listEl = document.getElementById('recordsList');
-  if(!recs.length){
-    listEl.innerHTML = `<div class="empty">${q ? '没有匹配的记录' : '暂无记录'}</div>`;
-    return;
+  function createInitialState() {
+    const now = new Date();
+    const fmt = (daysAgo, hh, mm) => {
+      const d = new Date(now.getTime() - daysAgo * 86400000);
+      d.setHours(hh, mm, 0, 0);
+      return toLocalInput(d);
+    };
+    const dk = (daysAgo) => toDateKey(new Date(now.getTime() - daysAgo * 86400000));
+    return {
+      weather: 'sunny',
+      presets: JSON.parse(JSON.stringify(DEFAULT_PRESETS)),
+      moodOptions: JSON.parse(JSON.stringify(DEFAULT_MOODS)),
+      dayMoods: { [dk(0)]: 'happy', [dk(2)]: 'energetic', [dk(4)]: 'hesitant' },
+      events: [
+        { id: uid(), name: '晒太阳听孙燕姿的歌', type: 'daily', time: fmt(0, 10, 30) },
+        { id: uid(), name: '给布丁梳毛', type: 'memo', time: fmt(1, 20, 15) },
+        { id: uid(), name: '打扫房间换床单', type: 'memo', time: fmt(2, 14, 0) },
+        { id: uid(), name: '看新更新的综艺', type: 'daily', time: fmt(3, 21, 10) },
+        { id: uid(), name: '涂湿疹药膏', type: 'memo', time: fmt(4, 22, 20) },
+        { id: uid(), name: '打扫房间换床单', type: 'memo', time: fmt(16, 15, 0) },
+        { id: uid(), name: '例假', type: 'memo', time: fmt(26, 9, 0) }
+      ]
+    };
   }
 
-  const groups = groupByDate(recs);
-  const timeFn = isMobile() ? fmtTimeShort : fmtTime;
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const p = JSON.parse(raw);
+        if (p && Array.isArray(p.events)) {
+          if (!Array.isArray(p.presets) || !p.presets.length) p.presets = JSON.parse(JSON.stringify(DEFAULT_PRESETS));
+          if (!Array.isArray(p.moodOptions) || !p.moodOptions.length) p.moodOptions = JSON.parse(JSON.stringify(DEFAULT_MOODS));
+          if (!p.dayMoods || typeof p.dayMoods !== 'object') p.dayMoods = {};
+          if (!p.weather) p.weather = 'sunny';
+          return p;
+        }
+      }
+    } catch (e) {}
+    return createInitialState();
+  }
 
-  listEl.innerHTML = groups.map(g => `
-    <div class="rec-group">
-      <div class="rec-group-title">${g.label} <span>(${g.recs.length})</span></div>
-      ${g.recs.map(r => `
-        <div class="rec-row">
-          <span class="rec-time">${timeFn(r.t)}</span>
-          <span class="rec-val">${fmtVal(Number(r.v), m.unit, m.scale)}</span>
-          <span class="rec-note">${esc(r.note || '')}</span>
-          <span class="rec-acts">
-            <button class="btn xs ghost" data-act="edit" data-id="${id}" data-rid="${r.id}">改</button>
-            <button class="btn xs danger" data-act="del" data-id="${id}" data-rid="${r.id}">删</button>
-          </span>
+  let state = loadState();
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  // ==================== Toast & Confirm ====================
+  function showToast(msg) {
+    const wrap = document.getElementById('toastWrap');
+    const el = document.createElement('div');
+    el.className = 'toast';
+    el.textContent = msg;
+    wrap.appendChild(el);
+    setTimeout(() => {
+      el.style.opacity = '0';
+      el.style.transition = 'opacity .2s';
+      setTimeout(() => el.remove(), 220);
+    }, 2400);
+  }
+
+  function showConfirm(title, msg) {
+    return new Promise(resolve => {
+      const m = document.getElementById('confirmModal');
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMsg').textContent = msg;
+      m.hidden = false;
+      const yes = document.getElementById('confirmYes');
+      const no  = document.getElementById('confirmNo');
+      const done = (v) => {
+        m.hidden = true;
+        yes.removeEventListener('click', onYes);
+        no.removeEventListener('click', onNo);
+        resolve(v);
+      };
+      const onYes = () => done(true);
+      const onNo  = () => done(false);
+      yes.addEventListener('click', onYes);
+      no.addEventListener('click', onNo);
+    });
+  }
+
+  // ==================== 脆脆 & 布丁 Canvas 动画引擎 ====================
+  let mascotMode = 'idle'; // 'idle' | 'praise' | 'comfort' | 'interact'
+  let mascotModeUntil = 0;
+  let interactVariant = -1; // cycles 0..3 on each click
+  const particles = [];
+
+  const LINES = {
+    sunny: [
+      '<div><b class="cuicui">🐮 脆脆：</b>今天大太阳！我们去阳台晒晒被子吧~</div><div><b class="pudding">🐱 布丁：</b>喵呜！晒完太阳的被子闻起来像烤小鱼干一样香！</div>'
+    ],
+    cloudy: [
+      '<div><b class="cuicui">🐮 脆脆：</b>多云天风软软的，不急不躁刚刚好。</div><div><b class="pudding">🐱 布丁：</b>咪~ 我把长毛毛摊开当你的小靠垫！</div>'
+    ],
+    overcast: [
+      '<div><b class="cuicui">🐮 脆脆：</b>阴天没力气是身体在提醒你要慢下来啦，放首孙燕姿的歌歇一歇吧。</div><div><b class="pudding">🐱 布丁：</b>呼噜… 主人别担心，阴天我负责当你的专属小暖炉！</div>'
+    ],
+    rainy: [
+      '<div><b class="cuicui">🐮 脆脆：</b>下雨天最适合窝在干净的小屋里看综艺啦！</div><div><b class="pudding">🐱 布丁：</b>喵~ 听着雨声打盹最安稳，我帮你把坏情绪统统踩扁！</div>'
+    ],
+    stormy: [
+      '<div><b class="cuicui">🐮 脆脆：</b>外面打雷啦，别怕，我穿着厚厚的牛牛衣帮你挡住风声！</div><div><b class="pudding">🐱 布丁：</b>咪呜！我也用长尾巴把你圈起来，安全感满满~</div>'
+    ],
+    snowy: [
+      '<div><b class="cuicui">🐮 脆脆：</b>下雪天冷飕飕的，记得多穿袜子、喝口热呼呼的水哦。</div><div><b class="pudding">🐱 布丁：</b>喵~ 我的长橘毛可暖和了，快把手伸过来暖一暖！</div>'
+    ],
+    windy: [
+      '<div><b class="cuicui">🐮 脆脆：</b>外面风好大，幸好家里收拾得整整齐齐、暖烘烘的~</div><div><b class="pudding">🐱 布丁：</b>喵！风吹得我的毛毛都要炸成蒲公英啦！</div>'
+    ],
+    rainbow: [
+      '<div><b class="cuicui">🐮 脆脆：</b>快看天上！雨过天晴出彩虹啦，坏心情也一起放晴咯~</div><div><b class="pudding">🐱 布丁：</b>喵呜！七种颜色的彩虹，像不像七条会发光的小鱼干！</div>'
+    ],
+    praise: [
+      '<div><b class="cuicui">🐮 脆脆：</b>哇！干劲满满的你太厉害了，给你比十个大拇指！</div><div><b class="pudding">🐱 布丁：</b>喵呜！房间亮晶晶的，开心得我原地转了三圈！</div>',
+      '<div><b class="cuicui">🐮 脆脆：</b>认真生活的小事又多了一件，未来翻看一定很治愈~</div><div><b class="pudding">🐱 布丁：</b>咪！今天的罐头也要分你一半（虽然你可能不爱吃）！</div>'
+    ],
+    comfort: [
+      '<div><b class="cuicui">🐮 脆脆：</b>抱抱你！没睡好或者皮肤不舒服的时候真的会委屈，慢慢来，不用硬撑。</div><div><b class="pudding">🐱 布丁：</b>蹭蹭你的手心~ 我用软乎乎的长毛毛给你呼呼，不舒服都会飞走！</div>',
+      '<div><b class="cuicui">🐮 脆脆：</b>就算今天什么都没做也完全没关系，平平安安就已经很棒啦。</div><div><b class="pudding">🐱 布丁：</b>呼噜呼噜… 听首五月天的歌，我和脆脆一直都在你身边哦。</div>'
+    ],
+    interact: [
+      '<div><b class="cuicui">🐮 脆脆：</b>刚在房间里和布丁跑来跑去喘口气，一停下来——哎哟！他怎么又咬我手！</div><div><b class="pudding">🐱 布丁：</b>喵嗷！（翻译：谁叫你停下来不跟我玩！本少爷就要轻咬一口提醒你！）</div>',
+      '<div><b class="cuicui">🐮 脆脆：</b>布丁是个精力超旺的小公猫，满屋子跑酷完，正蹲在脚边盯我的裤脚呢~</div><div><b class="pudding">🐱 布丁：</b>哼，再不陪我追着跑，我可要“啊呜”咬上去咯！</div>',
+      '<div><b class="cuicui">🐮 脆脆：</b>猜猜小牛最喜欢听什么歌？“哞”天的《倔强》！</div><div><b class="pudding">🐱 布丁：</b>喵哈哈！那我最喜欢“喵”燕姿的《遇见》~</div>',
+      '<div><b class="pudding">🐱 布丁：</b>脆脆，你穿黄色牛牛衣好像一颗会走路的牛奶糖！</div><div><b class="cuicui">🐮 脆脆：</b>那你就是长毛焦糖布丁，我们俩合起来就是“焦糖牛奶”啦~</div>'
+    ]
+  };
+
+  function triggerMascot(mode, customHtml) {
+    mascotMode = mode;
+    mascotModeUntil = performance.now() + 3800;
+    if (mode === 'interact') {
+      interactVariant = (interactVariant + 1) % 4;
+    }
+    const bubble = document.getElementById('speechBubble');
+    if (customHtml) {
+      bubble.innerHTML = customHtml;
+    } else if (mode === 'interact') {
+      const pool = LINES.interact;
+      bubble.innerHTML = pool[interactVariant % pool.length];
+    } else {
+      const pool = LINES[mode] || LINES.sunny;
+      bubble.innerHTML = pool[Math.floor(Math.random() * pool.length)];
+    }
+    const count = (mode === 'praise' || mode === 'interact') ? 8 : 4;
+    const icons = mode === 'comfort' ? ['💛', '🫂', '✨'] : ['💛', '✨', '🐾', '☀️'];
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x: 60 + Math.random() * 270,
+        y: 120 + Math.random() * 60,
+        vy: -0.7 - Math.random() * 0.8,
+        vx: (Math.random() - 0.5) * 0.6,
+        life: 1,
+        char: icons[Math.floor(Math.random() * icons.length)]
+      });
+    }
+  }
+
+  function startMascotCanvas() {
+    const cv = document.getElementById('mascotCanvas');
+    if (!cv) return;
+    const ctx = cv.getContext('2d');
+    const W = cv.width, H = cv.height; // 460 x 308 (2x retina)
+
+    function drawCowBoy(cx, cy, t, mode) {
+      ctx.save();
+      const bounce = mode === 'praise' ? -Math.abs(Math.sin(t * 7)) * 14 : Math.sin(t * 2.5) * 3;
+      const lean = mode === 'interact' ? 10 : 0;
+      ctx.translate(cx + lean, cy + bounce);
+
+      // Shadow
+      ctx.fillStyle = 'rgba(0,0,0,0.08)';
+      ctx.beginPath();
+      ctx.ellipse(0, 62 - bounce, 36, 8, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Cow Tail peeking out
+      ctx.save();
+      ctx.translate(-38, 34);
+      ctx.rotate(Math.sin(t * 3) * 0.2);
+      ctx.strokeStyle = '#6b3e1b';
+      ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(-18, -6, -20, -18); ctx.stroke();
+      ctx.fillStyle = '#7c4a21';
+      ctx.beginPath(); ctx.ellipse(-20, -20, 6, 8, -0.3, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      // Big Floppy Caramel-Yellow Cow Ears
+      ctx.fillStyle = '#f3c677';
+      ctx.strokeStyle = '#6b3e1b';
+      ctx.lineWidth = 4;
+      [-45, 45].forEach((ex, idx) => {
+        ctx.save();
+        ctx.translate(ex, -26);
+        ctx.rotate(idx === 0 ? -0.45 : 0.45);
+        ctx.beginPath(); ctx.ellipse(0, 0, 16, 9, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#f9b4c4';
+        ctx.beginPath(); ctx.ellipse(0, 0, 9, 4.5, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      });
+
+      // Prominent Curved Cow Horns
+      [-23, 23].forEach((hx, idx) => {
+        ctx.fillStyle = '#fff3c4';
+        ctx.strokeStyle = '#6b3e1b';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.ellipse(hx, -49, 7, 13, idx === 0 ? -0.38 : 0.38, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+      });
+
+      // Golden-Yellow Cow Onesie Body/Hood with Cocoa-Brown Patches
+      ctx.fillStyle = '#f6d28b';
+      ctx.strokeStyle = '#6b3e1b';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.roundRect(-41, -44, 82, 98, 36);
+      ctx.fill();
+      ctx.stroke();
+
+      // Cocoa-Brown Cow Patches & Snout Belly
+      ctx.fillStyle = '#8b5224';
+      ctx.beginPath(); ctx.ellipse(-28, -20, 10, 13, 0.3, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(28, -28, 9, 11, -0.2, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(26, 30, 11, 10, 0.2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff5df';
+      ctx.beginPath(); ctx.ellipse(0, 32, 22, 16, 0, 0, Math.PI * 2); ctx.fill();
+      // Cute Little Cow Bell on Collar
+      ctx.fillStyle = '#fbbf24';
+      ctx.strokeStyle = '#6b3e1b';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.arc(0, 21, 5.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      // Boy Face
+      ctx.fillStyle = '#ffe5d3';
+      ctx.beginPath();
+      ctx.ellipse(0, -6, 26, 23, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.lineWidth = 3.2;
+      ctx.stroke();
+
+      // Hair Bangs
+      ctx.fillStyle = '#4a3b32';
+      ctx.beginPath();
+      ctx.moveTo(-24, -12);
+      ctx.quadraticCurveTo(-12, -32, 0, -28);
+      ctx.quadraticCurveTo(14, -32, 24, -12);
+      ctx.quadraticCurveTo(12, -19, 4, -14);
+      ctx.quadraticCurveTo(-4, -20, -12, -14);
+      ctx.closePath();
+      ctx.fill();
+
+      // Eyes (blink every ~4s)
+      const blink = (t % 4.1) > 3.92;
+      ctx.fillStyle = '#2d241e';
+      if (blink || mode === 'comfort') {
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(-14, -4); ctx.lineTo(-7, -4); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(7, -4); ctx.lineTo(14, -4); ctx.stroke();
+      } else {
+        ctx.beginPath(); ctx.arc(-10, -4, 3.8, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(10, -4, 3.8, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath(); ctx.arc(-11.5, -5.5, 1.3, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(8.5, -5.5, 1.3, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Cheeks
+      ctx.fillStyle = 'rgba(244, 114, 182, 0.45)';
+      ctx.beginPath(); ctx.ellipse(-17, 3, 5, 2.8, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(17, 3, 5, 2.8, 0, 0, Math.PI * 2); ctx.fill();
+
+      // Smile
+      ctx.strokeStyle = '#4a3b32';
+      ctx.lineWidth = 2.8;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      if (mode === 'praise') {
+        ctx.arc(0, 3, 6, 0.1, Math.PI - 0.1);
+      } else {
+        ctx.quadraticCurveTo(0, 9, 5, 5);
+        ctx.moveTo(-5, 5); ctx.quadraticCurveTo(0, 9, 5, 5);
+      }
+      ctx.stroke();
+
+      // Little Paws
+      const wave = mode === 'praise' ? Math.sin(t * 10) * 6 : 0;
+      ctx.fillStyle = '#fffdf9';
+      ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.ellipse(-38, 28 - wave, 9, 7, -0.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(38, 28 + wave, 9, 7, 0.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function drawPuddingCat(cx, cy, t, mode) {
+      ctx.save();
+      const bounce = mode === 'praise' ? -Math.abs(Math.sin(t * 7.4 + 0.6)) * 12 : Math.sin(t * 2.8 + 1) * 2.5;
+      const lean = mode === 'interact' ? -10 : 0;
+      ctx.translate(cx + lean, cy + bounce);
+
+      // Shadow
+      ctx.fillStyle = 'rgba(0,0,0,0.08)';
+      ctx.beginPath();
+      ctx.ellipse(0, 50 - bounce, 32, 7, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Extra-Fluffy Long-Haired Plume Tail Wagging
+      ctx.save();
+      ctx.translate(22, 28);
+      ctx.rotate(Math.sin(t * 3.8) * 0.24);
+      ctx.strokeStyle = '#8c4a1c';
+      ctx.fillStyle = '#fdba74';
+      ctx.lineWidth = 3.6;
+      ctx.beginPath();
+      ctx.moveTo(0, 4);
+      ctx.bezierCurveTo(28, 4, 42, -26, 28, -40);
+      ctx.bezierCurveTo(20, -46, 10, -38, 12, -26);
+      ctx.bezierCurveTo(8, -16, 10, -4, 0, -4);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fff7ed';
+      ctx.beginPath(); ctx.ellipse(24, -30, 6, 8, 0.4, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      // Extra-Fluffy Long-Haired Body (tufted fur silhouette)
+      ctx.fillStyle = '#fb923c';
+      ctx.strokeStyle = '#8c4a1c';
+      ctx.lineWidth = 3.6;
+      ctx.beginPath();
+      ctx.moveTo(-30, 8);
+      ctx.quadraticCurveTo(-38, 22, -32, 34);
+      ctx.quadraticCurveTo(-34, 46, -14, 48);
+      ctx.lineTo(14, 48);
+      ctx.quadraticCurveTo(34, 46, 32, 34);
+      ctx.quadraticCurveTo(38, 22, 30, 8);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+
+      // Fluffy Cream Mane / Chest Ruff
+      ctx.fillStyle = '#fff7ed';
+      ctx.beginPath();
+      ctx.moveTo(-22, 8);
+      ctx.quadraticCurveTo(-24, 24, -14, 30);
+      ctx.quadraticCurveTo(-6, 40, 0, 38);
+      ctx.quadraticCurveTo(6, 40, 14, 30);
+      ctx.quadraticCurveTo(24, 24, 22, 8);
+      ctx.closePath();
+      ctx.fill();
+
+      // Ears with Long Ear-Tufts
+      ctx.fillStyle = '#fb923c';
+      ctx.beginPath(); ctx.moveTo(-28, -20); ctx.lineTo(-32, -49); ctx.lineTo(-10, -34); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(28, -20); ctx.lineTo(32, -49); ctx.lineTo(10, -34); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fff7ed';
+      ctx.beginPath(); ctx.moveTo(-25, -24); ctx.lineTo(-27, -38); ctx.lineTo(-15, -31); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(25, -24); ctx.lineTo(27, -38); ctx.lineTo(15, -31); ctx.closePath(); ctx.fill();
+
+      // Fluffy Long-Haired Cheek-Tuft Head
+      ctx.fillStyle = '#fdba74';
+      ctx.beginPath();
+      ctx.moveTo(-32, -24);
+      ctx.quadraticCurveTo(-42, -16, -34, -8);
+      ctx.quadraticCurveTo(-38, 2, -22, 6);
+      ctx.quadraticCurveTo(0, 12, 22, 6);
+      ctx.quadraticCurveTo(38, 2, 34, -8);
+      ctx.quadraticCurveTo(42, -16, 32, -24);
+      ctx.quadraticCurveTo(22, -42, 0, -42);
+      ctx.quadraticCurveTo(-22, -42, -32, -24);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+
+      // Forehead Stripes
+      ctx.strokeStyle = '#c2410c';
+      ctx.lineWidth = 3;
+      ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(0, -39); ctx.lineTo(0, -31); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-8, -37); ctx.lineTo(-6, -31); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(8, -37); ctx.lineTo(6, -31); ctx.stroke();
+
+      // Cream Muzzle
+      ctx.fillStyle = '#fff7ed';
+      ctx.beginPath(); ctx.ellipse(0, -8, 13, 9, 0, 0, Math.PI * 2); ctx.fill();
+
+      // Eyes
+      const blink = (t % 3.7) > 3.55;
+      ctx.fillStyle = '#2d241e';
+      ctx.strokeStyle = '#2d241e';
+      if (blink || mode === 'comfort') {
+        ctx.lineWidth = 2.8;
+        ctx.beginPath(); ctx.arc(-13, -17, 4, 0.2, Math.PI - 0.2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(13, -17, 4, 0.2, Math.PI - 0.2); ctx.stroke();
+      } else {
+        ctx.beginPath(); ctx.arc(-13, -18, 4.2, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(13, -18, 4.2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath(); ctx.arc(-14.5, -19.5, 1.5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(11.5, -19.5, 1.5, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Nose & :3 Mouth
+      ctx.fillStyle = '#f43f5e';
+      ctx.beginPath(); ctx.arc(0, -11, 2.5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#8c4a1c';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.arc(-3.5, -7, 3.5, 0.1, Math.PI - 0.1);
+      ctx.arc(3.5, -7, 3.5, 0.1, Math.PI - 0.1);
+      ctx.stroke();
+
+      // Red Bell Collar
+      ctx.strokeStyle = '#ff2d55';
+      ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(-18, 6); ctx.quadraticCurveTo(0, 12, 18, 6); ctx.stroke();
+      ctx.fillStyle = '#fde047';
+      ctx.strokeStyle = '#8c4a1c';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(0, 11, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function frame(ts) {
+      if (!document.getElementById('mascotCanvas')) return;
+      const t = ts * 0.001;
+      if (mascotMode !== 'idle' && ts > mascotModeUntil) {
+        mascotMode = 'idle';
+      }
+
+      ctx.clearRect(0, 0, W, H);
+
+      const w = state.weather || 'sunny';
+
+      // Backdrop sky elements centered for 460x308
+      if (w === 'sunny') {
+        ctx.fillStyle = 'rgba(255, 204, 0, 0.25)';
+        ctx.beginPath(); ctx.arc(406, 48, 30 + Math.sin(t * 2) * 3, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#ffcc00';
+        ctx.beginPath(); ctx.arc(406, 48, 19, 0, Math.PI * 2); ctx.fill();
+      } else if (w === 'cloudy' || w === 'overcast') {
+        ctx.fillStyle = w === 'overcast' ? 'rgba(148, 163, 184, 0.45)' : 'rgba(255, 255, 255, 0.8)';
+        const cx = 92 + Math.sin(t * 0.4) * 22;
+        ctx.beginPath(); ctx.arc(cx, 48, 20, 0, Math.PI*2); ctx.arc(cx+24, 44, 24, 0, Math.PI*2); ctx.arc(cx+48, 50, 18, 0, Math.PI*2); ctx.fill();
+      } else if (w === 'rainy' || w === 'stormy') {
+        ctx.strokeStyle = w === 'stormy' ? 'rgba(71, 85, 105, 0.45)' : 'rgba(100, 150, 220, 0.38)';
+        ctx.lineWidth = 2;
+        for (let i = 0; i < 16; i++) {
+          const rx = (i * 37 + t * 45) % W;
+          const ry = (i * 53 + t * 160) % (H - 40);
+          ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx - 5, ry + 13); ctx.stroke();
+        }
+        if (w === 'stormy' && (t % 5.5) > 5.3) {
+          ctx.fillStyle = 'rgba(254, 240, 138, 0.35)';
+          ctx.fillRect(0, 0, W, H);
+        }
+      } else if (w === 'snowy') {
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+        for (let i = 0; i < 18; i++) {
+          const sx = (i * 31 + Math.sin(t + i) * 14) % W;
+          const sy = (i * 43 + t * 38) % (H - 30);
+          ctx.beginPath(); ctx.arc(sx, sy, 3.2, 0, Math.PI * 2); ctx.fill();
+        }
+      } else if (w === 'rainbow') {
+        const colors = ['#f87171', '#fb923c', '#facc15', '#4ade80', '#38bdf8', '#818cf8', '#c084fc'];
+        colors.forEach((c, idx) => {
+          ctx.strokeStyle = c;
+          ctx.lineWidth = 4.5;
+          ctx.globalAlpha = 0.55;
+          ctx.beginPath();
+          ctx.arc(230, 198, 152 - idx * 5.5, Math.PI * 1.08, Math.PI * 1.92);
+          ctx.stroke();
+        });
+        ctx.globalAlpha = 1;
+      } else if (w === 'windy') {
+        ctx.strokeStyle = 'rgba(16, 185, 129, 0.32)';
+        ctx.lineWidth = 2.2;
+        for (let i = 0; i < 4; i++) {
+          const wy = 36 + i * 28;
+          const wx = ((t * 95 + i * 95) % (W + 80)) - 60;
+          ctx.beginPath(); ctx.moveTo(wx, wy); ctx.quadraticCurveTo(wx + 24, wy - 6, wx + 48, wy); ctx.stroke();
+        }
+      }
+
+      // Compute character positions & 4 distinct interaction animations!
+      let cowX = 148, cowY = 176, catX = 312, catY = 188;
+      let interactLabel = '';
+      let interactLabelX = 185, interactLabelY = 115;
+      let extraBounceCow = 0, extraBounceCat = 0;
+
+      if (mascotMode === 'interact') {
+        const elapsed = 3.8 - Math.max(0, (mascotModeUntil - ts) / 1000);
+        if (interactVariant === 0) {
+          // 1. 满屋子跑来跑去，停下来公猫布丁咬一口！
+          if (elapsed < 2.2) {
+            const runWave = Math.sin(elapsed * 5.2);
+            cowX = 230 + runWave * 110;
+            catX = cowX - (Math.cos(elapsed * 5.2) > 0 ? 78 : -78);
+            cowY = 176 - Math.abs(Math.sin(elapsed * 14)) * 10;
+            catY = 188 - Math.abs(Math.cos(elapsed * 14)) * 10;
+          } else {
+            cowX = 178; catX = 232;
+            interactLabel = '啊呜! 咬一口💢';
+            interactLabelX = 176; interactLabelY = 118 + Math.sin(t * 16) * 2;
+          }
+        } else if (interactVariant === 1) {
+          // 2. 布丁蹭过来贴贴，脆脆摸头杀呼噜噜
+          cowX = 186; catX = 256;
+          extraBounceCat = Math.sin(t * 6) * 2;
+          interactLabel = '呼噜呼噜~ 💛';
+          interactLabelX = 212; interactLabelY = 122 + Math.sin(t * 4) * 3;
+        } else if (interactVariant === 2) {
+          // 3. 一起跳起来击掌耶！
+          cowX = 176; catX = 278;
+          const jump = Math.abs(Math.sin(t * 6.5)) * 22;
+          extraBounceCow = -jump;
+          extraBounceCat = -jump;
+          interactLabel = '✨ 击掌! 耶~';
+          interactLabelX = 192; interactLabelY = 104 - jump * 0.4;
+        } else {
+          // 4. 听歌一起摇摆跳舞 🎵
+          cowX = 152 + Math.sin(t * 4.5) * 14;
+          catX = 308 - Math.sin(t * 4.5) * 14;
+          extraBounceCow = Math.sin(t * 9) * 5;
+          extraBounceCat = Math.cos(t * 9) * 5;
+          interactLabel = '🎵 ♪ ♫ ~';
+          interactLabelX = 204; interactLabelY = 112 + Math.sin(t * 6) * 4;
+        }
+      }
+      const cowBounce = (mascotMode === 'praise' ? -Math.abs(Math.sin(t * 7)) * 14 : Math.sin(t * 2.5) * 3) + extraBounceCow;
+      const catBounce = (mascotMode === 'praise' ? -Math.abs(Math.sin(t * 7.4 + 0.6)) * 12 : Math.sin(t * 2.8 + 1) * 2.5) + extraBounceCat;
+      const cowLean = mascotMode === 'interact' ? 10 : 0;
+      const catLean = mascotMode === 'interact' ? -10 : 0;
+      const effCowX = cowX + cowLean, effCowY = cowY + cowBounce;
+      const effCatX = catX + catLean, effCatY = catY + catBounce;
+
+      // Ground props centered at x=230
+      if (w === 'sunny') {
+        ctx.save();
+        ctx.fillStyle = '#fef2f2'; ctx.strokeStyle = '#fca5a5'; ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(86, 224); ctx.lineTo(374, 224); ctx.lineTo(400, 260); ctx.lineTo(60, 260); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = 'rgba(248, 113, 113, 0.35)';
+        for (let px = 102; px < 362; px += 38) ctx.fillRect(px, 227, 16, 30);
+        ctx.fillStyle = '#d97706'; ctx.strokeStyle = '#78350f'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.roundRect(212, 210, 36, 24, 6); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.arc(230, 210, 12, Math.PI, 0); ctx.stroke();
+        ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.ellipse(230, 242, 15, 5, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fb7185'; ctx.beginPath(); ctx.arc(230, 238, 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      } else if (w === 'overcast') {
+        ctx.fillStyle = '#f3e8ff';
+        ctx.beginPath(); ctx.ellipse(230, 242, 148, 22, 0, 0, Math.PI * 2); ctx.fill();
+      }
+
+      drawCowBoy(cowX, cowY, t, mascotMode);
+      drawPuddingCat(catX, catY, t, mascotMode);
+
+      if (interactLabel) {
+        ctx.save();
+        ctx.font = 'bold 20px sans-serif';
+        ctx.fillStyle = interactVariant === 0 ? '#ff2d55' : (interactVariant === 3 ? '#7c3aed' : '#d97706');
+        ctx.fillText(interactLabel, interactLabelX, interactLabelY);
+        ctx.restore();
+      }
+
+      // Weather-specific outfits anchored directly to (effCowX, effCowY) & (effCatX, effCatY)!
+      if (w === 'sunny') {
+        ctx.save();
+        ctx.translate(effCowX, effCowY - 48);
+        ctx.fillStyle = '#fde047'; ctx.strokeStyle = '#a16207'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.ellipse(0, 0, 38, 8, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.arc(0, -2, 20, Math.PI, 0); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#f43f5e'; ctx.fillRect(-19, -5, 38, 4);
+        ctx.restore();
+      } else if (w === 'snowy') {
+        ctx.save();
+        ctx.fillStyle = '#ef4444'; ctx.strokeStyle = '#991b1b'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(effCowX - 24, effCowY + 14, 48, 12, 6); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.roundRect(effCowX + 6, effCowY + 22, 12, 20, 4); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.roundRect(effCatX - 20, effCatY + 6, 40, 10, 5); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.roundRect(effCatX - 18, effCatY + 12, 10, 16, 4); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#78350f';
+        ctx.beginPath(); ctx.roundRect(214, 240, 32, 8, 4); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(218, 236, 24, 8, 4); ctx.fill();
+        const fl = Math.sin(t * 10) * 3;
+        ctx.fillStyle = '#f97316';
+        ctx.beginPath(); ctx.moveTo(218, 238); ctx.quadraticCurveTo(230, 204 + fl, 242, 238); ctx.fill();
+        ctx.fillStyle = '#fde047';
+        ctx.beginPath(); ctx.moveTo(223, 238); ctx.quadraticCurveTo(230, 216 - fl, 237, 238); ctx.fill();
+        ctx.restore();
+      } else if (w === 'rainy') {
+        ctx.save();
+        const ux = (effCowX + effCatX) / 2;
+        ctx.strokeStyle = '#78350f'; ctx.lineWidth = 3.5;
+        ctx.beginPath(); ctx.moveTo(ux, 78); ctx.lineTo(ux, 226); ctx.stroke();
+        ctx.fillStyle = '#fbbf24'; ctx.strokeStyle = '#b45309'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(ux, 106, 98, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.restore();
+
+      } else if (w === 'windy') {
+        ctx.save();
+        ctx.fillStyle = '#34d399'; ctx.strokeStyle = '#047857'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(effCowX - 22, effCowY + 14, 44, 10, 5); ctx.fill(); ctx.stroke();
+        const wave = Math.sin(t * 9) * 6;
+        ctx.beginPath(); ctx.moveTo(effCowX - 20, effCowY + 18); ctx.quadraticCurveTo(effCowX - 46, effCowY + 12 + wave, effCowX - 62, effCowY + 20 - wave); ctx.lineTo(effCowX - 60, effCowY + 28 - wave); ctx.quadraticCurveTo(effCowX - 44, effCowY + 20 + wave, effCowX - 20, effCowY + 24); ctx.fill(); ctx.stroke();
+        ctx.restore();
+      } else if (w === 'cloudy') {
+        ctx.save();
+        ctx.translate(effCowX + 46, effCowY + 10);
+        ctx.strokeStyle = '#78350f'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-10, 34); ctx.stroke();
+        ctx.rotate(t * 2.5);
+        ['#f43f5e', '#fbbf24', '#38bdf8', '#34d399'].forEach((c, idx) => {
+          ctx.save(); ctx.rotate(idx * Math.PI / 2);
+          ctx.fillStyle = c;
+          ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(12, -5); ctx.lineTo(10, 5); ctx.closePath(); ctx.fill();
+          ctx.restore();
+        });
+        ctx.restore();
+      }
+
+      // Floating particles
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life -= 0.015;
+        if (p.life <= 0) { particles.splice(i, 1); continue; }
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.font = '20px sans-serif';
+        ctx.fillText(p.char, p.x, p.y);
+        ctx.restore();
+      }
+
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function updateWeatherUI() {
+    const stage = document.getElementById('mascotStage');
+    stage.classList.remove('weather-cloudy', 'weather-overcast', 'weather-rainy', 'weather-stormy', 'weather-snowy', 'weather-windy', 'weather-rainbow');
+    if (state.weather && state.weather !== 'sunny') stage.classList.add('weather-' + state.weather);
+    document.querySelectorAll('#weatherSeg button').forEach(b => {
+      b.classList.toggle('active', b.dataset.weather === state.weather);
+    });
+  }
+
+  document.getElementById('weatherSeg').addEventListener('click', e => {
+    const btn = e.target.closest('button[data-weather]');
+    if (!btn) return;
+    state.weather = btn.dataset.weather;
+    saveState();
+    updateWeatherUI();
+    triggerMascot(state.weather === 'sunny' ? 'praise' : 'comfort', LINES[state.weather][Math.floor(Math.random() * LINES[state.weather].length)]);
+  });
+
+  document.getElementById('mascotCanvas').addEventListener('click', () => triggerMascot('interact'));
+  document.getElementById('btnInteract').addEventListener('click', () => triggerMascot('interact'));
+  document.getElementById('btnComfort').addEventListener('click', () => triggerMascot('comfort'));
+
+  // ==================== 顶栏分页切换 ====================
+  document.getElementById('mainTabs').addEventListener('click', e => {
+    const btn = e.target.closest('button[data-page]');
+    if (!btn) return;
+    const page = btn.dataset.page;
+    document.querySelectorAll('#mainTabs button').forEach(b => b.classList.toggle('active', b === btn));
+    document.getElementById('page-journal').classList.toggle('active', page === 'journal');
+    document.getElementById('page-data').classList.toggle('active', page === 'data');
+    if (page === 'data') { renderDataOverview(); renderMoodConfigList(); renderPresetConfigList(); }
+  });
+
+  // ==================== 记录表单 ====================
+  let currentType = 'daily';
+  const recTimeInp = document.getElementById('recTime');
+  const recNameInp = document.getElementById('recName');
+  recTimeInp.value = toLocalInput(new Date());
+
+  function setRecType(t) {
+    currentType = t;
+    document.querySelectorAll('#recTypeSeg button').forEach(b => b.classList.toggle('active', b.dataset.type === t));
+  }
+  document.getElementById('recTypeSeg').addEventListener('click', e => {
+    const b = e.target.closest('button[data-type]');
+    if (b) setRecType(b.dataset.type);
+  });
+  function renderPresets() {
+    const row = document.getElementById('presetRow');
+    if (!row) return;
+    const list = state.presets || DEFAULT_PRESETS;
+    row.innerHTML = '<span style="font-size:11.5px;color:var(--muted)">快捷填入：</span>' + list.map(p =>
+      `<button type="button" class="preset-pill" data-pid="${esc(p.id)}">${esc(p.emoji || '✨')} ${esc(p.name)}</button>`
+    ).join('');
+    row.querySelectorAll('.preset-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = (state.presets || []).find(x => x.id === btn.dataset.pid);
+        if (!p) return;
+        recNameInp.value = p.name;
+        setRecType(p.type || 'daily');
+        selectedFormColor = p.color || (p.type === 'memo' ? '#af52de' : '#007aff');
+        renderPresets();
+  renderColorDots('formColorDots', selectedFormColor, c => { selectedFormColor = c; });
+        recNameInp.focus();
+      });
+    });
+  }
+
+  function renderPresetConfigList() {
+    const el = document.getElementById('presetCfgList');
+    if (!el) return;
+    const list = state.presets || [];
+    el.innerHTML = list.map((p, idx) => `
+      <div class="mood-cfg-row" style="gap:6px">
+        <input type="text" data-edit-pe="${idx}" value="${esc(p.emoji || '✨')}" maxlength="4" style="width:44px;text-align:center;padding:5px" />
+        <input type="text" data-edit-pn="${idx}" value="${esc(p.name)}" maxlength="16" style="flex:1;min-width:80px;padding:5px 8px" />
+        <select data-edit-pt="${idx}" style="padding:5px 6px;font-size:12px">
+          <option value="daily" ${p.type==='daily'?'selected':''}>日常</option>
+          <option value="memo" ${p.type==='memo'?'selected':''}>备忘</option>
+        </select>
+        <button type="button" class="btn xs danger" data-del-preset="${esc(p.id)}">删</button>
+      </div>
+    `).join('');
+
+    el.querySelectorAll('[data-edit-pe]').forEach(inp => {
+      inp.addEventListener('change', () => {
+        state.presets[Number(inp.dataset.editPe)].emoji = inp.value.trim() || '✨';
+        saveState(); renderPresets();
+      });
+    });
+    el.querySelectorAll('[data-edit-pn]').forEach(inp => {
+      inp.addEventListener('change', () => {
+        const i = Number(inp.dataset.editPn);
+        const v = inp.value.trim();
+        if (!v) { inp.value = state.presets[i].name; return; }
+        state.presets[i].name = v;
+        saveState(); renderPresets();
+      });
+    });
+    el.querySelectorAll('[data-edit-pt]').forEach(sel => {
+      sel.addEventListener('change', () => {
+        const i = Number(sel.dataset.editPt);
+        state.presets[i].type = sel.value;
+        state.presets[i].color = sel.value === 'memo' ? '#af52de' : '#007aff';
+        saveState(); renderPresets();
+      });
+    });
+    el.querySelectorAll('[data-del-preset]').forEach(b => {
+      b.addEventListener('click', () => {
+        state.presets = state.presets.filter(x => x.id !== b.dataset.delPreset);
+        saveState(); renderPresetConfigList(); renderPresets();
+      });
+    });
+  }
+
+  document.getElementById('addPresetForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const emoji = document.getElementById('newPresetEmoji').value.trim() || '✨';
+    const name  = document.getElementById('newPresetName').value.trim();
+    const type  = document.getElementById('newPresetType').value;
+    if (!name) return;
+    if (!Array.isArray(state.presets)) state.presets = [];
+    state.presets.push({
+      id: 'p_' + Date.now().toString(36),
+      emoji, name, type,
+      color: type === 'memo' ? '#af52de' : '#007aff'
+    });
+    saveState();
+    document.getElementById('newPresetName').value = '';
+    renderPresetConfigList();
+    renderPresets();
+    showToast('已添加快捷填入选项');
+  });
+
+  document.getElementById('recordForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = recNameInp.value.trim();
+    const time = recTimeInp.value;
+    if (!name || !time) return;
+    state.events.push({ id: uid(), name, type: currentType, time, color: selectedFormColor });
+    saveState();
+    recNameInp.value = '';
+    recTimeInp.value = toLocalInput(new Date());
+    selectedDate = time.slice(0, 10);
+    renderAllJournal();
+    showToast('已记下来啦 ✨');
+    if (currentType === 'memo') {
+      triggerMascot('praise', `<b class="cuicui">脆脆：</b>记好「${esc(name)}」啦！下次想查距今多少天，一眼就能看到~`);
+    } else {
+      triggerMascot('praise');
+    }
+  });
+
+  // ==================== 时间与距今计算（清晰区分未来与过去） ====================
+  function formatDayStatus(timeStr) {
+    const todayStart = new Date(toDateKey(new Date()) + 'T00:00:00').getTime();
+    const targetStart = new Date(timeStr.slice(0, 10) + 'T00:00:00').getTime();
+    const dayDiff = Math.round((targetStart - todayStart) / 86400000);
+    if (dayDiff > 0) return `距今还有 ${dayDiff} 天`;
+    if (dayDiff === 0) return '就在今天';
+    const passed = Math.abs(dayDiff);
+    if (passed < 30) return `已过 ${passed} 天`;
+    const months = Math.floor(passed / 30);
+    const rem = passed % 30;
+    return rem > 0 ? `已过 ${months} 个月 ${rem} 天` : `已过 ${months} 个月`;
+  }
+
+  function computePrevIntervals(events) {
+    const byName = {};
+    events.forEach(ev => {
+      const k = ev.name.trim();
+      if (!byName[k]) byName[k] = [];
+      byName[k].push(ev);
+    });
+    const map = {};
+    Object.values(byName).forEach(arr => {
+      arr.sort((a, b) => new Date(a.time) - new Date(b.time));
+      for (let i = 1; i < arr.length; i++) {
+        const diff = new Date(arr[i].time) - new Date(arr[i - 1].time);
+        const days = Math.round(diff / 86400000);
+        map[arr[i].id] = days > 0 ? `${days}天` : `${Math.max(1, Math.round(diff / 3600000))}小时`;
+      }
+    });
+    return map;
+  }
+
+  // ==================== Hero KPI 更新 ====================
+  function renderHeroKpis() {
+    const todayKey = toDateKey(new Date());
+    const todayMood = state.moodOptions.find(m => m.id === state.dayMoods[todayKey]);
+    const kpiMood = document.getElementById('kpiTodayMood');
+    const kpiEmoji = document.getElementById('kpiTodayEmoji');
+    if (todayMood) {
+      if (kpiEmoji) {
+        kpiEmoji.textContent = todayMood.emoji;
+        kpiEmoji.style.background = todayMood.bg;
+      }
+      kpiMood.textContent = todayMood.label;
+      kpiMood.style.color = todayMood.color;
+    } else {
+      if (kpiEmoji) {
+        kpiEmoji.textContent = '🌤️';
+        kpiEmoji.style.background = 'rgba(118,118,128,0.1)';
+      }
+      kpiMood.textContent = '未打卡';
+      kpiMood.style.color = '#86868b';
+    }
+
+    const memoMap = new Map();
+    state.events.filter(e => e.type === 'memo').forEach(ev => {
+      const k = ev.name.trim();
+      const prev = memoMap.get(k);
+      if (!prev || ev.time > prev.time) memoMap.set(k, ev);
+    });
+    const uniqueMemos = [...memoMap.values()].sort((a, b) => b.time.localeCompare(a.time));
+    const stripList = document.getElementById('memoStripList');
+    const stripCount = document.getElementById('memoStripCount');
+    if (stripCount) {
+      stripCount.textContent = uniqueMemos.length ? `共 ${uniqueMemos.length} 项${uniqueMemos.length > 3 ? '（超过3条可滑动）' : ''}` : '';
+    }
+    if (!uniqueMemos.length) {
+      stripList.classList.remove('scrollable');
+      stripList.innerHTML = '<div style="grid-column:1/-1;font-size:12.5px;color:var(--muted);padding:6px 2px">暂无周期备忘（如例假、打扫卫生、给布丁梳毛），记录为「备忘」即可自动追踪~</div>';
+    } else {
+      stripList.classList.toggle('scrollable', uniqueMemos.length > 3);
+      stripList.innerHTML = uniqueMemos.map(ev => {
+        const c = ev.color || '#af52de';
+        return `<div class="memo-chip-card" data-memo-edit="${ev.id}" title="点击修改或删除" style="border-left-color:${c}">
+          <div style="min-width:0">
+            <div class="memo-chip-name">${esc(ev.name)}</div>
+            <div class="memo-chip-date">${ev.time.slice(0, 10)}</div>
+          </div>
+          <span class="memo-chip-days" style="color:${c};background:${hexAlpha(c, 0.12)}">${formatDayStatus(ev.time)}</span>
+        </div>`;
+      }).join('');
+      stripList.querySelectorAll('[data-memo-edit]').forEach(card => {
+        card.addEventListener('click', () => openEditModal(card.dataset.memoEdit));
+      });
+    }
+  }
+  document.getElementById('btnRateToday').addEventListener('click', () => openDayModal(toDateKey(new Date())));
+
+  // ==================== Apple 风格日历 ====================
+  let calYear = new Date().getFullYear();
+  let calMonth = new Date().getMonth();
+  let selectedDate = toDateKey(new Date());
+  let lastTapDate = null;
+  let lastTapTs = 0;
+
+  function renderCalendar() {
+    document.getElementById('calMonthTitle').textContent = `${calYear}年 ${calMonth + 1}月`;
+    const first = new Date(calYear, calMonth, 1);
+    const offsetMon = (first.getDay() + 6) % 7;
+    const start = new Date(calYear, calMonth, 1 - offsetMon);
+    const todayKey = toDateKey(new Date());
+
+    const byDate = {};
+    state.events.forEach(ev => {
+      const dk = ev.time.slice(0, 10);
+      if (!byDate[dk]) byDate[dk] = [];
+      byDate[dk].push(ev);
+    });
+    Object.values(byDate).forEach(arr => arr.sort((a, b) => a.time.localeCompare(b.time)));
+
+    let html = '';
+    for (let i = 0; i < 42; i++) {
+      const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+      const dk = toDateKey(d);
+      const inMonth = d.getMonth() === calMonth;
+      const isToday = dk === todayKey;
+      const isSel = dk === selectedDate;
+      const hol = CN_HOLIDAYS[dk] || CN_HOLIDAYS[dk.slice(5)] || '';
+      const mood = state.moodOptions.find(m => m.id === state.dayMoods[dk]);
+      const evs = byDate[dk] || [];
+
+      const maxShow = evs.length > 3 ? 2 : 3;
+      const pills = evs.slice(0, maxShow).map(ev => {
+        const c = ev.color || (ev.type === 'memo' ? '#af52de' : '#007aff');
+        const isMemo = ev.type === 'memo';
+        const style = isMemo
+          ? `background:${hexAlpha(c, 0.13)};color:${c};border-color:${c}`
+          : `background:${hexAlpha(c, 0.14)};color:${c};border-left:3px solid ${c}`;
+        return `<div class="cal-ev-pill ${isMemo ? 'memo' : 'daily'}" style="${style}">
+          <span style="overflow:hidden;text-overflow:ellipsis">${isMemo ? '🔄 ' : '● '}${esc(ev.name)}</span>
+        </div>`;
+      }).join('');
+      const more = evs.length > maxShow ? `<div class="cal-more-pill">+${evs.length - maxShow} 项更多</div>` : '';
+
+      html += `
+        <div class="cal-cell ${inMonth ? '' : 'other'} ${isToday ? 'today' : ''} ${isSel ? 'selected' : ''}" data-dk="${dk}">
+          <div class="cal-cell-top">
+            <span class="cal-num">${d.getDate()}</span>
+            <div class="cal-cell-right">
+              ${hol ? `<span class="cal-hol">${esc(hol)}</span>` : ''}
+              ${mood ? `<span class="cal-mood-tag" style="background:${mood.bg};color:${mood.color}" title="${esc(mood.label)}">${mood.emoji}</span>` : ''}
+            </div>
+          </div>
+          ${pills}${more}
+        </div>`;
+    }
+
+    const calDays = document.getElementById('calDays');
+    calDays.innerHTML = html;
+    calDays.querySelectorAll('.cal-cell').forEach(cell => {
+      const dk = cell.dataset.dk;
+      cell.addEventListener('click', () => {
+        const now = Date.now();
+        if (lastTapDate === dk && now - lastTapTs < 360) {
+          lastTapDate = null;
+          openDayModal(dk);
+          return;
+        }
+        lastTapDate = dk;
+        lastTapTs = now;
+        selectedDate = dk;
+        calDays.querySelectorAll('.cal-cell').forEach(c => c.classList.toggle('selected', c === cell));
+      });
+      cell.addEventListener('dblclick', () => openDayModal(dk));
+    });
+  }
+
+  document.getElementById('calPrevBtn').addEventListener('click', () => {
+    calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; } renderCalendar();
+  });
+  document.getElementById('calNextBtn').addEventListener('click', () => {
+    calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; } renderCalendar();
+  });
+  document.getElementById('calTodayBtn').addEventListener('click', () => {
+    const now = new Date();
+    calYear = now.getFullYear(); calMonth = now.getMonth(); selectedDate = toDateKey(now);
+    renderCalendar();
+  });
+
+  // ==================== 双击日期详情弹窗（>6 条可滚动 + 评价） ====================
+  let activeModalDate = null;
+  function openDayModal(dk) {
+    activeModalDate = dk;
+    selectedDate = dk;
+    const nowD = new Date();
+    const p2 = n => String(n).padStart(2, '0');
+    const dqTimeEl = document.getElementById('dqTime');
+    if (dqTimeEl) dqTimeEl.value = `${p2(nowD.getHours())}:${p2(nowD.getMinutes())}`;
+    renderColorDots('dqColorDots', selectedDqColor, c => { selectedDqColor = c; });
+    const evs = state.events.filter(e => e.time.slice(0, 10) === dk).sort((a, b) => a.time.localeCompare(b.time));
+    const hol = CN_HOLIDAYS[dk] || CN_HOLIDAYS[dk.slice(5)] || '';
+    document.getElementById('dayModalTitle').innerHTML = `${dk}${hol ? ` <span style="color:#ff3b30;font-size:14px">· ${esc(hol)}</span>` : ''}`;
+    document.getElementById('dayModalSub').textContent = `共 ${evs.length} 条记录${evs.length > 6 ? '（超过6条，可滑动查看）' : ''}`;
+
+    const activeMood = state.dayMoods[dk];
+    const pillsWrap = document.getElementById('dayMoodPills');
+    pillsWrap.innerHTML = state.moodOptions.map(m => {
+      const on = m.id === activeMood;
+      return `<button type="button" class="mood-pill-btn ${on ? 'active' : ''}" data-mid="${esc(m.id)}" style="${on ? `background:${m.bg};color:${m.color}` : ''}">${m.emoji} ${esc(m.label)}</button>`;
+    }).join('');
+
+    pillsWrap.querySelectorAll('button[data-mid]').forEach(b => {
+      b.addEventListener('click', () => {
+        state.dayMoods[dk] = b.dataset.mid;
+        saveState();
+        renderCalendar();
+        renderHeroKpis();
+        openDayModal(dk);
+        const opt = state.moodOptions.find(x => x.id === b.dataset.mid);
+        if (opt) {
+          if (opt.tone === 'positive') {
+            triggerMascot('praise', `<b class="cuicui">脆脆：</b>看到你这天「${esc(opt.label)}」，我和<b class="pudding">布丁</b>也跟着开心起来啦！`);
+          } else if (opt.tone === 'low') {
+            triggerMascot('comfort', `<b class="pudding">布丁：</b>喵呜…看到你有点「${esc(opt.label)}」，布丁把软乎乎的小肚子借给你靠一靠~`);
+          } else {
+            triggerMascot('cloudy', `<b class="cuicui">脆脆：</b>平平静静的一天也很好呀，照顾好自己最重要~`);
+          }
+        }
+      });
+    });
+
+    const wrap = document.getElementById('dayEventsWrap');
+    wrap.className = 'day-events-scroll' + (evs.length > 6 ? ' scrollable' : '');
+    if (!evs.length) {
+      wrap.innerHTML = '<div class="empty">这一天还没有记录事件</div>';
+    } else {
+      const now = Date.now();
+      wrap.innerHTML = evs.map(ev => `
+        <div class="record-item">
+          <div class="rec-left">
+            <div class="rec-title-row">
+              <span class="rec-badge ${ev.type}">${ev.type === 'memo' ? '备忘' : '日常'}</span>
+              <span class="rec-name">${esc(ev.name)}</span>
+            </div>
+            <div class="rec-meta">
+              <span>🕒 ${ev.time.slice(11, 16)}</span>
+              <span class="rec-elapsed">${formatDayStatus(ev.time)}</span>
+            </div>
+          </div>
+          <div class="rec-actions">
+            <button type="button" class="btn xs ghost" data-edit-ev="${ev.id}">改</button>
+          </div>
         </div>
-      `).join('')}
-    </div>
-  `).join('');
-}
+      `).join('');
+      wrap.querySelectorAll('[data-edit-ev]').forEach(b => {
+        b.addEventListener('click', () => openEditModal(b.dataset.editEv));
+      });
+    }
 
-/* =========================================================
-   12. 渲染：数据视图
-   ========================================================= */
-function renderDataView(){
-  const el = document.getElementById('view-data');
-  const counts = allMetrics().map(x => {
-    const c = (x.m.records || []).length;
-    return c ? `${x.mod.name} · ${x.m.name}：${c} 条` : null;
-  }).filter(Boolean);
-
-  const canShare = !!(navigator.share);
-
-  el.innerHTML = `
-    <div class="view-head">
-      <div>
-        <h2>🗂️ 数据</h2>
-        <p class="sub">数据保存在本机浏览器中。手机与电脑之间同步，推荐用「复制备份文本」→ 发给自己 → 另一台设备粘贴导入。</p>
-      </div>
-    </div>
-
-    <div class="panel">
-      <div class="panel-head"><h3>📤 导出备份</h3></div>
-      <div class="row-btns">
-        <button class="btn" id="btnExport">⬇️ 下载 JSON 文件</button>
-        <button class="btn ghost" id="btnCopy">📋 复制备份文本</button>
-        ${canShare ? `<button class="btn ghost" id="btnShare">📲 系统分享</button>` : ''}
-      </div>
-      <p class="muted small">
-        · 电脑上推荐「下载 JSON 文件」。<br>
-        · 手机上推荐「复制备份文本」，粘贴到微信文件传输助手 / 备忘录 / 邮件发给自己。<br>
-        · iOS / Android 支持系统分享时，可一键发到微信、AirDrop、邮件等。
-      </p>
-    </div>
-
-    <div class="panel">
-      <div class="panel-head"><h3>📥 导入备份</h3></div>
-      <div class="row-btns">
-        <label class="btn ghost" for="fileImport">📁 选择 JSON 文件</label>
-        <input type="file" id="fileImport" accept="application/json,.json,text/plain" hidden />
-        <button class="btn ghost" id="btnPasteImport">📋 从剪贴板读取</button>
-      </div>
-      <textarea id="importText" placeholder="也可以直接把备份 JSON 粘贴到这里，然后点下方「导入这段文本」"></textarea>
-      <div class="row-btns" style="margin-top:10px">
-        <button class="btn" id="btnImportText">导入这段文本</button>
-      </div>
-      <p class="muted small">导入会覆盖当前全部数据（含指标设置），请谨慎操作。</p>
-    </div>
-
-    <div class="panel">
-      <div class="panel-head"><h3>📋 当前数据概览</h3></div>
-      <pre class="dump">${counts.length ? counts.join('\n') : '暂无任何记录'}</pre>
-      <div class="row-btns" style="margin-top:14px">
-        <button class="btn danger" id="btnClear">🗑️ 清空所有数据</button>
-      </div>
-    </div>
-  `;
-
-  el.querySelector('#btnExport').addEventListener('click', exportFile);
-  el.querySelector('#btnCopy').addEventListener('click', copyBackup);
-  const shareBtn = el.querySelector('#btnShare');
-  if(shareBtn) shareBtn.addEventListener('click', shareBackup);
-  el.querySelector('#btnPasteImport').addEventListener('click', pasteImport);
-  el.querySelector('#btnImportText').addEventListener('click', () => {
-    const txt = el.querySelector('#importText').value.trim();
-    if(!txt){ alert('请先粘贴备份文本'); return; }
-    doImport(txt);
-  });
-  el.querySelector('#fileImport').addEventListener('change', importFile);
-  el.querySelector('#btnClear').addEventListener('click', () => {
-    if(!confirm('确定清空所有记录与指标吗？此操作不可撤销。')) return;
-    db = { v:2, modules: DEFAULT_MODULES() };
-    saveDB();
-    rerender();
-  });
-}
-
-function backupFilename(){
-  const d = new Date();
-  const p = n => String(n).padStart(2,'0');
-  return `个人情况评估_${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}.json`;
-}
-function backupText(){ return JSON.stringify(db, null, 2); }
-
-function exportFile(){
-  const blob = new Blob([backupText()], { type:'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = backupFilename();
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1500);
-}
-
-async function copyBackup(){
-  const text = backupText();
-  try{
-    await navigator.clipboard.writeText(text);
-    alert('已复制到剪贴板 ✅\n\n可以粘贴到微信文件传输助手 / 备忘录 / 邮件，发给自己。');
-  }catch(e){
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.cssText = 'position:fixed;left:-9999px;top:0;';
-    document.body.appendChild(ta);
-    ta.select();
-    let ok = false;
-    try{ ok = document.execCommand('copy'); }catch(err){}
-    ta.remove();
-    if(ok) alert('已复制到剪贴板 ✅');
-    else alert('自动复制失败，请到「导入备份」区域的文本框粘贴后手动全选复制。');
+    document.getElementById('dayModal').hidden = false;
   }
-}
 
-async function shareBackup(){
-  const text = backupText();
-  const name = backupFilename();
-  try{
-    const file = new File([text], name, { type:'application/json' });
-    if(navigator.canShare && navigator.canShare({ files:[file] })){
-      await navigator.share({ files:[file], title:'个人情况评估备份' });
+  document.getElementById('btnClearDayMood').addEventListener('click', () => {
+    if (!activeModalDate) return;
+    delete state.dayMoods[activeModalDate];
+    saveState();
+    renderCalendar();
+    renderHeroKpis();
+    openDayModal(activeModalDate);
+  });
+  document.getElementById('btnCloseDayModal').addEventListener('click', () => document.getElementById('dayModal').hidden = true);
+  document.getElementById('btnDoneDayModal').addEventListener('click', () => document.getElementById('dayModal').hidden = true);
+  document.getElementById('dayModal').addEventListener('click', e => { if (e.target.id === 'dayModal') e.target.hidden = true; });
+
+
+  document.getElementById('dayQuickAddForm').addEventListener('submit', e => {
+    e.preventDefault();
+    if (!activeModalDate) return;
+    const name = document.getElementById('dqName').value.trim();
+    const hm   = document.getElementById('dqTime').value || '12:00';
+    const tp   = document.getElementById('dqType').value || 'daily';
+    if (!name) return;
+    state.events.push({ id: uid(), name, type: tp, time: `${activeModalDate}T${hm}`, color: selectedDqColor });
+    saveState();
+    document.getElementById('dqName').value = '';
+    renderAllJournal();
+    openDayModal(activeModalDate);
+    showToast('已补记到这一天 ✨');
+    triggerMascot('praise');
+  });
+
+  // ==================== 编辑单条记录 ====================
+  let editingId = null;
+  function openEditModal(id) {
+    const ev = state.events.find(e => e.id === id);
+    if (!ev) return;
+    editingId = id;
+    document.getElementById('editName').value = ev.name;
+    document.getElementById('editTime').value = ev.time;
+    document.getElementById('editType').value = ev.type;
+    selectedEditColor = ev.color || (ev.type === 'memo' ? '#af52de' : '#007aff');
+    renderColorDots('editColorDots', selectedEditColor, c => { selectedEditColor = c; });
+    document.getElementById('editEventModal').hidden = false;
+  }
+  document.getElementById('btnCloseEditModal').addEventListener('click', () => document.getElementById('editEventModal').hidden = true);
+  document.getElementById('editEventModal').addEventListener('click', e => { if (e.target.id === 'editEventModal') e.target.hidden = true; });
+  document.getElementById('btnSaveEdit').addEventListener('click', () => {
+    const ev = state.events.find(e => e.id === editingId);
+    if (!ev) return;
+    const n = document.getElementById('editName').value.trim();
+    const t = document.getElementById('editTime').value;
+    if (!n || !t) return;
+    ev.name = n;
+    ev.time = t;
+    ev.type = document.getElementById('editType').value;
+    ev.color = selectedEditColor;
+    saveState();
+    document.getElementById('editEventModal').hidden = true;
+    renderAllJournal();
+    if (!document.getElementById('dayModal').hidden && activeModalDate) openDayModal(activeModalDate);
+    showToast('已更新记录 ✅');
+  });
+  document.getElementById('btnDeleteEdit').addEventListener('click', async () => {
+    if (!(await showConfirm('删除记录', '确定删除这条生活记录吗？'))) return;
+    state.events = state.events.filter(e => e.id !== editingId);
+    saveState();
+    document.getElementById('editEventModal').hidden = true;
+    renderAllJournal();
+    if (!document.getElementById('dayModal').hidden && activeModalDate) openDayModal(activeModalDate);
+    showToast('已删除');
+  });
+
+  // ==================== 配置评价选项 ====================
+  function renderMoodConfigList() {
+    const el = document.getElementById('moodCfgList');
+    el.innerHTML = state.moodOptions.map((m, idx) => `
+      <div class="mood-cfg-row" style="gap:6px">
+        <input type="text" data-edit-mood-emoji="${idx}" value="${esc(m.emoji)}" maxlength="4" style="width:44px;text-align:center;padding:5px" />
+        <input type="text" data-edit-mood-label="${idx}" value="${esc(m.label)}" maxlength="10" style="flex:1;min-width:70px;padding:5px 8px" />
+        <select data-edit-mood-tone="${idx}" style="padding:5px 6px;font-size:12px">
+          <option value="positive" ${m.tone==='positive'?'selected':''}>夸奖</option>
+          <option value="neutral" ${m.tone==='neutral'?'selected':''}>陪伴</option>
+          <option value="low" ${m.tone==='low'?'selected':''}>安慰</option>
+        </select>
+        <button type="button" class="btn xs danger" data-del-mood="${esc(m.id)}">删</button>
+      </div>
+    `).join('');
+
+    el.querySelectorAll('[data-edit-mood-emoji]').forEach(inp => {
+      inp.addEventListener('change', () => {
+        const i = Number(inp.dataset.editMoodEmoji);
+        state.moodOptions[i].emoji = inp.value.trim() || '✨';
+        saveState(); renderCalendar(); renderHeroKpis();
+      });
+    });
+    el.querySelectorAll('[data-edit-mood-label]').forEach(inp => {
+      inp.addEventListener('change', () => {
+        const i = Number(inp.dataset.editMoodLabel);
+        const v = inp.value.trim();
+        if (!v) { inp.value = state.moodOptions[i].label; return; }
+        state.moodOptions[i].label = v;
+        saveState(); renderCalendar(); renderHeroKpis();
+      });
+    });
+    el.querySelectorAll('[data-edit-mood-tone]').forEach(sel => {
+      sel.addEventListener('change', () => {
+        const i = Number(sel.dataset.editMoodTone);
+        const tone = sel.value;
+        state.moodOptions[i].tone = tone;
+        if (tone === 'positive') { state.moodOptions[i].bg = 'rgba(255, 149, 0, 0.14)'; state.moodOptions[i].color = '#c96a00'; }
+        else if (tone === 'low') { state.moodOptions[i].bg = 'rgba(88, 86, 214, 0.13)'; state.moodOptions[i].color = '#4338ca'; }
+        else { state.moodOptions[i].bg = 'rgba(52, 199, 89, 0.14)'; state.moodOptions[i].color = '#248a3d'; }
+        saveState(); renderCalendar(); renderHeroKpis();
+      });
+    });
+    el.querySelectorAll('[data-del-mood]').forEach(b => {
+      b.addEventListener('click', () => {
+        if (state.moodOptions.length <= 1) { showToast('至少保留一个评价选项'); return; }
+        state.moodOptions = state.moodOptions.filter(x => x.id !== b.dataset.delMood);
+        saveState();
+        renderMoodConfigList();
+        renderCalendar();
+      });
+    });
+  }
+
+  document.getElementById('addMoodForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const emoji = document.getElementById('newMoodEmoji').value.trim() || '✨';
+    const label = document.getElementById('newMoodLabel').value.trim();
+    const tone  = document.getElementById('newMoodTone').value;
+    if (!label) return;
+    const palette = tone === 'positive'
+      ? { bg:'rgba(255, 149, 0, 0.14)', color:'#c96a00' }
+      : tone === 'low'
+        ? { bg:'rgba(88, 86, 214, 0.13)', color:'#4338ca' }
+        : { bg:'rgba(52, 199, 89, 0.14)', color:'#248a3d' };
+    state.moodOptions.push({ id: 'mood_' + Date.now().toString(36), label, emoji, tone, ...palette });
+    saveState();
+    document.getElementById('newMoodLabel').value = '';
+    renderMoodConfigList();
+    renderCalendar();
+    showToast('已添加评价选项');
+  });
+
+  // ==================== 记录汇总与查找 ====================
+  const filterKeyword = document.getElementById('filterKeyword');
+  const filterType    = document.getElementById('filterType');
+  const filterRange   = document.getElementById('filterRange');
+  const sortOrder     = document.getElementById('sortOrder');
+  const filterStart   = document.getElementById('filterStart');
+  const filterEnd     = document.getElementById('filterEnd');
+
+  [filterKeyword, filterType, sortOrder, filterStart, filterEnd].forEach(el => {
+    el.addEventListener('input', renderRecordList);
+    el.addEventListener('change', renderRecordList);
+  });
+  filterRange.addEventListener('change', () => {
+    document.getElementById('customRangeRow').hidden = filterRange.value !== 'custom';
+    renderRecordList();
+  });
+
+  function renderRecordList() {
+    const kw = filterKeyword.value.trim().toLowerCase();
+    const tp = filterType.value;
+    const rg = filterRange.value;
+    const so = sortOrder.value;
+    const now = Date.now();
+    const todayKey = toDateKey(new Date());
+    const prevMap = computePrevIntervals(state.events);
+
+    let list = state.events.filter(ev => {
+      if (kw && !ev.name.toLowerCase().includes(kw)) return false;
+      if (tp !== 'all' && ev.type !== tp) return false;
+      const ms = new Date(ev.time).getTime();
+      if (rg === 'today' && ev.time.slice(0, 10) !== todayKey) return false;
+      if (rg === '7d' && now - ms > 7 * 86400000) return false;
+      if (rg === '30d' && now - ms > 30 * 86400000) return false;
+      if (rg === '90d' && now - ms > 90 * 86400000) return false;
+      if (rg === 'custom') {
+        const dk = ev.time.slice(0, 10);
+        if (filterStart.value && dk < filterStart.value) return false;
+        if (filterEnd.value && dk > filterEnd.value) return false;
+      }
+      return true;
+    });
+
+    list.sort((a, b) => {
+      const ta = new Date(a.time).getTime(), tb = new Date(b.time).getTime();
+      if (so === 'time_desc') return tb - ta;
+      if (so === 'time_asc') return ta - tb;
+      if (so === 'elapsed_asc') return (now - ta) - (now - tb);
+      return (now - tb) - (now - ta);
+    });
+
+    const memoCnt = list.filter(x => x.type === 'memo').length;
+    document.getElementById('summaryStatsText').textContent = `共 ${list.length} 条记录（备忘 ${memoCnt} 条${list.length > 8 ? ' · 超过8条可滑动查看' : ''}）`;
+
+    const wrap = document.getElementById('recordList');
+    wrap.classList.toggle('scrollable', list.length > 8);
+    if (!list.length) {
+      wrap.innerHTML = '<div class="empty">没有找到符合条件的记录</div>';
       return;
     }
-  }catch(e){}
-  try{
-    await navigator.share({ title:'个人情况评估备份', text });
-  }catch(e){
-    if(e && e.name === 'AbortError') return;
-    copyBackup();
+
+    wrap.innerHTML = list.map(ev => {
+      const elapsed = formatDayStatus(ev.time);
+      const prev = prevMap[ev.id];
+      return `
+        <div class="record-item">
+          <div class="rec-left">
+            <div class="rec-title-row">
+              <span class="rec-badge ${ev.type}">${ev.type === 'memo' ? '备忘' : '日常'}</span>
+              <span class="rec-name">${esc(ev.name)}</span>
+            </div>
+            <div class="rec-meta">
+              <span>🕒 ${ev.time.replace('T', ' ')}</span>
+              <span class="rec-elapsed">⏱️ ${elapsed}</span>
+              ${prev ? `<span class="rec-interval">🔁 距上一次隔了 ${prev}</span>` : ''}
+            </div>
+          </div>
+          <div class="rec-actions">
+            <button type="button" class="btn xs ghost" data-edit-list="${ev.id}">改</button>
+          </div>
+        </div>`;
+    }).join('');
+
+    wrap.querySelectorAll('[data-edit-list]').forEach(b => {
+      b.addEventListener('click', () => openEditModal(b.dataset.editList));
+    });
   }
-}
 
-async function pasteImport(){
-  try{
-    const txt = await navigator.clipboard.readText();
-    if(!txt || !txt.trim()){ alert('剪贴板为空'); return; }
-    doImport(txt.trim());
-  }catch(e){
-    alert('无法读取剪贴板（可能需要授权）。请手动粘贴到下方文本框，再点「导入这段文本」。');
-  }
-}
-
-function importFile(e){
-  const file = e.target.files && e.target.files[0];
-  if(!file) return;
-  const reader = new FileReader();
-  reader.onload = () => doImport(String(reader.result || ''));
-  reader.readAsText(file);
-  e.target.value = '';
-}
-
-function doImport(txt){
-  try{
-    const d = JSON.parse(txt);
-    if(!d || !Array.isArray(d.modules)) throw new Error('文件格式不正确');
-    if(!confirm('导入将覆盖当前全部数据（含指标设置），确定继续吗？')) return;
-    db = normalizeDB(d);
-    saveDB();
-    rerender();
-    alert('导入成功 ✅');
-  }catch(err){
-    alert('导入失败：' + err.message);
-  }
-}
-
-/* =========================================================
-   13. 记录弹窗（新增 / 编辑）
-   ========================================================= */
-function openRecordModal(id, rid){
-  const f = findMetric(id);
-  if(!f) return;
-  const rec = rid ? (f.m.records || []).find(r => r.id === rid) : null;
-  recCtx = { id, rid };
-
-  document.getElementById('modalTitle').textContent =
-    `${f.mod.icon} ${f.mod.name} · ${f.m.name} — ${rec ? '编辑记录' : '新增记录'}`;
-  document.getElementById('recTime').value  = toLocalInput(rec ? new Date(rec.t) : new Date());
-  document.getElementById('recValue').value = rec ? rec.v : '';
-
-  const noteInp = document.getElementById('recNote');
-  noteInp.value = rec ? (rec.note || '') : '';
-  noteInp.placeholder = f.m.noteHint ? `例如：${f.m.noteHint}` : '可选备注';
-
-  let hint = f.m.hint || '';
-  if(!hint){
-    if(f.m.scale && SCALES[f.m.scale] && SCALES[f.m.scale].levels){
-      hint = `按等级填数字：${SCALES[f.m.scale].levels.map((l,i) => `${i+1}=${l}`).join('  ')}`;
-    } else if(f.m.agg === 'sum'){
-      hint = '填写本次新增的数量，系统会自动累计求和。';
-    } else {
-      hint = '填写当前的实际数值。';
-    }
-  }
-  const dirText = (f.m.direction || 'higher') === 'lower' ? '越低越好' : '越高越好';
-  hint += ` ｜ 方向：${dirText} ｜ 数值可任意填写，不受目标限制。`;
-  document.getElementById('recHint').textContent = hint;
-
-  document.getElementById('modal').hidden = false;
-  setTimeout(() => document.getElementById('recValue').focus(), 80);
-}
-function closeRecordModal(){
-  document.getElementById('modal').hidden = true;
-  recCtx = null;
-}
-function saveRecord(){
-  if(!recCtx) return;
-  const { id, rid } = recCtx;
-  const f = findMetric(id);
-  if(!f) return;
-
-  const t    = document.getElementById('recTime').value;
-  const vRaw = document.getElementById('recValue').value;
-  const note = document.getElementById('recNote').value.trim();
-  const v    = parseFloat(vRaw);
-
-  if(!t){ alert('请填写记录时间'); return; }
-  if(isNaN(v)){ alert('请填写有效的数值'); return; }
-
-  const arr = f.m.records;
-  if(rid){
-    const rec = arr.find(r => r.id === rid);
-    if(rec){ rec.t = t; rec.v = v; rec.note = note; }
-  } else {
-    arr.push({ id: uid(), t, v, note });
-  }
-  saveDB();
-  closeRecordModal();
-  rerender();
-
-  const rm = document.getElementById('recordsModal');
-  if(rm && !rm.hidden){
-    const count = (f.m.records || []).length;
-    document.getElementById('recordsSub').textContent = `${f.mod.name} · 共 ${count} 条记录`;
-    renderRecordsPanel();
-  }
-}
-
-/* =========================================================
-   14. 指标管理弹窗
-   ========================================================= */
-function manageRowHTML(m){
-  const dir = m ? (m.direction || 'higher') : 'higher';
-  return `<div class="mrow" data-id="${m ? esc(m.id) : ''}" data-hint="${esc(m ? (m.hint||'') : '')}">
-    <input class="m-icon" value="${esc(m ? (m.icon||'📌') : '📌')}" maxlength="4" title="图标 emoji">
-    <input class="m-name" value="${esc(m ? m.name : '')}" placeholder="指标名称">
-    <input class="m-unit" value="${esc(m ? (m.unit||'') : '')}" placeholder="单位">
-    <select class="m-scale">${scaleOptionsHTML(m ? (m.scale||'') : '')}</select>
-    <input class="m-target" type="number" step="any" value="${m ? m.target : 0}" placeholder="目标">
-    <select class="m-dir">
-      <option value="higher" ${dir === 'higher' ? 'selected' : ''}>↑ 越高越好</option>
-      <option value="lower"  ${dir === 'lower'  ? 'selected' : ''}>↓ 越低越好</option>
-    </select>
-    <select class="m-agg">
-      <option value="last" ${m && m.agg === 'last' ? 'selected' : ''}>快照</option>
-      <option value="sum"  ${m && m.agg === 'sum'  ? 'selected' : ''}>累加</option>
-    </select>
-    <input class="m-group" value="${esc(m ? (m.group||'') : '')}" placeholder="分组">
-    <input class="m-note-hint" value="${esc(m ? (m.noteHint||'') : '')}" placeholder="备注提示">
-    <button class="btn xs danger m-del" title="删除">✕</button>
-  </div>`;
-}
-
-function openManage(modId){
-  const mod = findModule(modId);
-  if(!mod) return;
-  manageCtx = { modId };
-  document.getElementById('manageModName').textContent = `${mod.icon} ${mod.name}`;
-  document.getElementById('manageList').innerHTML =
-    mod.metrics.map(manageRowHTML).join('') || '';
-  document.getElementById('manageModal').hidden = false;
-}
-function closeManage(){
-  document.getElementById('manageModal').hidden = true;
-  manageCtx = null;
-}
-
-function saveManage(){
-  if(!manageCtx) return;
-  const mod = findModule(manageCtx.modId);
-  if(!mod) return;
-
-  const rows = [...document.querySelectorAll('#manageList .mrow')];
-  const result = [];
-
-  rows.forEach(row => {
-    const name = row.querySelector('.m-name').value.trim();
-    if(!name) return;
-    const oldId   = row.dataset.id;
-    const existing = oldId ? mod.metrics.find(m => m.id === oldId) : null;
-    const metric  = existing || { id: 'm_' + uid(), records: [] };
-
-    metric.name     = name;
-    metric.icon     = row.querySelector('.m-icon').value.trim() || '📌';
-    metric.unit     = row.querySelector('.m-unit').value.trim();
-    metric.scale    = row.querySelector('.m-scale').value || '';
-    metric.target   = parseFloat(row.querySelector('.m-target').value) || 0;
-    metric.direction= row.querySelector('.m-dir').value || 'higher';
-    metric.agg      = row.querySelector('.m-agg').value;
-    metric.group    = row.querySelector('.m-group').value.trim();
-    metric.noteHint = row.querySelector('.m-note-hint').value.trim();
-    if(!existing){
-      metric.hint = row.dataset.hint || '';
-    }
-    result.push(metric);
+  // ==================== 数据管理页 ====================
+  let importMode = 'merge';
+  document.getElementById('importModeSeg').addEventListener('click', e => {
+    const b = e.target.closest('button[data-mode]');
+    if (!b) return;
+    importMode = b.dataset.mode;
+    document.querySelectorAll('#importModeSeg button').forEach(x => x.classList.toggle('active', x === b));
   });
 
-  const removed = mod.metrics.filter(m => !result.includes(m));
-  const withRecords = removed.filter(m => (m.records || []).length);
-  if(withRecords.length){
-    const ok = confirm(
-      `以下 ${withRecords.length} 个指标包含历史记录，删除后记录将一并移除：\n` +
-      withRecords.map(m => `· ${m.name}（${m.records.length} 条）`).join('\n') +
-      `\n\n确定继续吗？`
-    );
-    if(!ok) return;
+  function renderDataOverview() {
+    const dailyCnt = state.events.filter(e => e.type === 'daily').length;
+    const memoCnt  = state.events.filter(e => e.type === 'memo').length;
+    const moodDays = Object.keys(state.dayMoods).length;
+    document.getElementById('dataDump').textContent = [
+      `日常事件：${dailyCnt} 条`,
+      `备忘周期：${memoCnt} 条`,
+      `日历心情评价：${moodDays} 天`,
+      `评价选项配置：${state.moodOptions.length} 个`
+    ].join('\n');
   }
 
-  mod.metrics = result;
-  saveDB();
-  closeManage();
-  rerender();
-}
+  document.getElementById('btnExportFile').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `小向的自建房_${toDateKey(new Date())}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    showToast('已导出 JSON 文件');
+  });
 
-/* =========================================================
-   15. 视图切换
-   ========================================================= */
-function renderView(name){
-  currentView = name;
-  let theme = VIEW_THEME.overview;
-  if(name === 'data') theme = VIEW_THEME.data;
-  else if(name !== 'overview'){
-    const mod = findModule(name);
-    if(mod) theme = mod.color;
-  }
-  setTheme(theme);
+  document.getElementById('btnExportCopy').addEventListener('click', async () => {
+    const txt = JSON.stringify(state, null, 2);
+    try {
+      await navigator.clipboard.writeText(txt);
+      showToast('JSON 备份已复制到剪贴板 📋');
+    } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) {}
+      ta.remove();
+      showToast(ok ? 'JSON 备份已复制到剪贴板 📋' : '复制失败，请使用导出文件');
+    }
+  });
 
-  if(name === 'overview') renderOverview();
-  else if(name === 'data') renderDataView();
-  else {
-    const mod = findModule(name);
-    if(mod) renderModuleView(mod);
-  }
-}
-
-/* =========================================================
-   16. 事件绑定
-   ========================================================= */
-const tabsEl = document.getElementById('tabs');
-[...tabsEl.querySelectorAll('button[data-view]')].forEach(b => {
-  b.style.setProperty('--tc', VIEW_THEME[b.dataset.view] || '#6366f1');
-});
-tabsEl.addEventListener('click', e => {
-  const btn = e.target.closest('button[data-view]');
-  if(!btn) return;
-  document.getElementById('recordsModal').hidden = true;
-  currentRecordsId = null;
-
-  tabsEl.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === btn));
-  document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + btn.dataset.view));
-  renderView(btn.dataset.view);
-  window.scrollTo({ top:0, behavior:'smooth' });
-});
-
-document.querySelector('main').addEventListener('click', e => {
-  const btn = e.target.closest('button[data-act]');
-  if(!btn) return;
-  const act = btn.dataset.act;
-  const id  = btn.dataset.id;
-
-  if(act === 'add'){
-    openRecordModal(id, null);
-  } else if(act === 'manage'){
-    openManage(id);
-  } else if(act === 'records'){
-    openRecords(id);
-  }
-});
-
-// 目标值修改
-document.addEventListener('change', e => {
-  const inp = e.target;
-  if(inp.matches && inp.matches('input[data-target]')){
-    const id = inp.dataset.target;
-    const f = findMetric(id);
-    if(!f) return;
-    const v = parseFloat(inp.value);
-    if(isNaN(v)){ inp.value = getTarget(id); return; }
-    f.m.target = v;
-    saveDB();
-    rerender();
-  }
-});
-
-// 记录弹窗
-document.getElementById('recCancel').addEventListener('click', closeRecordModal);
-document.getElementById('recSave').addEventListener('click', saveRecord);
-document.getElementById('modal').addEventListener('click', e => {
-  if(e.target.id === 'modal') closeRecordModal();
-});
-
-// 记录面板
-document.getElementById('recordsClose').addEventListener('click', () => {
-  document.getElementById('recordsModal').hidden = true;
-  currentRecordsId = null;
-});
-document.getElementById('recordsModal').addEventListener('click', e => {
-  if(e.target.id === 'recordsModal'){
-    document.getElementById('recordsModal').hidden = true;
-    currentRecordsId = null;
-    return;
-  }
-  const btn = e.target.closest('button[data-act]');
-  if(!btn) return;
-  const act = btn.dataset.act;
-  const id  = btn.dataset.id;
-  const rid = btn.dataset.rid;
-  if(act === 'edit'){
-    openRecordModal(id, rid);
-  } else if(act === 'del'){
-    if(!confirm('确定删除这条记录吗？')) return;
-    const f = findMetric(id);
-    if(!f) return;
-    f.m.records = f.m.records.filter(r => r.id !== rid);
-    saveDB();
-    const count = (f.m.records || []).length;
-    document.getElementById('recordsSub').textContent = `${f.mod.name} · 共 ${count} 条记录`;
-    renderRecordsPanel();
-    rerender();
-  }
-});
-document.getElementById('recordsSearch').addEventListener('input', renderRecordsPanel);
-document.getElementById('recordsSort').addEventListener('change', renderRecordsPanel);
-
-// 管理弹窗
-document.getElementById('manageCancel').addEventListener('click', closeManage);
-document.getElementById('manageSave').addEventListener('click', saveManage);
-document.getElementById('manageModal').addEventListener('click', e => {
-  if(e.target.id === 'manageModal') closeManage();
-});
-document.getElementById('addMetricBtn').addEventListener('click', () => {
-  document.getElementById('manageList').insertAdjacentHTML('beforeend', manageRowHTML(null));
-  const rows = document.querySelectorAll('#manageList .mrow');
-  const last = rows[rows.length - 1];
-  if(last) last.querySelector('.m-name').focus();
-});
-document.getElementById('manageList').addEventListener('click', e => {
-  const del = e.target.closest('.m-del');
-  if(!del) return;
-  const row = del.closest('.mrow');
-  const name = row.querySelector('.m-name').value.trim();
-  const hasRecords = row.dataset.id &&
-    findMetric(row.dataset.id) &&
-    (findMetric(row.dataset.id).m.records || []).length > 0;
-  if(hasRecords){
-    if(!confirm(`「${name || '该指标'}」包含历史记录，删除后记录将一并移除，确定吗？`)) return;
-  }
-  row.remove();
-});
-
-// 快捷键
-document.addEventListener('keydown', e => {
-  if(e.key === 'Escape'){
-    if(!document.getElementById('modal').hidden) closeRecordModal();
-    if(!document.getElementById('manageModal').hidden) closeManage();
-    if(!document.getElementById('recordsModal').hidden){
-      document.getElementById('recordsModal').hidden = true;
-      currentRecordsId = null;
+  function importJsonText(raw) {
+    try {
+      const parsed = JSON.parse(raw);
+      if (!parsed || !Array.isArray(parsed.events)) {
+        showToast('JSON 格式不正确：缺少 events');
+        return;
+      }
+      if (importMode === 'replace') {
+        state = {
+          weather: parsed.weather || 'sunny',
+          presets: Array.isArray(parsed.presets) && parsed.presets.length ? parsed.presets : JSON.parse(JSON.stringify(DEFAULT_PRESETS)),
+          moodOptions: Array.isArray(parsed.moodOptions) && parsed.moodOptions.length ? parsed.moodOptions : JSON.parse(JSON.stringify(DEFAULT_MOODS)),
+          dayMoods: parsed.dayMoods && typeof parsed.dayMoods === 'object' ? parsed.dayMoods : {},
+          events: parsed.events
+        };
+      } else {
+        const ids = new Set(state.events.map(e => e.id));
+        parsed.events.forEach(ev => {
+          if (ev && ev.name && ev.time && !ids.has(ev.id)) {
+            state.events.push({ id: ev.id || uid(), name: String(ev.name), type: ev.type === 'memo' ? 'memo' : 'daily', time: String(ev.time) });
+          }
+        });
+        if (parsed.dayMoods && typeof parsed.dayMoods === 'object') {
+          state.dayMoods = Object.assign({}, state.dayMoods, parsed.dayMoods);
+        }
+        if (Array.isArray(parsed.moodOptions)) {
+          const mIds = new Set(state.moodOptions.map(m => m.id));
+          parsed.moodOptions.forEach(m => { if (m && m.id && m.label && !mIds.has(m.id)) state.moodOptions.push(m); });
+        }
+      }
+      saveState();
+      updateWeatherUI();
+      renderAllJournal();
+      renderDataOverview();
+      showToast('数据导入成功 🎉');
+    } catch (e) {
+      showToast('解析失败：请检查 JSON 格式');
     }
   }
-  if(e.key === 'Enter'){
-    if(!document.getElementById('modal').hidden) saveRecord();
+
+  document.getElementById('inputImportFile').addEventListener('change', e => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => importJsonText(String(reader.result || ''));
+    reader.readAsText(file, 'utf-8');
+    e.target.value = '';
+  });
+
+  document.getElementById('btnImportText').addEventListener('click', () => {
+    const txt = document.getElementById('importTextarea').value.trim();
+    if (!txt) { showToast('请先粘贴 JSON 备份文本'); return; }
+    importJsonText(txt);
+  });
+
+  document.getElementById('btnClearEvents').addEventListener('click', async () => {
+    if (!(await showConfirm('清空事件与评价', '确定要清空所有事件和每日评价吗？（保留自定义评价选项）'))) return;
+    state.events = [];
+    state.dayMoods = {};
+    saveState();
+    renderAllJournal();
+    renderDataOverview();
+    showToast('已清空事件与评价');
+  });
+
+  document.getElementById('btnClearAll').addEventListener('click', async () => {
+    if (!(await showConfirm('彻底重置全部数据', '确定要彻底清除全部数据并恢复默认空白状态吗？此操作无法撤销。'))) return;
+    state = { weather: 'sunny', presets: JSON.parse(JSON.stringify(DEFAULT_PRESETS)), moodOptions: JSON.parse(JSON.stringify(DEFAULT_MOODS)), dayMoods: {}, events: [] };
+    saveState();
+    updateWeatherUI();
+    renderAllJournal();
+    renderDataOverview();
+    showToast('已重置全部数据');
+  });
+
+  function renderAllJournal() {
+    renderHeroKpis();
+    renderPresets();
+    renderCalendar();
+    renderRecordList();
   }
-});
 
-// 尺寸变化重绘
-window.addEventListener('resize', () => {
-  clearTimeout(resizeTimer);
-  resizeTimer = setTimeout(() => rerender(), 200);
-});
-window.addEventListener('orientationchange', () => {
-  setTimeout(() => rerender(), 260);
-});
-
-/* =========================================================
-   17. 启动
-   ========================================================= */
-renderView('overview');
+  renderColorDots('formColorDots', selectedFormColor, c => { selectedFormColor = c; });
+  updateWeatherUI();
+  renderAllJournal();
+  startMascotCanvas();
+})();
 </script>
 </body>
 </html>
