@@ -849,6 +849,27 @@
     font-weight: 600;
     white-space: nowrap;
   }
+  .cal-cell-left {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+  }
+  .cal-weather-tag {
+    font-size: 12px;
+    line-height: 1;
+    padding: 2px 4px;
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.045);
+  }
+  .cal-mood-label {
+    font-size: 10px;
+    margin-left: 2px;
+  }
+  @media (max-width: 720px) {
+    .cal-mood-label { display: none; }
+    .cal-weather-tag { font-size: 10px; padding: 1px 3px; }
+  }
   .cal-ev-pill {
     font-size: 11px;
     font-weight: 600;
@@ -861,8 +882,22 @@
     align-items: center;
     gap: 4px;
   }
-  .cal-ev-pill.daily {
+  .cal-ev-pill.life {
     border: 1px solid transparent;
+    border-left-width: 3.5px;
+    border-left-style: solid;
+  }
+  .cal-ev-pill.improve {
+    border-style: solid;
+    border-width: 1px;
+    border-left-width: 4px;
+    font-weight: 600;
+  }
+  .cal-ev-pill.food {
+    border-style: dotted;
+    border-width: 1.5px;
+    border-radius: 99px;
+    padding: 2px 7px;
   }
   .cal-ev-pill.memo {
     border-style: dashed;
@@ -933,8 +968,10 @@
     border-radius: 99px;
     flex: none;
   }
-  .rec-badge.daily { background: rgba(0, 122, 255, 0.12); color: #005ec4; }
-  .rec-badge.memo { background: rgba(175, 82, 222, 0.14); color: #7e22ce; }
+  .rec-badge.life { background: rgba(0, 122, 255, 0.12); color: #005ec4; border: 1px solid rgba(0, 122, 255, 0.2); }
+  .rec-badge.improve { background: rgba(52, 199, 89, 0.14); color: #15803d; border: 1px solid rgba(52, 199, 89, 0.35); }
+  .rec-badge.food { background: rgba(255, 149, 0, 0.15); color: #c96a00; border: 1.5px dotted rgba(255, 149, 0, 0.55); }
+  .rec-badge.memo { background: rgba(175, 82, 222, 0.14); color: #7e22ce; border: 1.5px dashed rgba(175, 82, 222, 0.45); }
   .rec-name { font-size: 14.5px; font-weight: 700; color: var(--text); }
   .rec-meta {
     display: flex;
@@ -988,6 +1025,7 @@
     touch-action: none;
   }
   .modal[hidden] { display: none; }
+  #editEventModal { z-index: 120; }
   #confirmModal { z-index: 160; }
   .modal-box {
     width: 100%;
@@ -1245,9 +1283,9 @@
       </div>
 
       <div class="kpi mood-kpi-card" style="--kc:#ff9500">
-        <div class="kpi-top"><span>🌤️ 今日心情</span></div>
+        <div class="kpi-top"><span>💛 今日心情</span></div>
         <div class="mood-center-badge">
-          <div class="mood-emoji-circle" id="kpiTodayEmoji">☀️</div>
+          <div class="mood-emoji-circle" id="kpiTodayEmoji">😊</div>
           <div class="kpi-val" id="kpiTodayMood" style="color:#c96a00">未打卡</div>
         </div>
         <div class="kpi-sub" style="margin-top:2px"><button type="button" class="btn sm soft" id="btnRateToday">评价今天 ›</button></div>
@@ -1258,9 +1296,9 @@
         <div class="memo-strip-head">
           <div style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px">
             <span>🔄 最近周期备忘</span>
-            <span id="memoStripCount" style="font-size:11.5px;font-weight:600;color:var(--muted)"></span>
+
           </div>
-          <span style="font-size:11.5px;color:var(--muted)">自动汇总每项周期事件的距今状态</span>
+          <span style="font-size:11.5px;color:var(--muted)">仅展示前后 30 天内的周期备忘</span>
         </div>
         <div id="memoStripList" class="memo-strip-list"></div>
       </div>
@@ -1287,8 +1325,10 @@
           <input type="text" id="recName" required placeholder="事件名称（如：打扫客厅、看综艺、例假...）" />
           <input type="datetime-local" id="recTime" required />
           <div class="seg" id="recTypeSeg">
-            <button type="button" data-type="daily" class="active">日常事件</button>
-            <button type="button" data-type="memo">备忘</button>
+            <button type="button" data-type="life" class="active">🏠 生活</button>
+            <button type="button" data-type="improve">🌱 提升</button>
+            <button type="button" data-type="food">🍽️ 食物</button>
+            <button type="button" data-type="memo">🔄 备忘</button>
           </div>
           <button type="submit" class="btn">记下来</button>
         </div>
@@ -1333,8 +1373,10 @@
         <input type="text" id="filterKeyword" placeholder="🔍 搜索关键字..." />
         <select id="filterType">
           <option value="all">全部类型</option>
-          <option value="daily">日常事件</option>
-          <option value="memo">备忘</option>
+          <option value="life">🏠 生活</option>
+          <option value="improve">🌱 提升</option>
+          <option value="food">🍽️ 食物</option>
+          <option value="memo">🔄 备忘</option>
         </select>
         <select id="filterRange">
           <option value="all">全部时间</option>
@@ -1408,8 +1450,10 @@
         </div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
           <select id="newPresetType" style="flex:1;min-width:120px;background:#fff">
-            <option value="daily">日常事件</option>
-            <option value="memo">备忘</option>
+            <option value="life">🏠 生活</option>
+            <option value="improve">🌱 提升</option>
+            <option value="food">🍽️ 食物</option>
+            <option value="memo">🔄 备忘</option>
           </select>
           <button type="submit" class="btn sm">添加快捷项</button>
         </div>
@@ -1461,6 +1505,14 @@
       <button type="button" class="btn ghost sm" id="btnCloseDayModal">关闭</button>
     </div>
 
+    <div style="margin-bottom:12px;padding:12px 14px;background:var(--surface);border-radius:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <span style="font-size:12px;font-weight:700;color:var(--text-secondary)">当天天气：</span>
+        <button type="button" class="btn xs ghost" id="btnClearDayWeather">清除天气</button>
+      </div>
+      <div class="mood-pills-wrap" id="dayWeatherPills"></div>
+    </div>
+
     <div style="margin-bottom:14px;padding:12px 14px;background:var(--surface);border-radius:14px">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
         <span style="font-size:12px;font-weight:700;color:var(--text-secondary)">今日状态评价：</span>
@@ -1477,8 +1529,10 @@
       <div class="day-quick-add-sub">
         <input type="time" id="dqTime" required />
         <select id="dqType">
-          <option value="daily">日常事件</option>
-          <option value="memo">备忘</option>
+          <option value="life">🏠 生活</option>
+          <option value="improve">🌱 提升</option>
+          <option value="food">🍽️ 食物</option>
+          <option value="memo">🔄 备忘</option>
         </select>
         <button type="submit" class="btn sm">记下来</button>
       </div>
@@ -1506,8 +1560,10 @@
     <label class="field">
       <span>事件类型</span>
       <select id="editType">
-        <option value="daily">日常事件</option>
-        <option value="memo">备忘</option>
+        <option value="life">🏠 生活</option>
+        <option value="improve">🌱 提升</option>
+        <option value="food">🍽️ 食物</option>
+        <option value="memo">🔄 备忘</option>
       </select>
     </label>
     <div class="field">
@@ -1575,22 +1631,46 @@
     });
   }
 
+  const WEATHER_META = {
+    sunny:    { emoji:'☀️', label:'晴朗' },
+    cloudy:   { emoji:'⛅', label:'多云' },
+    overcast: { emoji:'☁️', label:'阴天' },
+    rainy:    { emoji:'🌧️', label:'下雨' },
+    stormy:   { emoji:'⛈️', label:'雷雨' },
+    snowy:    { emoji:'❄️', label:'下雪' },
+    windy:    { emoji:'💨', label:'大风' },
+    rainbow:  { emoji:'🌈', label:'彩虹' }
+  };
+
+  const TYPE_META = {
+    life:    { label:'生活', icon:'🏠', defaultColor:'#007aff' },
+    improve: { label:'提升', icon:'🌱', defaultColor:'#34c759' },
+    food:    { label:'食物', icon:'🍽️', defaultColor:'#ff9500' },
+    memo:    { label:'备忘', icon:'🔄', defaultColor:'#af52de' }
+  };
+
+  function normalizeType(t) {
+    if (t === 'daily' || !TYPE_META[t]) return 'life';
+    return t;
+  }
+
   const DEFAULT_PRESETS = [
-    { id:'p1', emoji:'🧹', name:'打扫房间', type:'memo', color:'#af52de' },
+    { id:'p1', emoji:'🧹', name:'打扫房间', type:'life', color:'#007aff' },
     { id:'p2', emoji:'🌸', name:'例假', type:'memo', color:'#ff2d55' },
-    { id:'p3', emoji:'🐱', name:'给布丁梳毛', type:'memo', color:'#ff9500' },
+    { id:'p3', emoji:'🐱', name:'给布丁梳毛', type:'memo', color:'#af52de' },
     { id:'p4', emoji:'🌿', name:'涂湿疹药膏', type:'memo', color:'#34c759' },
-    { id:'p5', emoji:'📺', name:'看综艺/追剧', type:'daily', color:'#007aff' },
-    { id:'p6', emoji:'🎧', name:'听孙燕姿/五月天', type:'daily', color:'#5856d6' },
-    { id:'p7', emoji:'🌙', name:'早睡休息', type:'daily', color:'#00a896' }
+    { id:'p5', emoji:'📺', name:'看综艺/追剧', type:'life', color:'#5856d6' },
+    { id:'p6', emoji:'🎧', name:'听孙燕姿/五月天', type:'life', color:'#00a896' },
+    { id:'p7', emoji:'📖', name:'看书/学习', type:'improve', color:'#34c759' },
+    { id:'p8', emoji:'🥗', name:'好好吃饭', type:'food', color:'#ff9500' }
   ];
 
   const DEFAULT_MOODS = [
-    { id:'happy',    label:'开心',   emoji:'☀️', tone:'positive', bg:'rgba(255, 149, 0, 0.14)',  color:'#c96a00' },
-    { id:'calm',     label:'平静',   emoji:'🍃', tone:'neutral',  bg:'rgba(52, 199, 89, 0.14)',  color:'#248a3d' },
-    { id:'hesitant', label:'犹豫',   emoji:'☁️', tone:'low',      bg:'rgba(88, 86, 214, 0.13)',  color:'#4338ca' },
-    { id:'tired',    label:'没力气', emoji:'🌧️', tone:'low',      bg:'rgba(100, 116, 139, 0.15)',color:'#475569' },
-    { id:'energetic',label:'干劲满满',emoji:'✨', tone:'positive', bg:'rgba(255, 45, 85, 0.13)',  color:'#be185d' }
+    { id:'happy',    label:'开心',   emoji:'😊', tone:'positive', bg:'rgba(255, 149, 0, 0.14)',  color:'#c96a00' },
+    { id:'calm',     label:'平静',   emoji:'😌', tone:'neutral',  bg:'rgba(52, 199, 89, 0.14)',  color:'#248a3d' },
+    { id:'hesitant', label:'犹豫',   emoji:'🤔', tone:'low',      bg:'rgba(88, 86, 214, 0.13)',  color:'#4338ca' },
+    { id:'tired',    label:'没力气', emoji:'🥱', tone:'low',      bg:'rgba(100, 116, 139, 0.15)',color:'#475569' },
+    { id:'energetic',label:'干劲满满',emoji:'🤩', tone:'positive', bg:'rgba(255, 45, 85, 0.13)',  color:'#be185d' }
   ];
 
   function uid() {
@@ -1623,11 +1703,14 @@
       presets: JSON.parse(JSON.stringify(DEFAULT_PRESETS)),
       moodOptions: JSON.parse(JSON.stringify(DEFAULT_MOODS)),
       dayMoods: { [dk(0)]: 'happy', [dk(2)]: 'energetic', [dk(4)]: 'hesitant' },
+      dayWeathers: { [dk(0)]: 'sunny', [dk(2)]: 'sunny', [dk(4)]: 'rainy' },
       events: [
-        { id: uid(), name: '晒太阳听孙燕姿的歌', type: 'daily', time: fmt(0, 10, 30) },
-        { id: uid(), name: '给布丁梳毛', type: 'memo', time: fmt(1, 20, 15) },
-        { id: uid(), name: '打扫房间换床单', type: 'memo', time: fmt(2, 14, 0) },
-        { id: uid(), name: '看新更新的综艺', type: 'daily', time: fmt(3, 21, 10) },
+        { id: uid(), name: '晒太阳听孙燕姿的歌', type: 'life', color: '#007aff', time: fmt(0, 10, 30) },
+        { id: uid(), name: '吃顿热呼呼的午饭', type: 'food', color: '#ff9500', time: fmt(0, 12, 20) },
+        { id: uid(), name: '给布丁梳毛', type: 'memo', color: '#af52de', time: fmt(1, 20, 15) },
+        { id: uid(), name: '打扫房间换床单', type: 'life', color: '#00a896', time: fmt(2, 14, 0) },
+        { id: uid(), name: '看新更新的综艺', type: 'life', color: '#5856d6', time: fmt(3, 21, 10) },
+        { id: uid(), name: '练瑜伽伸展30分钟', type: 'improve', color: '#34c759', time: fmt(1, 18, 0) },
         { id: uid(), name: '涂湿疹药膏', type: 'memo', time: fmt(4, 22, 20) },
         { id: uid(), name: '打扫房间换床单', type: 'memo', time: fmt(16, 15, 0) },
         { id: uid(), name: '例假', type: 'memo', time: fmt(26, 9, 0) }
@@ -1644,6 +1727,7 @@
           if (!Array.isArray(p.presets) || !p.presets.length) p.presets = JSON.parse(JSON.stringify(DEFAULT_PRESETS));
           if (!Array.isArray(p.moodOptions) || !p.moodOptions.length) p.moodOptions = JSON.parse(JSON.stringify(DEFAULT_MOODS));
           if (!p.dayMoods || typeof p.dayMoods !== 'object') p.dayMoods = {};
+          if (!p.dayWeathers || typeof p.dayWeathers !== 'object') p.dayWeathers = {};
           if (!p.weather) p.weather = 'sunny';
           return p;
         }
@@ -1704,11 +1788,13 @@
       const m = document.getElementById('confirmModal');
       document.getElementById('confirmTitle').textContent = title;
       document.getElementById('confirmMsg').textContent = msg;
+      lockBodyScroll();
       m.hidden = false;
       const yes = document.getElementById('confirmYes');
       const no  = document.getElementById('confirmNo');
       const done = (v) => {
         m.hidden = true;
+        unlockBodyScroll();
         yes.removeEventListener('click', onYes);
         no.removeEventListener('click', onNo);
         resolve(v);
@@ -2293,9 +2379,11 @@
     const btn = e.target.closest('button[data-weather]');
     if (!btn) return;
     state.weather = btn.dataset.weather;
+    state.dayWeathers[toDateKey(new Date())] = state.weather;
     saveState();
     updateWeatherUI();
-    triggerMascot(state.weather === 'sunny' ? 'praise' : 'comfort', LINES[state.weather][Math.floor(Math.random() * LINES[state.weather].length)]);
+    renderCalendar();
+    triggerMascot(state.weather === 'sunny' || state.weather === 'rainbow' ? 'praise' : 'comfort', LINES[state.weather][Math.floor(Math.random() * LINES[state.weather].length)]);
   });
 
   document.getElementById('mascotCanvas').addEventListener('click', () => triggerMascot('interact'));
@@ -2314,14 +2402,14 @@
   });
 
   // ==================== 记录表单 ====================
-  let currentType = 'daily';
+  let currentType = 'life';
   const recTimeInp = document.getElementById('recTime');
   const recNameInp = document.getElementById('recName');
   recTimeInp.value = toLocalInput(new Date());
 
   function setRecType(t) {
-    currentType = t;
-    document.querySelectorAll('#recTypeSeg button').forEach(b => b.classList.toggle('active', b.dataset.type === t));
+    currentType = normalizeType(t);
+    document.querySelectorAll('#recTypeSeg button').forEach(b => b.classList.toggle('active', b.dataset.type === currentType));
   }
   document.getElementById('recTypeSeg').addEventListener('click', e => {
     const b = e.target.closest('button[data-type]');
@@ -2338,9 +2426,10 @@
       btn.addEventListener('click', () => {
         const p = (state.presets || []).find(x => x.id === btn.dataset.pid);
         if (!p) return;
+        const nt = normalizeType(p.type);
         recNameInp.value = p.name;
-        setRecType(p.type || 'daily');
-        selectedFormColor = p.color || (p.type === 'memo' ? '#af52de' : '#007aff');
+        setRecType(nt);
+        selectedFormColor = p.color || TYPE_META[nt].defaultColor;
         renderPresets();
   renderColorDots('formColorDots', selectedFormColor, c => { selectedFormColor = c; });
         recNameInp.focus();
@@ -2357,8 +2446,10 @@
         <input type="text" data-edit-pe="${idx}" value="${esc(p.emoji || '✨')}" maxlength="4" style="width:44px;text-align:center;padding:5px" />
         <input type="text" data-edit-pn="${idx}" value="${esc(p.name)}" maxlength="16" style="flex:1;min-width:80px;padding:5px 8px" />
         <select data-edit-pt="${idx}" style="padding:5px 6px;font-size:12px">
-          <option value="daily" ${p.type==='daily'?'selected':''}>日常</option>
-          <option value="memo" ${p.type==='memo'?'selected':''}>备忘</option>
+          <option value="life" ${normalizeType(p.type)==='life'?'selected':''}>🏠 生活</option>
+          <option value="improve" ${normalizeType(p.type)==='improve'?'selected':''}>🌱 提升</option>
+          <option value="food" ${normalizeType(p.type)==='food'?'selected':''}>🍽️ 食物</option>
+          <option value="memo" ${normalizeType(p.type)==='memo'?'selected':''}>🔄 备忘</option>
         </select>
         <button type="button" class="btn xs danger" data-del-preset="${esc(p.id)}">删</button>
       </div>
@@ -2383,7 +2474,7 @@
       sel.addEventListener('change', () => {
         const i = Number(sel.dataset.editPt);
         state.presets[i].type = sel.value;
-        state.presets[i].color = sel.value === 'memo' ? '#af52de' : '#007aff';
+        state.presets[i].color = TYPE_META[sel.value].defaultColor;
         saveState(); renderPresets();
       });
     });
@@ -2405,7 +2496,7 @@
     state.presets.push({
       id: 'p_' + Date.now().toString(36),
       emoji, name, type,
-      color: type === 'memo' ? '#af52de' : '#007aff'
+      color: TYPE_META[normalizeType(type)].defaultColor
     });
     saveState();
     document.getElementById('newPresetName').value = '';
@@ -2481,7 +2572,7 @@
       kpiMood.style.color = todayMood.color;
     } else {
       if (kpiEmoji) {
-        kpiEmoji.textContent = '🌤️';
+        kpiEmoji.textContent = '😶';
         kpiEmoji.style.background = 'rgba(118,118,128,0.1)';
       }
       kpiMood.textContent = '未打卡';
@@ -2494,12 +2585,16 @@
       const prev = memoMap.get(k);
       if (!prev || ev.time > prev.time) memoMap.set(k, ev);
     });
-    const uniqueMemos = [...memoMap.values()].sort((a, b) => b.time.localeCompare(a.time));
+    const todayStartMs = new Date(toDateKey(new Date()) + 'T00:00:00').getTime();
+    const uniqueMemos = [...memoMap.values()]
+      .filter(ev => {
+        const targetStartMs = new Date(ev.time.slice(0, 10) + 'T00:00:00').getTime();
+        const dayDiff = Math.round((targetStartMs - todayStartMs) / 86400000);
+        return Math.abs(dayDiff) <= 30;
+      })
+      .sort((a, b) => b.time.localeCompare(a.time));
     const stripList = document.getElementById('memoStripList');
-    const stripCount = document.getElementById('memoStripCount');
-    if (stripCount) {
-      stripCount.textContent = uniqueMemos.length ? `共 ${uniqueMemos.length} 项${uniqueMemos.length > 3 ? '（超过3条可滑动）' : ''}` : '';
-    }
+
     if (!uniqueMemos.length) {
       stripList.classList.remove('scrollable');
       stripList.innerHTML = '<div style="grid-column:1/-1;font-size:12.5px;color:var(--muted);padding:6px 2px">暂无周期备忘（如例假、打扫卫生、给布丁梳毛），记录为「备忘」即可自动追踪~</div>';
@@ -2553,17 +2648,20 @@
       const isSel = dk === selectedDate;
       const hol = CN_HOLIDAYS[dk] || CN_HOLIDAYS[dk.slice(5)] || '';
       const mood = state.moodOptions.find(m => m.id === state.dayMoods[dk]);
+      const wKey = state.dayWeathers[dk];
+      const wMeta = wKey && WEATHER_META[wKey];
       const evs = byDate[dk] || [];
 
       const maxShow = evs.length > 3 ? 2 : 3;
       const pills = evs.slice(0, maxShow).map(ev => {
-        const c = ev.color || (ev.type === 'memo' ? '#af52de' : '#007aff');
-        const isMemo = ev.type === 'memo';
-        const style = isMemo
-          ? `background:${hexAlpha(c, 0.13)};color:${c};border-color:${c}`
-          : `background:${hexAlpha(c, 0.14)};color:${c};border-left:3px solid ${c}`;
-        return `<div class="cal-ev-pill ${isMemo ? 'memo' : 'daily'}" style="${style}">
-          <span style="overflow:hidden;text-overflow:ellipsis">${isMemo ? '🔄 ' : '● '}${esc(ev.name)}</span>
+        const nt = normalizeType(ev.type);
+        const meta = TYPE_META[nt];
+        const c = ev.color || meta.defaultColor;
+        const style = nt === 'life'
+          ? `background:${hexAlpha(c, 0.13)};color:${c};border-left-color:${c}`
+          : `background:${hexAlpha(c, 0.13)};color:${c};border-color:${c}`;
+        return `<div class="cal-ev-pill ${nt}" style="${style}">
+          <span style="overflow:hidden;text-overflow:ellipsis">${meta.icon} ${esc(ev.name)}</span>
         </div>`;
       }).join('');
       const more = evs.length > maxShow ? `<div class="cal-more-pill">+${evs.length - maxShow} 项更多</div>` : '';
@@ -2571,10 +2669,13 @@
       html += `
         <div class="cal-cell ${inMonth ? '' : 'other'} ${isToday ? 'today' : ''} ${isSel ? 'selected' : ''}" data-dk="${dk}">
           <div class="cal-cell-top">
-            <span class="cal-num">${d.getDate()}</span>
+            <div class="cal-cell-left">
+              <span class="cal-num">${d.getDate()}</span>
+              ${wMeta ? `<span class="cal-weather-tag" title="天气：${wMeta.label}">${wMeta.emoji}</span>` : ''}
+            </div>
             <div class="cal-cell-right">
               ${hol ? `<span class="cal-hol">${esc(hol)}</span>` : ''}
-              ${mood ? `<span class="cal-mood-tag" style="background:${mood.bg};color:${mood.color}" title="${esc(mood.label)}">${mood.emoji}</span>` : ''}
+              ${mood ? `<span class="cal-mood-tag" style="background:${mood.bg};color:${mood.color}" title="心情：${esc(mood.label)}">${mood.emoji}<span class="cal-mood-label">${esc(mood.label)}</span></span>` : ''}
             </div>
           </div>
           ${pills}${more}
@@ -2628,6 +2729,25 @@
     document.getElementById('dayModalTitle').innerHTML = `${dk}${hol ? ` <span style="color:#ff3b30;font-size:14px">· ${esc(hol)}</span>` : ''}`;
     document.getElementById('dayModalSub').textContent = `共 ${evs.length} 条记录${evs.length > 6 ? '（超过6条，可滑动查看）' : ''}`;
 
+    const activeWeather = state.dayWeathers[dk];
+    const wPillsWrap = document.getElementById('dayWeatherPills');
+    wPillsWrap.innerHTML = Object.entries(WEATHER_META).map(([wk, wm]) => {
+      const on = wk === activeWeather;
+      return `<button type="button" class="mood-pill-btn ${on ? 'active' : ''}" data-wid="${wk}" style="${on ? 'background:rgba(255,149,0,0.14);color:#c96a00' : ''}">${wm.emoji} ${wm.label}</button>`;
+    }).join('');
+    wPillsWrap.querySelectorAll('button[data-wid]').forEach(b => {
+      b.addEventListener('click', () => {
+        state.dayWeathers[dk] = b.dataset.wid;
+        if (dk === toDateKey(new Date())) {
+          state.weather = b.dataset.wid;
+          updateWeatherUI();
+        }
+        saveState();
+        renderCalendar();
+        openDayModal(dk);
+      });
+    });
+
     const activeMood = state.dayMoods[dk];
     const pillsWrap = document.getElementById('dayMoodPills');
     pillsWrap.innerHTML = state.moodOptions.map(m => {
@@ -2665,7 +2785,7 @@
         <div class="record-item">
           <div class="rec-left">
             <div class="rec-title-row">
-              <span class="rec-badge ${ev.type}">${ev.type === 'memo' ? '备忘' : '日常'}</span>
+              <span class="rec-badge ${normalizeType(ev.type)}">${TYPE_META[normalizeType(ev.type)].icon} ${TYPE_META[normalizeType(ev.type)].label}</span>
               <span class="rec-name">${esc(ev.name)}</span>
             </div>
             <div class="rec-meta">
@@ -2687,6 +2807,13 @@
     document.getElementById('dayModal').hidden = false;
   }
 
+  document.getElementById('btnClearDayWeather').addEventListener('click', () => {
+    if (!activeModalDate) return;
+    delete state.dayWeathers[activeModalDate];
+    saveState();
+    renderCalendar();
+    openDayModal(activeModalDate);
+  });
   document.getElementById('btnClearDayMood').addEventListener('click', () => {
     if (!activeModalDate) return;
     delete state.dayMoods[activeModalDate];
@@ -2728,14 +2855,15 @@
     editingId = id;
     document.getElementById('editName').value = ev.name;
     document.getElementById('editTime').value = ev.time;
-    document.getElementById('editType').value = ev.type;
-    selectedEditColor = ev.color || (ev.type === 'memo' ? '#af52de' : '#007aff');
+    const nt = normalizeType(ev.type);
+    document.getElementById('editType').value = nt;
+    selectedEditColor = ev.color || TYPE_META[nt].defaultColor;
     renderColorDots('editColorDots', selectedEditColor, c => { selectedEditColor = c; });
     lockBodyScroll();
     document.getElementById('editEventModal').hidden = false;
   }
   function closeEditModal() {
-    closeEditModal();
+    document.getElementById('editEventModal').hidden = true;
     unlockBodyScroll();
   }
   document.getElementById('btnCloseEditModal').addEventListener('click', closeEditModal);
@@ -2867,7 +2995,7 @@
 
     let list = state.events.filter(ev => {
       if (kw && !ev.name.toLowerCase().includes(kw)) return false;
-      if (tp !== 'all' && ev.type !== tp) return false;
+      if (tp !== 'all' && normalizeType(ev.type) !== tp) return false;
       const ms = new Date(ev.time).getTime();
       if (rg === 'today' && ev.time.slice(0, 10) !== todayKey) return false;
       if (rg === '7d' && now - ms > 7 * 86400000) return false;
@@ -2906,7 +3034,7 @@
         <div class="record-item">
           <div class="rec-left">
             <div class="rec-title-row">
-              <span class="rec-badge ${ev.type}">${ev.type === 'memo' ? '备忘' : '日常'}</span>
+              <span class="rec-badge ${normalizeType(ev.type)}">${TYPE_META[normalizeType(ev.type)].icon} ${TYPE_META[normalizeType(ev.type)].label}</span>
               <span class="rec-name">${esc(ev.name)}</span>
             </div>
             <div class="rec-meta">
@@ -2936,13 +3064,19 @@
   });
 
   function renderDataOverview() {
-    const dailyCnt = state.events.filter(e => e.type === 'daily').length;
-    const memoCnt  = state.events.filter(e => e.type === 'memo').length;
+    const lifeCnt    = state.events.filter(e => normalizeType(e.type) === 'life').length;
+    const improveCnt = state.events.filter(e => normalizeType(e.type) === 'improve').length;
+    const foodCnt    = state.events.filter(e => normalizeType(e.type) === 'food').length;
+    const memoCnt    = state.events.filter(e => normalizeType(e.type) === 'memo').length;
     const moodDays = Object.keys(state.dayMoods).length;
+    const weatherDays = Object.keys(state.dayWeathers || {}).length;
     document.getElementById('dataDump').textContent = [
-      `日常事件：${dailyCnt} 条`,
-      `备忘周期：${memoCnt} 条`,
+      `🏠 生活：${lifeCnt} 条`,
+      `🌱 提升：${improveCnt} 条`,
+      `🍽️ 食物：${foodCnt} 条`,
+      `🔄 备忘：${memoCnt} 条`,
       `日历心情评价：${moodDays} 天`,
+      `日历天气记录：${weatherDays} 天`,
       `评价选项配置：${state.moodOptions.length} 个`
     ].join('\n');
   }
@@ -2991,17 +3125,21 @@
           presets: Array.isArray(parsed.presets) && parsed.presets.length ? parsed.presets : JSON.parse(JSON.stringify(DEFAULT_PRESETS)),
           moodOptions: Array.isArray(parsed.moodOptions) && parsed.moodOptions.length ? parsed.moodOptions : JSON.parse(JSON.stringify(DEFAULT_MOODS)),
           dayMoods: parsed.dayMoods && typeof parsed.dayMoods === 'object' ? parsed.dayMoods : {},
+          dayWeathers: parsed.dayWeathers && typeof parsed.dayWeathers === 'object' ? parsed.dayWeathers : {},
           events: parsed.events
         };
       } else {
         const ids = new Set(state.events.map(e => e.id));
         parsed.events.forEach(ev => {
           if (ev && ev.name && ev.time && !ids.has(ev.id)) {
-            state.events.push({ id: ev.id || uid(), name: String(ev.name), type: ev.type === 'memo' ? 'memo' : 'daily', time: String(ev.time) });
+            state.events.push({ id: ev.id || uid(), name: String(ev.name), type: normalizeType(ev.type), color: ev.color || TYPE_META[normalizeType(ev.type)].defaultColor, time: String(ev.time) });
           }
         });
         if (parsed.dayMoods && typeof parsed.dayMoods === 'object') {
           state.dayMoods = Object.assign({}, state.dayMoods, parsed.dayMoods);
+        }
+        if (parsed.dayWeathers && typeof parsed.dayWeathers === 'object') {
+          state.dayWeathers = Object.assign({}, state.dayWeathers, parsed.dayWeathers);
         }
         if (Array.isArray(parsed.moodOptions)) {
           const mIds = new Set(state.moodOptions.map(m => m.id));
@@ -3037,6 +3175,7 @@
     if (!(await showConfirm('清空事件与评价', '确定要清空所有事件和每日评价吗？（保留自定义评价选项）'))) return;
     state.events = [];
     state.dayMoods = {};
+    state.dayWeathers = {};
     saveState();
     renderAllJournal();
     renderDataOverview();
@@ -3045,7 +3184,7 @@
 
   document.getElementById('btnClearAll').addEventListener('click', async () => {
     if (!(await showConfirm('彻底重置全部数据', '确定要彻底清除全部数据并恢复默认空白状态吗？此操作无法撤销。'))) return;
-    state = { weather: 'sunny', presets: JSON.parse(JSON.stringify(DEFAULT_PRESETS)), moodOptions: JSON.parse(JSON.stringify(DEFAULT_MOODS)), dayMoods: {}, events: [] };
+    state = { weather: 'sunny', presets: JSON.parse(JSON.stringify(DEFAULT_PRESETS)), moodOptions: JSON.parse(JSON.stringify(DEFAULT_MOODS)), dayMoods: {}, dayWeathers: {}, events: [] };
     saveState();
     updateWeatherUI();
     renderAllJournal();
