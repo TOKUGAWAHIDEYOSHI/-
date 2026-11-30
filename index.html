@@ -437,14 +437,27 @@
     border: 1px solid var(--line);
     background: var(--surface);
     color: var(--text-secondary);
-    padding: 4px 10px;
+    padding: 5px 6px;
     border-radius: 99px;
     cursor: pointer;
     font-size: 11.5px;
     font-weight: 600;
     font-family: inherit;
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
     transition: all 0.16s;
+  }
+  @media (max-width: 560px) {
+    .weather-pills {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      width: 100%;
+    }
+    .weather-pills button {
+      padding: 6px 8px;
+      font-size: 12px;
+    }
   }
   .weather-pills button:hover {
     background: var(--surface-2);
@@ -971,6 +984,8 @@
     justify-content: center;
     z-index: 100;
     padding: 20px;
+    overscroll-behavior: contain;
+    touch-action: none;
   }
   .modal[hidden] { display: none; }
   #confirmModal { z-index: 160; }
@@ -984,6 +999,8 @@
     animation: pop 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
     max-height: 88vh;
     overflow-y: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
     display: flex;
     flex-direction: column;
   }
@@ -1017,6 +1034,7 @@
   .day-events-scroll.scrollable {
     max-height: 348px;
     overflow-y: auto;
+    overscroll-behavior: contain;
     padding-right: 4px;
     -webkit-overflow-scrolling: touch;
   }
@@ -1637,6 +1655,34 @@
   let state = loadState();
   function saveState() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  // ==================== Body Scroll Lock for Modals (iOS Safari) ====================
+  let lockedScrollY = null;
+  function lockBodyScroll() {
+    if (lockedScrollY !== null) return;
+    lockedScrollY = window.scrollY || window.pageYOffset || 0;
+    document.body.style.position = 'fixed';
+    document.body.style.top = -lockedScrollY + 'px';
+    document.body.style.left = '0';
+    document.body.style.right = '0';
+    document.body.style.width = '100%';
+  }
+  function unlockBodyScroll() {
+    if (lockedScrollY === null) return;
+    if (!document.getElementById('dayModal').hidden ||
+        !document.getElementById('editEventModal').hidden ||
+        !document.getElementById('confirmModal').hidden) {
+      return;
+    }
+    const y = lockedScrollY;
+    lockedScrollY = null;
+    document.body.style.position = '';
+    document.body.style.top = '';
+    document.body.style.left = '';
+    document.body.style.right = '';
+    document.body.style.width = '';
+    window.scrollTo(0, y);
   }
 
   // ==================== Toast & Confirm ====================
@@ -2637,6 +2683,7 @@
       });
     }
 
+    lockBodyScroll();
     document.getElementById('dayModal').hidden = false;
   }
 
@@ -2648,9 +2695,13 @@
     renderHeroKpis();
     openDayModal(activeModalDate);
   });
-  document.getElementById('btnCloseDayModal').addEventListener('click', () => document.getElementById('dayModal').hidden = true);
-  document.getElementById('btnDoneDayModal').addEventListener('click', () => document.getElementById('dayModal').hidden = true);
-  document.getElementById('dayModal').addEventListener('click', e => { if (e.target.id === 'dayModal') e.target.hidden = true; });
+  function closeDayModal() {
+    document.getElementById('dayModal').hidden = true;
+    unlockBodyScroll();
+  }
+  document.getElementById('btnCloseDayModal').addEventListener('click', closeDayModal);
+  document.getElementById('btnDoneDayModal').addEventListener('click', closeDayModal);
+  document.getElementById('dayModal').addEventListener('click', e => { if (e.target.id === 'dayModal') closeDayModal(); });
 
 
   document.getElementById('dayQuickAddForm').addEventListener('submit', e => {
@@ -2680,10 +2731,15 @@
     document.getElementById('editType').value = ev.type;
     selectedEditColor = ev.color || (ev.type === 'memo' ? '#af52de' : '#007aff');
     renderColorDots('editColorDots', selectedEditColor, c => { selectedEditColor = c; });
+    lockBodyScroll();
     document.getElementById('editEventModal').hidden = false;
   }
-  document.getElementById('btnCloseEditModal').addEventListener('click', () => document.getElementById('editEventModal').hidden = true);
-  document.getElementById('editEventModal').addEventListener('click', e => { if (e.target.id === 'editEventModal') e.target.hidden = true; });
+  function closeEditModal() {
+    closeEditModal();
+    unlockBodyScroll();
+  }
+  document.getElementById('btnCloseEditModal').addEventListener('click', closeEditModal);
+  document.getElementById('editEventModal').addEventListener('click', e => { if (e.target.id === 'editEventModal') closeEditModal(); });
   document.getElementById('btnSaveEdit').addEventListener('click', () => {
     const ev = state.events.find(e => e.id === editingId);
     if (!ev) return;
@@ -2695,7 +2751,7 @@
     ev.type = document.getElementById('editType').value;
     ev.color = selectedEditColor;
     saveState();
-    document.getElementById('editEventModal').hidden = true;
+    closeEditModal();
     renderAllJournal();
     if (!document.getElementById('dayModal').hidden && activeModalDate) openDayModal(activeModalDate);
     showToast('已更新记录 ✅');
@@ -2704,7 +2760,7 @@
     if (!(await showConfirm('删除记录', '确定删除这条生活记录吗？'))) return;
     state.events = state.events.filter(e => e.id !== editingId);
     saveState();
-    document.getElementById('editEventModal').hidden = true;
+    closeEditModal();
     renderAllJournal();
     if (!document.getElementById('dayModal').hidden && activeModalDate) openDayModal(activeModalDate);
     showToast('已删除');
