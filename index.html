@@ -1578,14 +1578,14 @@
   }
 
   const DEFAULT_PRESETS = [
-    { id:'p1', emoji:'🧹', name:'打扫房间', type:'life', color:'#007aff' },
-    { id:'p2', emoji:'🌸', name:'例假', type:'memo', color:'#ff2d55' },
-    { id:'p3', emoji:'🐱', name:'给布丁梳毛', type:'memo', color:'#af52de' },
-    { id:'p4', emoji:'🌿', name:'涂湿疹药膏', type:'memo', color:'#34c759' },
-    { id:'p5', emoji:'📺', name:'看综艺/追剧', type:'life', color:'#5856d6' },
+    { id:'p1', emoji:'🧹', name:'打扫房间', type:'', color:'#007aff' },
+    { id:'p2', emoji:'🌸', name:'例假', type:'', color:'#ff2d55' },
+    { id:'p3', emoji:'🐱', name:'给布丁梳毛', type:'', color:'#af52de' },
+    { id:'p4', emoji:'🌿', name:'涂湿疹药膏', type:'', color:'#34c759' },
+    { id:'p5', emoji:'📺', name:'看综艺/追剧', type:'', color:'#5856d6' },
     { id:'p6', emoji:'🎧', name:'听孙燕姿/五月天', type:'', color:'' },
-    { id:'p7', emoji:'📖', name:'看书/学习', type:'improve', color:'#34c759' },
-    { id:'p8', emoji:'🥗', name:'好好吃饭', type:'food', color:'#ff9500' }
+    { id:'p7', emoji:'📖', name:'看书/学习', type:'', color:'#34c759' },
+    { id:'p8', emoji:'🥗', name:'好好吃饭', type:'', color:'#ff9500' }
   ];
 
   const DEFAULT_MOODS = [
@@ -2374,6 +2374,7 @@
     });
     saveState();
     document.getElementById('newPresetName').value = '';
+    document.getElementById('newPresetType').value = '';
     newPresetColor = '';
     updateSwatchBtn(newPresetColorBtn, '');
     renderPresetConfigList();
