@@ -846,11 +846,14 @@
   .record-item:hover { background: var(--surface-2); }
   .rec-left { min-width: 0; flex: 1; }
   .rec-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .rec-badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; flex: none; }
-  .rec-badge.life { background: rgba(0, 122, 255, 0.12); color: #005ec4; border: 1px solid rgba(0, 122, 255, 0.2); }
-  .rec-badge.improve { background: rgba(52, 199, 89, 0.14); color: #15803d; border: 1px solid rgba(52, 199, 89, 0.35); }
-  .rec-badge.food { background: rgba(255, 149, 0, 0.15); color: #c96a00; border: 1.5px dotted rgba(255, 149, 0, 0.55); }
-  .rec-badge.memo { background: rgba(175, 82, 222, 0.14); color: #7e22ce; border: 1.5px dashed rgba(175, 82, 222, 0.45); }
+  .rec-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 99px;
+    flex: none;
+    border: 1.5px dashed currentColor;
+  }
   .rec-name { font-size: 14.5px; font-weight: 700; color: var(--text); }
   .rec-meta {
     display: flex;
@@ -1101,9 +1104,175 @@
     }
     input, select, textarea { font-size: 16px !important; }
   }
+
+  /* ---------- 开机动画 Splash Screen ---------- */
+  .splash-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: radial-gradient(circle at 50% 35%, #fffdf8 0%, #fbf3e6 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 24px;
+    transition: opacity 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.45s;
+  }
+  .splash-screen.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .splash-paw {
+    width: 68px;
+    height: 68px;
+    border-radius: 20px;
+    background: linear-gradient(180deg, #fff6e8 0%, #ffe8cc 100%);
+    border: 2px solid rgba(140, 74, 28, 0.16);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 10px 26px rgba(251, 146, 60, 0.22);
+    animation: splashPop 0.65s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+  }
+  .splash-paw svg { width: 46px; height: 46px; }
+  .splash-title {
+    height: 40px;
+    width: auto;
+    animation: splashFadeUp 0.6s ease 0.12s both;
+  }
+  .splash-mascots {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 18px;
+    margin: 4px 0 2px;
+    animation: splashFadeUp 0.65s ease 0.2s both;
+  }
+  .splash-cuicui {
+    width: 88px;
+    height: 92px;
+    animation: splashBob 1.6s ease-in-out infinite;
+  }
+  .splash-pudding {
+    width: 82px;
+    height: 82px;
+    animation: splashBob 1.6s ease-in-out infinite 0.3s;
+  }
+  .splash-bar-wrap {
+    width: 190px;
+    height: 6px;
+    border-radius: 99px;
+    background: rgba(140, 74, 28, 0.12);
+    overflow: hidden;
+    animation: splashFadeUp 0.6s ease 0.25s both;
+  }
+  .splash-bar-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #ffb340, #ff7b00);
+    animation: splashProgress 1.15s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+  }
+  .splash-sub {
+    font-size: 12px;
+    font-weight: 600;
+    color: #8c6e58;
+    letter-spacing: 0.03em;
+    animation: splashFadeUp 0.6s ease 0.28s both;
+  }
+  @keyframes splashPop {
+    0% { opacity: 0; transform: scale(0.65) translateY(10px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  @keyframes splashFadeUp {
+    0% { opacity: 0; transform: translateY(10px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes splashBob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+  }
+  @keyframes splashProgress {
+    0% { width: 8%; }
+    65% { width: 82%; }
+    100% { width: 100%; }
+  }
 </style>
 </head>
 <body>
+
+<!-- 开机欢迎动画（消除白屏等待） -->
+<div id="splashScreen" class="splash-screen" aria-hidden="true">
+  <div class="splash-paw">
+    <svg viewBox="0 0 64 56" fill="none">
+      <ellipse cx="14" cy="22" rx="6" ry="7.5" transform="rotate(-18 14 22)" fill="#fdba74" stroke="#8c4a1c" stroke-width="2.6"/>
+      <ellipse cx="26" cy="13" rx="6" ry="8" transform="rotate(-6 26 13)" fill="#fdba74" stroke="#8c4a1c" stroke-width="2.6"/>
+      <ellipse cx="39" cy="13" rx="6" ry="8" transform="rotate(6 39 13)" fill="#fdba74" stroke="#8c4a1c" stroke-width="2.6"/>
+      <ellipse cx="50" cy="22" rx="6" ry="7.5" transform="rotate(18 50 22)" fill="#fdba74" stroke="#8c4a1c" stroke-width="2.6"/>
+      <path d="M16 34C16 25 23 22 32 22C41 22 48 25 48 34C48 44 41 50 32 50C23 50 16 44 16 34Z" fill="#fdba74" stroke="#8c4a1c" stroke-width="2.8"/>
+      <ellipse cx="32" cy="38" rx="9" ry="7" fill="#fda4af"/>
+      <circle cx="14" cy="22" r="2.5" fill="#fda4af"/>
+      <circle cx="26" cy="13" r="2.5" fill="#fda4af"/>
+      <circle cx="39" cy="13" r="2.5" fill="#fda4af"/>
+      <circle cx="50" cy="22" r="2.5" fill="#fda4af"/>
+    </svg>
+  </div>
+
+  <svg class="splash-title" viewBox="0 0 186 38" fill="none">
+    <path d="M8 15L22 5L36 15" stroke="#fb923c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+    <circle cx="172" cy="9" r="3" fill="#fbbf24"/>
+    <path d="M178 13L180 17L184 18L180 19L178 23L176 19L172 18L176 17Z" fill="#fda4af"/>
+    <text x="10" y="28" font-family="'Yuanti SC','Hiragino Maru Gothic ProN','SF Pro Rounded',ui-rounded,sans-serif" font-size="21" font-weight="800" letter-spacing="1.5" stroke="#fff7ed" stroke-width="5" stroke-linejoin="round" paint-order="stroke" fill="#6b3e1b">小向的自建房</text>
+    <text x="10" y="28" font-family="'Yuanti SC','Hiragino Maru Gothic ProN','SF Pro Rounded',ui-rounded,sans-serif" font-size="21" font-weight="800" letter-spacing="1.5" fill="#8c4a1c">小向的自建房</text>
+    <path d="M12 33Q86 36 164 32" stroke="#fdba74" stroke-width="2.6" stroke-linecap="round" opacity="0.7"/>
+  </svg>
+
+  <div class="splash-mascots">
+    <!-- 脆脆（焦糖黄奶牛装男生） -->
+    <svg class="splash-cuicui" viewBox="0 0 110 115" fill="none">
+      <ellipse cx="20" cy="40" rx="10" ry="6" transform="rotate(-24 20 40)" fill="#f3c677" stroke="#6b3e1b" stroke-width="2.6"/>
+      <ellipse cx="20" cy="40" rx="5.5" ry="3" transform="rotate(-24 20 40)" fill="#f9b4c4"/>
+      <ellipse cx="90" cy="40" rx="10" ry="6" transform="rotate(24 90 40)" fill="#f3c677" stroke="#6b3e1b" stroke-width="2.6"/>
+      <ellipse cx="90" cy="40" rx="5.5" ry="3" transform="rotate(24 90 40)" fill="#f9b4c4"/>
+      <ellipse cx="36" cy="20" rx="5" ry="9" transform="rotate(-22 36 20)" fill="#fff3c4" stroke="#6b3e1b" stroke-width="2.4"/>
+      <ellipse cx="74" cy="20" rx="5" ry="9" transform="rotate(22 74 20)" fill="#fff3c4" stroke="#6b3e1b" stroke-width="2.4"/>
+      <rect x="23" y="22" width="64" height="78" rx="30" fill="#f6d28b" stroke="#6b3e1b" stroke-width="2.8"/>
+      <ellipse cx="33" cy="44" rx="7" ry="9" transform="rotate(15 33 44)" fill="#8b5224"/>
+      <ellipse cx="77" cy="38" rx="6" ry="8" transform="rotate(-15 77 38)" fill="#8b5224"/>
+      <ellipse cx="55" cy="84" rx="17" ry="12" fill="#fff5df"/>
+      <circle cx="55" cy="76" r="4" fill="#fbbf24" stroke="#6b3e1b" stroke-width="1.8"/>
+      <ellipse cx="55" cy="54" rx="21" ry="18.5" fill="#ffe5d3" stroke="#6b3e1b" stroke-width="2.4"/>
+      <path d="M36 48C40 37 48 34 55 35C63 34 71 37 74 48C68 43 62 43 58 46C55 42 51 42 48 46C44 43 39 44 36 48Z" fill="#4a3b32"/>
+      <circle cx="46" cy="55" r="2.8" fill="#2d241e"/><circle cx="45" cy="54" r="1" fill="#fff"/>
+      <circle cx="64" cy="55" r="2.8" fill="#2d241e"/><circle cx="63" cy="54" r="1" fill="#fff"/>
+      <ellipse cx="40" cy="60" rx="4" ry="2.2" fill="#f472b6" opacity="0.5"/>
+      <ellipse cx="70" cy="60" rx="4" ry="2.2" fill="#f472b6" opacity="0.5"/>
+      <path d="M51 62Q55 66 59 62" stroke="#4a3b32" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>
+
+    <!-- 布丁（长毛小橘猫） -->
+    <svg class="splash-pudding" viewBox="0 0 110 105" fill="none">
+      <path d="M76 74C94 74 102 52 92 42C86 36 78 44 82 54C84 62 80 68 74 68" fill="#fdba74" stroke="#8c4a1c" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M30 62C24 72 28 88 42 90H68C82 88 86 72 80 62Z" fill="#fb923c" stroke="#8c4a1c" stroke-width="2.6"/>
+      <path d="M39 62C38 74 44 84 55 84C66 84 72 74 71 62Z" fill="#fff7ed"/>
+      <path d="M32 38L28 16L45 27Z" fill="#fb923c" stroke="#8c4a1c" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M78 38L82 16L65 27Z" fill="#fb923c" stroke="#8c4a1c" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M28 42C20 48 22 58 34 62C46 66 64 66 76 62C88 58 90 48 82 42C75 28 65 25 55 25C45 25 35 28 28 42Z" fill="#fdba74" stroke="#8c4a1c" stroke-width="2.6"/>
+      <path d="M55 26V32M48 27L50 32M62 27L60 32" stroke="#c2410c" stroke-width="2.2" stroke-linecap="round"/>
+      <ellipse cx="55" cy="52" rx="11" ry="7.5" fill="#fff7ed"/>
+      <circle cx="44" cy="44" r="3.2" fill="#2d241e"/><circle cx="43" cy="43" r="1.1" fill="#fff"/>
+      <circle cx="66" cy="44" r="3.2" fill="#2d241e"/><circle cx="65" cy="43" r="1.1" fill="#fff"/>
+      <circle cx="55" cy="49" r="2" fill="#f43f5e"/>
+      <path d="M50 53Q52.5 56 55 53Q57.5 56 60 53" stroke="#8c4a1c" stroke-width="2" stroke-linecap="round"/>
+      <path d="M40 60Q55 65 70 60" stroke="#ff2d55" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="55" cy="64" r="3.5" fill="#fde047" stroke="#8c4a1c" stroke-width="1.6"/>
+    </svg>
+  </div>
+
+  <div class="splash-bar-wrap"><div class="splash-bar-fill"></div></div>
+  <div class="splash-sub">脆脆和布丁正在开门迎接你…</div>
+</div>
 
 <header class="topbar">
   <div class="topbar-inner">
@@ -2646,11 +2815,12 @@
       wrap.innerHTML = evs.map(ev => {
         const nt = normalizeType(ev.type);
         const meta = TYPE_META[nt];
+        const c = ev.color || meta.defaultColor;
         return `
-        <div class="record-item">
+        <div class="record-item" style="border-left:3.5px solid ${c}">
           <div class="rec-left">
             <div class="rec-title-row">
-              <span class="rec-badge ${nt}">${meta.icon} ${meta.label}</span>
+              <span class="rec-badge ${nt}" style="background:${hexAlpha(c, 0.13)};color:${c};border-color:${hexAlpha(c, 0.65)}">${meta.icon} ${meta.label}</span>
               <span class="rec-name">${esc(ev.name)}</span>
             </div>
             <div class="rec-meta">
@@ -2886,13 +3056,14 @@
     wrap.innerHTML = list.map(ev => {
       const nt = normalizeType(ev.type);
       const meta = TYPE_META[nt];
+      const c = ev.color || meta.defaultColor;
       const elapsed = formatDayStatus(ev.time);
       const prev = prevMap[ev.id];
       return `
-        <div class="record-item">
+        <div class="record-item" style="border-left:3.5px solid ${c}">
           <div class="rec-left">
             <div class="rec-title-row">
-              <span class="rec-badge ${nt}">${meta.icon} ${meta.label}</span>
+              <span class="rec-badge ${nt}" style="background:${hexAlpha(c, 0.13)};color:${c};border-color:${hexAlpha(c, 0.65)}">${meta.icon} ${meta.label}</span>
               <span class="rec-name">${esc(ev.name)}</span>
             </div>
             <div class="rec-meta">
@@ -3058,6 +3229,15 @@
   updateWeatherUI();
   renderAllJournal();
   startMascotCanvas();
+
+  const splashEl = document.getElementById('splashScreen');
+  if (splashEl) {
+    const hideSplash = () => {
+      splashEl.classList.add('hide');
+      setTimeout(() => { if (splashEl.parentNode) splashEl.remove(); }, 500);
+    };
+    setTimeout(hideSplash, 1180);
+  }
 })();
 </script>
 </body>
